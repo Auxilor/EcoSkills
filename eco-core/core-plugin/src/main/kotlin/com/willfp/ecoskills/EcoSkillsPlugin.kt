@@ -41,7 +41,6 @@ import com.willfp.ecoskills.skills.Skills
 import com.willfp.ecoskills.skills.display.DamageIndicatorListener
 import com.willfp.ecoskills.skills.display.GainXPDisplay
 import com.willfp.ecoskills.skills.display.LevelUpDisplay
-import com.willfp.ecoskills.skills.display.TemporaryBossBarHandler
 import com.willfp.ecoskills.skills.isInDisabledWorld
 import com.willfp.ecoskills.stats.StatModifierListener
 import com.willfp.ecoskills.stats.Stats
@@ -131,7 +130,6 @@ class EcoSkillsPlugin : LibreforgePlugin() {
 
         ActionBarHandler.reload()
 
-        TemporaryBossBarHandler.startTicking()
         MagicHandler.startTicking()
         GainXPDisplay.startTickingSounds()
         LevelUpDisplay.startTickingSounds()

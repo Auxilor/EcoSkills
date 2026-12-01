@@ -1,5 +1,7 @@
 package com.willfp.ecoskills.skills.display
 
+import com.willfp.eco.core.bossbar.TemporaryBossBar
+import com.willfp.eco.core.bossbar.TemporaryBossBars
 import com.willfp.eco.core.cache.EcoCache
 import com.willfp.eco.core.data.keys.PersistentDataKey
 import com.willfp.eco.core.data.keys.PersistentDataKeyType
@@ -100,13 +102,17 @@ object GainXPDisplay : Listener {
         val message = plugin.configYml.getString("skills.gain-xp.boss-bar.format")
             .formatMessage(event)
 
-        player.sendTemporaryBossBar(
-            message,
-            event.skill.id,
-            plugin.configYml.getInt("skills.gain-xp.boss-bar.duration"),
-            BarColor.valueOf(plugin.configYml.getString("skills.gain-xp.boss-bar.color").uppercase()),
-            BarStyle.valueOf(plugin.configYml.getString("skills.gain-xp.boss-bar.style").uppercase()),
-            player.getSkillProgress(skill).coerceIn(0.0..1.0)
+        TemporaryBossBars.show(
+            plugin,
+            player,
+            skill.id,
+            TemporaryBossBar(
+                message,
+                player.getSkillProgress(skill),
+                BarColor.valueOf(plugin.configYml.getString("skills.gain-xp.boss-bar.color").uppercase()),
+                BarStyle.valueOf(plugin.configYml.getString("skills.gain-xp.boss-bar.style").uppercase()),
+                plugin.configYml.getInt("skills.gain-xp.boss-bar.duration").toLong()
+            )
         )
     }
 
