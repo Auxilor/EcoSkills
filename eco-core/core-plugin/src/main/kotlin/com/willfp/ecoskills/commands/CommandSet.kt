@@ -18,7 +18,7 @@ internal fun CommandBuilder<CommandSender>.setCommand() = subcommand(
     permission = "ecoskills.command.set"
 ) {
     executes {
-        val player = onlinePlayer(0)
+        val player = player(0, missingKey = "invalid-player")
         val obj = argument(1, "invalid-skill-stat", "invalid-skill-stat") { skillStatOrMagic(it) }
         val amount = argument(2, "invalid-amount", "invalid-amount") { it.toIntOrNull() }
 

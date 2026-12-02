@@ -6,7 +6,6 @@ import com.willfp.ecoskills.skills.Skill
 import com.willfp.ecoskills.skills.Skills
 import com.willfp.ecoskills.stats.Stat
 import com.willfp.ecoskills.stats.Stats
-import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandContext
 import wiki.ecohub.ui.text.StringUtils
@@ -29,12 +28,6 @@ internal fun nameOf(obj: Any): String = when (obj) {
     is MagicType -> obj.name
     else -> "unknown"
 }
-
-/**
- * The online player named by argument [index]; missing or offline sends `invalid-player`.
- */
-internal fun CommandContext<*>.onlinePlayer(index: Int): Player =
-    argument(index, "invalid-player", "invalid-player") { Bukkit.getPlayer(it) }
 
 /**
  * Send the lang message [key] with [player], [amount] and [obj] filled in, then formatted.
