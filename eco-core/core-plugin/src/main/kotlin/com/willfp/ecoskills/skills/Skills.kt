@@ -7,10 +7,10 @@ import wiki.ecohub.config.Config
 import wiki.ecohub.config.category.RegistrableCategory
 import wiki.ecohub.core.Eco
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.data.playerbase.leaderboard.Leaderboard
-import wiki.ecohub.data.playerbase.leaderboard.LeaderboardEntry
-import wiki.ecohub.data.playerbase.leaderboard.Leaderboards
-import wiki.ecohub.data.playerbase.leaderboard.registerStandardPlaceholders
+import wiki.ecohub.modules.leaderboards.Leaderboard
+import wiki.ecohub.modules.leaderboards.LeaderboardEntry
+import wiki.ecohub.modules.leaderboards.Leaderboards
+import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
 import wiki.ecohub.game.entity.player.PlayerUtils
 import wiki.ecohub.ui.placeholder.type.DynamicPlaceholder
 import wiki.ecohub.ui.placeholder.type.PlayerPlaceholder
@@ -35,16 +35,6 @@ object Skills : RegistrableCategory<Skill>("skill", "skills") {
     @Volatile
     var leaderboard: Leaderboard? = null
         private set
-
-    fun getTop(position: Int): LeaderboardEntry? {
-        require(position > 0) { "Position must be greater than 0" }
-
-        return leaderboard?.getTop(position)
-    }
-
-    fun getPosition(uuid: UUID): Int? {
-        return leaderboard?.getPosition(uuid)
-    }
 
     /**
      * Register (or re-register) the total skill level leaderboard and its placeholders.
@@ -129,7 +119,7 @@ object Skills : RegistrableCategory<Skill>("skill", "skills") {
 
         PlayerPlaceholder(plugin, "leaderboard_rank") { player ->
             val emptyPosition = plugin.langYml.getString("top.empty-position").formatEco()
-            val position = getPosition(player.uniqueId)
+            val position = leaderboard?.getPosition(player.uniqueId)
             position?.toString() ?: emptyPosition
         }.register()
     }

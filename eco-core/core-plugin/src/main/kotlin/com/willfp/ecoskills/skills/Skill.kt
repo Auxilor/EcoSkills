@@ -21,9 +21,9 @@ import wiki.ecohub.config.ViolationContext
 import wiki.ecohub.core.stdlib.toNiceString
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
-import wiki.ecohub.data.playerbase.leaderboard.Leaderboard
-import wiki.ecohub.data.playerbase.leaderboard.Leaderboards
-import wiki.ecohub.data.playerbase.leaderboard.registerStandardPlaceholders
+import wiki.ecohub.modules.leaderboards.Leaderboard
+import wiki.ecohub.modules.leaderboards.Leaderboards
+import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
 import wiki.ecohub.game.entity.player.profile
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.math.evaluateExpression
