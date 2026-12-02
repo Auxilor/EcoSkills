@@ -14,7 +14,7 @@ object MagicHandler {
         // Stagger to avoid lag spikes with other plugins? Maybe?
         plugin.scheduler.global().runTimer(delay = 18, repeat = 20) {
             for (player in Bukkit.getOnlinePlayers()) {
-                player.runOwned {
+                player.runOwned(plugin) {
                     if (player.isOnline) {
                         for (type in MagicTypes.values()) {
                             type.tick(player)

@@ -1,13 +1,13 @@
 package com.willfp.ecoskills.commands
 
 import com.willfp.ecoskills.api.resetSkills
-import com.willfp.ecoskills.runOwnedIfOnline
 import com.willfp.ecoskills.util.knownPlayer
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
 import wiki.ecohub.data.playerbase.forEachSavedProfile
+import wiki.ecohub.game.entity.player.runOwnedIfOnline
 import java.util.logging.Level
 
 internal fun CommandBuilder<CommandSender>.resetCommand() = subcommand(
@@ -20,7 +20,7 @@ internal fun CommandBuilder<CommandSender>.resetCommand() = subcommand(
         } else {
             val player = argument(0, "invalid-player", "invalid-player") { knownPlayer(it) }
 
-            player.runOwnedIfOnline {
+            player.runOwnedIfOnline(plugin) {
                 @Suppress("DEPRECATION")
                 player.resetSkills()
 
@@ -45,7 +45,7 @@ private fun CommandContext<CommandSender>.resetAllPlayers() {
         val player = Bukkit.getOfflinePlayer(uuid)
 
         @Suppress("DEPRECATION")
-        player.runOwnedIfOnline { player.resetSkills() }
+        player.runOwnedIfOnline(plugin) { player.resetSkills() }
     }.thenRun {
         plugin.scheduler.global().run { reply("reset-all-players") }
     }.exceptionally { error ->

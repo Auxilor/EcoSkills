@@ -26,7 +26,7 @@ internal fun CommandBuilder<CommandSender>.setCommand() = subcommand(
             fail("invalid-amount")
         }
 
-        player.runOwned {
+        player.runOwned(plugin) {
             replyChange(setAndGetReplyKey(player, obj, amount), player, amount, obj)
         }
     }

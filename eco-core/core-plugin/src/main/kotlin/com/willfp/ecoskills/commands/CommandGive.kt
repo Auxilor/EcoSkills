@@ -37,7 +37,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
 
         val showActionBar = args.getOrNull(3)?.toBooleanStrictOrNull() == true
 
-        player.runOwned {
+        player.runOwned(plugin) {
             replyChange(giveAndGetReplyKey(player, obj, amount, showActionBar), player, amount, obj)
         }
     }

@@ -28,7 +28,7 @@ fun Player.sendTemporaryBossBar(
     )
 
     // Keyed boss bars live in a server-wide registry, which the global region owns on Folia.
-    Bukkit.getServer().runGlobal {
+    Bukkit.getServer().runGlobal(plugin) {
         val bossBar = Bukkit.getBossBar(key) ?: Bukkit.createBossBar(
             key,
             message,

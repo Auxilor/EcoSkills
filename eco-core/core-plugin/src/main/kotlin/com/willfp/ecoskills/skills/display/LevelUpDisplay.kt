@@ -26,7 +26,7 @@ object LevelUpDisplay : Listener {
             while (iterator.hasNext()) {
                 val player = Bukkit.getPlayer(iterator.next())
                 iterator.remove()
-                player?.runOwned { sound?.playTo(player) }
+                player?.runOwned(plugin) { sound?.playTo(player) }
             }
         }
     }
