@@ -3,7 +3,6 @@ package com.willfp.ecoskills.gui.components
 import com.willfp.ecoskills.api.getSkillLevel
 import com.willfp.ecoskills.plugin
 import com.willfp.ecoskills.skills.Skill
-import com.willfp.ecoskills.util.LevelInjectable
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.data.cache.EcoCache
@@ -13,6 +12,7 @@ import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.modules.menus.component.LevelComponent
 import wiki.ecohub.modules.menus.component.LevelState
 import wiki.ecohub.modules.menus.menu.Menu
+import wiki.ecohub.modules.progression.LevelInjectable
 import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.text.lineWrap
 import java.time.Duration

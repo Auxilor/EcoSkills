@@ -12,7 +12,6 @@ import com.willfp.ecoskills.libreforge.TriggerLevelUpSkill
 import com.willfp.ecoskills.plugin
 import com.willfp.ecoskills.stats.Stats
 import com.willfp.ecoskills.util.InvalidConfigurationException
-import com.willfp.ecoskills.util.LevelInjectable
 import com.willfp.ecoskills.util.loadDescriptionPlaceholders
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
@@ -21,14 +20,15 @@ import wiki.ecohub.config.ViolationContext
 import wiki.ecohub.core.stdlib.toNiceString
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.Leaderboards
-import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
 import wiki.ecohub.game.entity.player.profile
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.math.evaluateExpression
+import wiki.ecohub.modules.leaderboards.Leaderboard
+import wiki.ecohub.modules.leaderboards.Leaderboards
+import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
 import wiki.ecohub.modules.progression.LevelCurve
 import wiki.ecohub.modules.progression.LevelCurves
+import wiki.ecohub.modules.progression.LevelInjectable
 import wiki.ecohub.modules.progression.LevelUpDispatcher
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.Conditions

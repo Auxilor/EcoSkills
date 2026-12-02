@@ -1,7 +1,6 @@
 package com.willfp.ecoskills
 
 import com.willfp.ecoskills.skills.Skill
-import com.willfp.ecoskills.util.LevelInjectable
 import com.willfp.ecoskills.util.loadDescriptionPlaceholders
 import org.bukkit.OfflinePlayer
 import wiki.ecohub.config.Config
@@ -13,6 +12,7 @@ import wiki.ecohub.data.cache.EcoCache
 import wiki.ecohub.game.entity.player.profile
 import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.math.toNumeral
+import wiki.ecohub.modules.progression.LevelInjectable
 import wiki.ecohub.modules.progression.ProgressionPlaceholders
 import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.placeholder.type.PlayerPlaceholder
