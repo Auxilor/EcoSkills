@@ -6,15 +6,13 @@ import com.willfp.ecoskills.effects.effects
 import com.willfp.ecoskills.skills.Skills
 import com.willfp.ecoskills.stats.Stats
 import com.willfp.ecoskills.stats.stats
-import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
 import wiki.ecohub.core.command.knownPlayer
-import wiki.ecohub.data.playerbase.forEachSavedProfile
+import wiki.ecohub.data.playerbase.forEachSavedPlayerOwned
 import wiki.ecohub.game.entity.player.runOwnedIfOnline
-import java.util.logging.Level
 
 internal fun CommandBuilder<CommandSender>.recountCommand() = subcommand(
     name = "recount",
@@ -46,16 +44,12 @@ internal fun CommandBuilder<CommandSender>.recountCommand() = subcommand(
 private fun CommandContext<CommandSender>.recountAllPlayers() {
     reply("recounting-all-players")
 
-    forEachSavedProfile(plugin) { uuid ->
-        val player = Bukkit.getOfflinePlayer(uuid)
-
-        player.runOwnedIfOnline(plugin) { recount(player) }
-    }.thenRun {
-        plugin.scheduler.global().run { reply("recounted-all-players") }
-    }.exceptionally { error ->
-        plugin.logger.log(Level.SEVERE, "Failed to recount every player", error)
-        null
-    }
+    forEachSavedPlayerOwned(
+        plugin,
+        "Failed to recount every player",
+        then = { reply("recounted-all-players") },
+        action = ::recount
+    )
 }
 
 private fun recount(player: OfflinePlayer) {
