@@ -30,7 +30,7 @@ class SkillLevelGUI(
 
         menu = menu(plugin.configYml.getInt("level-gui.rows")) {
             setTitle(
-                plugin.configYml.getString("level-gui.title")
+                (skill.config.getStringOrNull("gui.level-title") ?: plugin.configYml.getString("level-gui.title"))
                     .replace("%skill%", skill.name)
                     .formatEco()
             )
