@@ -21,7 +21,6 @@ disabled-in-worlds:
   - world_2
 
 gui:
-  rows: 6
 
   # The amount of time (in milliseconds) that the GUI icons should be cached for
   # Prevents spamming the GUI to cause lag
@@ -32,7 +31,7 @@ gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -109,14 +108,13 @@ gui:
 
 
 stats-gui:
-  rows: 6
 
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -168,7 +166,6 @@ stats-gui:
 
 level-gui:
   title: "&7%skill% &8(%page%/%max_page%)"
-  rows: 6
 
   page-change-sound:
     enabled: true
@@ -181,7 +178,7 @@ level-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
