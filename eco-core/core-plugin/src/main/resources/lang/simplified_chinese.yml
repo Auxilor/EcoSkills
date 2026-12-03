@@ -110,10 +110,11 @@ configs:
     level-gui:
       progression-slots:
         prev-page:
-          item: "arrow name:\"&f上一页\""
+          name: "&f上一页"
         next-page:
-          item: "arrow name:\"&f下一页\""
-          item-inactive: "gray_dye name:\"&7下一页\""
+          name:
+            active: "&f下一页"
+            inactive: "&7下一页"
         close:
           name: "&c关闭"
         unlocked:

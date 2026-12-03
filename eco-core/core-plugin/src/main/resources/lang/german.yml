@@ -110,10 +110,11 @@ configs:
     level-gui:
       progression-slots:
         prev-page:
-          item: "arrow name:\"&fVorherige Seite\""
+          name: "&fVorherige Seite"
         next-page:
-          item: "arrow name:\"&fNächste Seite\""
-          item-inactive: "gray_dye name:\"&7Nächste Seite\""
+          name:
+            active: "&fNächste Seite"
+            inactive: "&7Nächste Seite"
         close:
           name: "&cSchließen"
         unlocked:
