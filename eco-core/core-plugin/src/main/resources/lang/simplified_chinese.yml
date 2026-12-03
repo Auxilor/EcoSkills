@@ -1,0 +1,152 @@
+# Simplified Chinese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#ff00ae&lEcoSkills&r &8» &r"
+  no-permission: "&c你没有权限这样做！"
+  not-player: "&c该命令只能由玩家执行"
+  invalid-command: "&c未知的子命令！"
+  reloaded: "已在 %time%ms 内重载！已加载 %skills% 个技能和 %stats% 个属性。"
+
+  invalid-player: "&c无效的玩家！"
+  invalid-skill: "&c无效的技能！"
+  reset-player: "&f已重置玩家！"
+  recounted-player: "&f已重新计算玩家！"
+  invalid-skill-stat-magic: "&c无效的技能、属性或魔法 ID！"
+  invalid-amount: "&c无效的数量！"
+  gave-skill-xp: "已给予 %player% %amount% 点 %obj% 经验！"
+  gained-skill-xp: "已给予 %player% %amount% 点 %obj% 经验（附带通知）！"
+  set-skill-level: "已将 %player% 的 %obj% 等级设为 %amount%！"
+  gave-stat: "已给予 %player% %amount% %obj%&r！"
+  set-stat: "已将 %player% 的 %obj% 设为 %amount%！"
+  gave-magic: "已给予 %player% %amount% %obj%&r！"
+  enabled-actionbar: "&f你已&a启用&f动作栏！"
+  disabled-actionbar: "&f你已&c禁用&f动作栏！"
+  enabled-xp-gain-sound: "&f你已&a启用&f经验获取音效！"
+  disabled-xp-gain-sound: "&f你已&c禁用&f经验获取音效！"
+  actionbar-disabled: "&c此服务器已禁用动作栏。"
+  resetting-all-players: "&f正在重置所有玩家……（可能需要一些时间）"
+  reset-all-players: "&f已重置所有玩家！"
+  recounting-all-players: "&f正在重新计算所有玩家……（可能需要一些时间）"
+  recounted-all-players: "&f已重新计算所有玩家！"
+
+learning-skill: "正在学习新技能……"
+
+line-wrap-color: "&8"
+
+top-line-format: "%rank%. %player% - %level%"
+top:
+  empty-position: "&c无"
+  format:
+    - "---- 技能排行榜 ----"
+    - "%lines%"
+
+menu:
+  title: "你的技能"
+
+stats-gui:
+  title: "你的属性"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      player-info:
+        name: "&f%player%&f 的属性："
+        lore:
+          - "&f"
+          - " %ecoskills_defense_name%&f %ecoskills_defense_base% &e%ecoskills_defense_bonus%"
+          - " %ecoskills_strength_name%&f %ecoskills_strength_base% &e%ecoskills_strength_bonus%"
+          - " %ecoskills_crit_chance_name%&f %ecoskills_crit_chance_base%% &e%ecoskills_crit_chance_bonus%"
+          - " %ecoskills_crit_damage_name%&f %ecoskills_crit_damage_base% &e%ecoskills_crit_damage_bonus%"
+          - " %ecoskills_speed_name%&f %ecoskills_speed_base% &e%ecoskills_speed_bonus%"
+          - " %ecoskills_wisdom_name%&f %ecoskills_wisdom_base% &e%ecoskills_wisdom_bonus%"
+          - " %ecoskills_ferocity_name%&f %ecoskills_ferocity_base% &e%ecoskills_ferocity_bonus%"
+          - "&f"
+          - "&7技能总等级: &f%ecoskills_total_skill_level%"
+          - "&7技能平均等级: &f%ecoskills_average_skill_level%"
+        view-more:
+          - ""
+          - "&e点击查看更多！"
+      skill-icon:
+        lore:
+          - "&8&o%description%"
+          - "&f"
+          - "%gui_lore%"
+          - "&f"
+          - "&f距下一级进度:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          - "&f"
+          - "&e点击查看等级进度！"
+      unknown-skill-icon:
+        name: "&#964b00未知技能"
+        lore:
+          - "&7继续游戏以了解"
+          - "&7并提升此技能！"
+      close:
+        name: "&c关闭"
+    stats-gui:
+      stat-icon:
+        lore:
+          - "&f等级: &a%level%"
+          - "&8&o%description%"
+      back:
+        name: "&e返回"
+      close:
+        name: "&c关闭"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&f上一页"
+        next-page:
+          name:
+            active: "&f下一页"
+            inactive: "&7下一页"
+        close:
+          name: "&c关闭"
+        unlocked:
+          lore:
+            - "&f"
+            - "&f奖励:"
+            - "%rewards%"
+            - "&f"
+            - "&a已解锁"
+        in-progress:
+          lore:
+            - "&f"
+            - "&f奖励:"
+            - "%rewards%"
+            - "&f"
+            - "&f进度:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          lore:
+            - "&f"
+            - "&f奖励:"
+            - "%rewards%"
+    skills:
+      level-up:
+        message:
+          message:
+            - "&f"
+            - " &#ff00ae你的 &d%skill%&#ff00ae 升到了 &e%level_numeral% 级&#ff00ae！"
+            - "&f"
+            - " &#ff00ae&l奖励:"
+            - "%rewards%"
+            - "&f"
+        title:
+          title: "&a%skill% &6升级了！"

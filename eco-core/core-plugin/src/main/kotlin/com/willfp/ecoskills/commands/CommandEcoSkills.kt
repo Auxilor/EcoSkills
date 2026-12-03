@@ -1,26 +1,22 @@
 package com.willfp.ecoskills.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecoskills.plugin
-import org.bukkit.command.CommandSender
+import com.willfp.ecoskills.EcoSkillsPlugin
+import com.willfp.ecoskills.skills.Skills
+import com.willfp.ecoskills.stats.Stats
+import wiki.ecohub.core.command.command
+import wiki.ecohub.core.command.reloadSubcommand
 
-object CommandEcoSkills : PluginCommand(
-    plugin,
-    "ecoskills",
-    "ecoskills.command.ecoskills",
-    false
+internal fun EcoSkillsPlugin.ecoSkillsCommand() = command(
+    name = "ecoskills",
+    permission = "ecoskills.command.ecoskills"
 ) {
-    init {
-        this.addSubcommand(CommandReload)
-            .addSubcommand(CommandGive)
-            .addSubcommand(CommandReset)
-            .addSubcommand(CommandRecount)
-            .addSubcommand(CommandSet)
-    }
-
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender.sendMessage(
-            plugin.langYml.getMessage("invalid-command")
-        )
-    }
+    reloadSubcommand(
+        "ecoskills.command.reload",
+        "stats" to { Stats.values().size },
+        "skills" to { Skills.values().size }
+    )
+    giveCommand()
+    resetCommand()
+    recountCommand()
+    setCommand()
 }

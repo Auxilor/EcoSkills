@@ -1,63 +1,50 @@
-@file:Suppress("DEPRECATION")
-
 package com.willfp.ecoskills.commands
 
-import com.willfp.eco.core.command.impl.Subcommand
-import com.willfp.eco.core.data.forEachSavedProfile
 import com.willfp.ecoskills.api.resetSkills
-import com.willfp.ecoskills.plugin
-import com.willfp.ecoskills.runOwnedIfOnline
-import com.willfp.ecoskills.util.offlinePlayer
-import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
-import org.bukkit.util.StringUtil
+import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.core.command.CommandContext
+import wiki.ecohub.core.command.knownPlayer
+import wiki.ecohub.data.playerbase.forEachSavedPlayerOwned
+import wiki.ecohub.game.entity.player.runOwnedIfOnline
 
-object CommandReset : Subcommand(
-    plugin,
-    "reset",
-    "ecoskills.command.reset",
-    false
+internal fun CommandBuilder<CommandSender>.resetCommand() = subcommand(
+    name = "reset",
+    permission = "ecoskills.command.reset"
 ) {
-
-    override fun onExecute(sender: CommandSender, args: List<String>) {
+    executes {
         if (args.firstOrNull().equals("all", ignoreCase = true)) {
-            resetAllPlayers(sender)
-            return
-        }
+            resetAllPlayers()
+        } else {
+            val player = knownPlayer(0, missingKey = "invalid-player")
 
-        val player = notifyNull(offlinePlayer(args, 0, "invalid-player"), "invalid-player")
+            player.runOwnedIfOnline(plugin) {
+                @Suppress("DEPRECATION")
+                player.resetSkills()
 
-        player.runOwnedIfOnline {
-            player.resetSkills()
-
-            sender.sendMessage(plugin.langYml.getMessage("reset-player"))
-        }
-    }
-
-    private fun resetAllPlayers(sender: CommandSender) {
-        sender.sendMessage(plugin.langYml.getMessage("resetting-all-players"))
-
-        forEachSavedProfile(plugin) { uuid ->
-            val player = Bukkit.getOfflinePlayer(uuid)
-
-            player.runOwnedIfOnline { player.resetSkills() }
-        }.thenRun {
-            plugin.scheduler.global().run { sender.sendMessage(plugin.langYml.getMessage("reset-all-players")) }
+                reply("reset-player")
+            }
         }
     }
 
-    override fun tabComplete(sender: CommandSender, args: List<String>): List<String> {
-        val completions = mutableListOf<String>()
-
+    completes {
         if (args.size == 1) {
-            StringUtil.copyPartialMatches(
-                args[0],
-                listOf("all") union Bukkit.getOnlinePlayers().map { player -> player.name },
-                completions
-            )
-            return completions
+            listOf("all") + playerNames()
+        } else {
+            emptyList()
         }
+    }
+}
 
-        return emptyList()
+private fun CommandContext<CommandSender>.resetAllPlayers() {
+    reply("resetting-all-players")
+
+    forEachSavedPlayerOwned(
+        plugin,
+        "Failed to reset skills for every player",
+        then = { reply("reset-all-players") }
+    ) { player ->
+        @Suppress("DEPRECATION")
+        player.resetSkills()
     }
 }

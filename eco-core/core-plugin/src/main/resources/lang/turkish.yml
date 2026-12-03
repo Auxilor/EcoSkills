@@ -1,0 +1,152 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#ff00ae&lEcoSkills&r &8» &r"
+  no-permission: "&cBunu yapmak için iznin yok!"
+  not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir"
+  invalid-command: "&cBilinmeyen alt komut!"
+  reloaded: "%time%ms içinde yeniden yüklendi! %skills% yetenek ve %stats% istatistik yüklendi."
+
+  invalid-player: "&cGeçersiz oyuncu!"
+  invalid-skill: "&cGeçersiz yetenek!"
+  reset-player: "&fOyuncu sıfırlandı!"
+  recounted-player: "&fOyuncu yeniden hesaplandı!"
+  invalid-skill-stat-magic: "&cGeçersiz yetenek, istatistik veya büyü kimliği!"
+  invalid-amount: "&cGeçersiz miktar!"
+  gave-skill-xp: "%player% adlı oyuncuya %amount% %obj% deneyimi verildi!"
+  gained-skill-xp: "%player% adlı oyuncuya %amount% %obj% deneyimi verildi (bildirimle)!"
+  set-skill-level: "%player% adlı oyuncunun %obj% seviyesi %amount% olarak ayarlandı!"
+  gave-stat: "%player% adlı oyuncuya %amount% %obj%&r verildi!"
+  set-stat: "%player% adlı oyuncunun %obj% değeri %amount% olarak ayarlandı!"
+  gave-magic: "%player% adlı oyuncuya %amount% %obj%&r verildi!"
+  enabled-actionbar: "&fAksiyon çubuğunu &aetkinleştirdin&f!"
+  disabled-actionbar: "&fAksiyon çubuğunu &cdevre dışı bıraktın&f!"
+  enabled-xp-gain-sound: "&fXP kazanma seslerini &aetkinleştirdin&f!"
+  disabled-xp-gain-sound: "&fXP kazanma seslerini &cdevre dışı bıraktın&f!"
+  actionbar-disabled: "&cAksiyon çubuğu bu sunucuda devre dışı."
+  resetting-all-players: "&fTüm oyuncular sıfırlanıyor... (bu biraz sürebilir)"
+  reset-all-players: "&fTüm oyuncular sıfırlandı!"
+  recounting-all-players: "&fTüm oyuncular yeniden hesaplanıyor... (bu biraz sürebilir)"
+  recounted-all-players: "&fTüm oyuncular yeniden hesaplandı!"
+
+learning-skill: "Yeni Yetenek Öğreniliyor..."
+
+line-wrap-color: "&8"
+
+top-line-format: "%rank%. %player% - %level%"
+top:
+  empty-position: "&cYok"
+  format:
+    - "---- Yetenek Sıralaması ----"
+    - "%lines%"
+
+menu:
+  title: "Yeteneklerin"
+
+stats-gui:
+  title: "İstatistiklerin"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      player-info:
+        name: "&f%player%&f adlı oyuncunun istatistikleri:"
+        lore:
+          - "&f"
+          - " %ecoskills_defense_name%&f %ecoskills_defense_base% &e%ecoskills_defense_bonus%"
+          - " %ecoskills_strength_name%&f %ecoskills_strength_base% &e%ecoskills_strength_bonus%"
+          - " %ecoskills_crit_chance_name%&f %ecoskills_crit_chance_base%% &e%ecoskills_crit_chance_bonus%"
+          - " %ecoskills_crit_damage_name%&f %ecoskills_crit_damage_base% &e%ecoskills_crit_damage_bonus%"
+          - " %ecoskills_speed_name%&f %ecoskills_speed_base% &e%ecoskills_speed_bonus%"
+          - " %ecoskills_wisdom_name%&f %ecoskills_wisdom_base% &e%ecoskills_wisdom_bonus%"
+          - " %ecoskills_ferocity_name%&f %ecoskills_ferocity_base% &e%ecoskills_ferocity_bonus%"
+          - "&f"
+          - "&7Toplam Yetenek Seviyesi: &f%ecoskills_total_skill_level%"
+          - "&7Ortalama Yetenek Seviyesi: &f%ecoskills_average_skill_level%"
+        view-more:
+          - ""
+          - "&eDaha fazlasını görmek için tıkla!"
+      skill-icon:
+        lore:
+          - "&8&o%description%"
+          - "&f"
+          - "%gui_lore%"
+          - "&f"
+          - "&fSonraki seviyeye ilerleme:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          - "&f"
+          - "&eSeviye ilerlemesini görmek için tıkla!"
+      unknown-skill-icon:
+        name: "&#964b00Bilinmeyen Yetenek"
+        lore:
+          - "&7Bu yeteneği öğrenmek ve geliştirmek"
+          - "&7için oynamaya devam et!"
+      close:
+        name: "&cKapat"
+    stats-gui:
+      stat-icon:
+        lore:
+          - "&fSeviye: &a%level%"
+          - "&8&o%description%"
+      back:
+        name: "&eGeri Dön"
+      close:
+        name: "&cKapat"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&fÖnceki Sayfa"
+        next-page:
+          name:
+            active: "&fSonraki Sayfa"
+            inactive: "&7Sonraki Sayfa"
+        close:
+          name: "&cKapat"
+        unlocked:
+          lore:
+            - "&f"
+            - "&fÖdüller:"
+            - "%rewards%"
+            - "&f"
+            - "&aAÇILDI"
+        in-progress:
+          lore:
+            - "&f"
+            - "&fÖdüller:"
+            - "%rewards%"
+            - "&f"
+            - "&fİlerleme:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          lore:
+            - "&f"
+            - "&fÖdüller:"
+            - "%rewards%"
+    skills:
+      level-up:
+        message:
+          message:
+            - "&f"
+            - " &#ff00ae&d%skill%&#ff00ae yeteneğin &eSeviye %level_numeral%&#ff00ae oldu!"
+            - "&f"
+            - " &#ff00ae&lÖDÜLLER:"
+            - "%rewards%"
+            - "&f"
+        title:
+          title: "&a%skill% &6seviye atladı!"

@@ -1,25 +1,19 @@
 package com.willfp.ecoskills
 
-import com.willfp.eco.core.bstats.EcoMetricsChart
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.eco.core.leaderboard.Leaderboards
-import com.willfp.eco.core.leaderboard.registerCategoryTopPlaceholders
 import com.willfp.ecoskills.actionbar.ActionBarHandler
 import com.willfp.ecoskills.actionbar.HealthScaleDisabler
-import com.willfp.ecoskills.commands.CommandEcoSkills
-import com.willfp.ecoskills.commands.CommandSkills
-import com.willfp.ecoskills.commands.CommandStats
+import com.willfp.ecoskills.commands.ecoSkillsCommand
+import com.willfp.ecoskills.commands.skillsCommand
+import com.willfp.ecoskills.commands.statsCommand
 import com.willfp.ecoskills.effects.Effects
 import com.willfp.ecoskills.libreforge.ConditionAboveMagic
 import com.willfp.ecoskills.libreforge.ConditionBelowMagic
-import com.willfp.ecoskills.libreforge.ConditionHasSkillLevel
 import com.willfp.ecoskills.libreforge.ConditionStatAbove
 import com.willfp.ecoskills.libreforge.ConditionStatBelow
 import com.willfp.ecoskills.libreforge.ConditionStatEquals
 import com.willfp.ecoskills.libreforge.EffectAddStat
 import com.willfp.ecoskills.libreforge.EffectAddStatTemporarily
 import com.willfp.ecoskills.libreforge.EffectGiveMagic
-import com.willfp.ecoskills.libreforge.EffectGiveSkillXp
 import com.willfp.ecoskills.libreforge.EffectGiveSkillXpNaturally
 import com.willfp.ecoskills.libreforge.EffectMagicRegenMultiplier
 import com.willfp.ecoskills.libreforge.EffectMakeSkillCrit
@@ -27,44 +21,46 @@ import com.willfp.ecoskills.libreforge.EffectMultiplyAllStats
 import com.willfp.ecoskills.libreforge.EffectMultiplyMagic
 import com.willfp.ecoskills.libreforge.EffectMultiplyStat
 import com.willfp.ecoskills.libreforge.EffectMultiplyStatTemporarily
-import com.willfp.ecoskills.libreforge.EffectSkillXpMultiplier
 import com.willfp.ecoskills.libreforge.FilterMagicType
 import com.willfp.ecoskills.libreforge.FilterSkill
 import com.willfp.ecoskills.libreforge.FilterSkillCrit
-import com.willfp.ecoskills.libreforge.TriggerGainSkillXp
-import com.willfp.ecoskills.libreforge.TriggerLevelUpSkill
 import com.willfp.ecoskills.libreforge.TriggerRegenMagic
 import com.willfp.ecoskills.magic.MagicHandler
 import com.willfp.ecoskills.magic.MagicListener
 import com.willfp.ecoskills.magic.MagicTypes
+import com.willfp.ecoskills.skills.SkillLevelling
 import com.willfp.ecoskills.skills.Skills
 import com.willfp.ecoskills.skills.display.DamageIndicatorListener
 import com.willfp.ecoskills.skills.display.GainXPDisplay
 import com.willfp.ecoskills.skills.display.LevelUpDisplay
-import com.willfp.ecoskills.skills.display.TemporaryBossBarHandler
 import com.willfp.ecoskills.skills.isInDisabledWorld
 import com.willfp.ecoskills.stats.StatModifierListener
 import com.willfp.ecoskills.stats.Stats
-import com.willfp.libreforge.SimpleProvidedHolder
-import com.willfp.libreforge.conditions.Conditions
-import com.willfp.libreforge.filters.Filters
-import com.willfp.libreforge.loader.LibreforgePlugin
-import com.willfp.libreforge.loader.configs.ConfigCategory
-import com.willfp.libreforge.registerSpecificHolderProvider
-import com.willfp.libreforge.triggers.Triggers
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
-import com.willfp.eco.util.formatEco
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.modules.leaderboards.Leaderboards
+import wiki.ecohub.modules.leaderboards.registerCategoryTopPlaceholders
+import wiki.ecohub.provider.metrics.EcoMetricsChart
+import wiki.ecohub.rules.condition.Conditions
+import wiki.ecohub.rules.filter.Filters
+import wiki.ecohub.rules.holder.SimpleProvidedHolder
+import wiki.ecohub.rules.holder.registerSpecificHolderProvider
+import wiki.ecohub.rules.trigger.Triggers
+import wiki.ecohub.ui.text.formatEco
+import wiki.ecohub.rules.effect.Effects as RuleEffects
 
 internal lateinit var plugin: EcoSkillsPlugin
     private set
 
-class EcoSkillsPlugin : LibreforgePlugin() {
+class EcoSkillsPlugin : EcoPlugin() {
     init {
         plugin = this
     }
 
-    override fun loadConfigCategories(): List<ConfigCategory> {
+    override fun loadConfigCategories(): List<NativeConfigCategory> {
         return listOf(
             MagicTypes,
             Stats,
@@ -81,26 +77,22 @@ class EcoSkillsPlugin : LibreforgePlugin() {
                     .map { SimpleProvidedHolder(it) }
         }
 
-        com.willfp.libreforge.effects.Effects.register(EffectAddStat)
-        com.willfp.libreforge.effects.Effects.register(EffectMultiplyStat)
-        com.willfp.libreforge.effects.Effects.register(EffectSkillXpMultiplier)
-        com.willfp.libreforge.effects.Effects.register(EffectGiveSkillXp)
-        com.willfp.libreforge.effects.Effects.register(EffectMultiplyAllStats)
-        com.willfp.libreforge.effects.Effects.register(EffectMakeSkillCrit)
-        com.willfp.libreforge.effects.Effects.register(EffectGiveMagic)
-        com.willfp.libreforge.effects.Effects.register(EffectMultiplyMagic)
-        com.willfp.libreforge.effects.Effects.register(EffectGiveSkillXpNaturally)
-        com.willfp.libreforge.effects.Effects.register(EffectAddStatTemporarily)
-        com.willfp.libreforge.effects.Effects.register(EffectMultiplyStatTemporarily)
-        com.willfp.libreforge.effects.Effects.register(EffectMagicRegenMultiplier)
+        RuleEffects.register(EffectAddStat)
+        RuleEffects.register(EffectMultiplyStat)
+        RuleEffects.register(EffectMultiplyAllStats)
+        RuleEffects.register(EffectMakeSkillCrit)
+        RuleEffects.register(EffectGiveMagic)
+        RuleEffects.register(EffectMultiplyMagic)
+        RuleEffects.register(EffectGiveSkillXpNaturally)
+        RuleEffects.register(EffectAddStatTemporarily)
+        RuleEffects.register(EffectMultiplyStatTemporarily)
+        RuleEffects.register(EffectMagicRegenMultiplier)
         Conditions.register(ConditionStatAbove)
         Conditions.register(ConditionStatBelow)
         Conditions.register(ConditionStatEquals)
-        Conditions.register(ConditionHasSkillLevel)
         Conditions.register(ConditionBelowMagic)
         Conditions.register(ConditionAboveMagic)
-        Triggers.register(TriggerGainSkillXp)
-        Triggers.register(TriggerLevelUpSkill)
+        SkillLevelling.register(this)
         Triggers.register(TriggerRegenMagic)
         Filters.register(FilterSkill)
         Filters.register(FilterSkillCrit)
@@ -131,17 +123,16 @@ class EcoSkillsPlugin : LibreforgePlugin() {
 
         ActionBarHandler.reload()
 
-        TemporaryBossBarHandler.startTicking()
         MagicHandler.startTicking()
         GainXPDisplay.startTickingSounds()
         LevelUpDisplay.startTickingSounds()
     }
 
-    override fun loadPluginCommands(): List<PluginCommand> {
+    override fun loadPluginCommands(): List<EcoCommand> {
         return listOf(
-            CommandEcoSkills,
-            CommandSkills,
-            CommandStats
+            ecoSkillsCommand(),
+            skillsCommand(),
+            statsCommand()
         )
     }
 

@@ -1,34 +1,24 @@
 package com.willfp.ecoskills.commands
 
-import com.willfp.eco.core.actionbar.PersistentActionBars
-import com.willfp.eco.core.command.impl.Subcommand
-import com.willfp.ecoskills.actionbar.isPersistentActionBarEnabled
+import com.willfp.ecoskills.actionbar.persistentActionBarToggle
 import com.willfp.ecoskills.actionbar.sendCompatibleActionBarMessage
-import com.willfp.ecoskills.actionbar.togglePersistentActionBar
-import com.willfp.ecoskills.plugin
-import org.bukkit.entity.Player
+import org.bukkit.command.CommandSender
+import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.core.command.toggleSubcommand
+import wiki.ecohub.ui.display.actionbar.PersistentActionBars
 
-object CommandToggleActionBar : Subcommand(
-    plugin,
-    "toggleactionbar",
-    "ecoskills.command.toggleactionbar",
-    true
-) {
-
-    override fun onExecute(player: Player, args: List<String>) {
-        when (player.isPersistentActionBarEnabled) {
-            true -> {
-                player.sendCompatibleActionBarMessage("")
-                player.sendMessage(plugin.langYml.getMessage("disabled-actionbar"))
-            }
-
-            false -> player.sendMessage(plugin.langYml.getMessage("enabled-actionbar"))
-        }
-
-        player.togglePersistentActionBar()
-
-        if (player.isPersistentActionBarEnabled) {
-            PersistentActionBars.refresh(player)
+internal fun CommandBuilder<CommandSender>.toggleActionBarCommand() {
+    toggleSubcommand(
+        name = "toggleactionbar",
+        permission = "ecoskills.command.toggleactionbar",
+        toggle = persistentActionBarToggle,
+        enabledKey = "enabled-actionbar",
+        disabledKey = "disabled-actionbar"
+    ) { enabled ->
+        if (enabled) {
+            PersistentActionBars.refresh(sender)
+        } else {
+            sender.sendCompatibleActionBarMessage("")
         }
     }
 }

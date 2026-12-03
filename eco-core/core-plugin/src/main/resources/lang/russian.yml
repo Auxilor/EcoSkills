@@ -1,0 +1,152 @@
+# Russian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#ff00ae&lEcoSkills&r &8» &r"
+  no-permission: "&cУ тебя нет прав на это!"
+  not-player: "&cЭту команду может выполнить только игрок"
+  invalid-command: "&cНеизвестная подкоманда!"
+  reloaded: "Перезагружено за %time%ms! Загружено навыков: %skills%, характеристик: %stats%."
+
+  invalid-player: "&cНеверный игрок!"
+  invalid-skill: "&cНеверный навык!"
+  reset-player: "&fИгрок сброшен!"
+  recounted-player: "&fИгрок пересчитан!"
+  invalid-skill-stat-magic: "&cНеверный ID навыка, характеристики или магии!"
+  invalid-amount: "&cНеверное количество!"
+  gave-skill-xp: "Игроку %player% выдано %amount% опыта %obj%!"
+  gained-skill-xp: "Игроку %player% выдано %amount% опыта %obj% (с уведомлением)!"
+  set-skill-level: "Уровень %obj% игрока %player% установлен на %amount%!"
+  gave-stat: "Игроку %player% выдано %amount% %obj%&r!"
+  set-stat: "%obj% игрока %player% установлено на %amount%!"
+  gave-magic: "Игроку %player% выдано %amount% %obj%&r!"
+  enabled-actionbar: "&fТы &aвключил &fпанель действий!"
+  disabled-actionbar: "&fТы &cвыключил &fпанель действий!"
+  enabled-xp-gain-sound: "&fТы &aвключил &fзвуки получения опыта!"
+  disabled-xp-gain-sound: "&fТы &cвыключил &fзвуки получения опыта!"
+  actionbar-disabled: "&cПанель действий отключена на этом сервере."
+  resetting-all-players: "&fСброс всех игроков... (это может занять время)"
+  reset-all-players: "&fВсе игроки сброшены!"
+  recounting-all-players: "&fПересчёт всех игроков... (это может занять время)"
+  recounted-all-players: "&fВсе игроки пересчитаны!"
+
+learning-skill: "Изучение нового навыка..."
+
+line-wrap-color: "&8"
+
+top-line-format: "%rank%. %player% - %level%"
+top:
+  empty-position: "&cН/Д"
+  format:
+    - "---- Рейтинг навыков ----"
+    - "%lines%"
+
+menu:
+  title: "Твои навыки"
+
+stats-gui:
+  title: "Твои характеристики"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      player-info:
+        name: "&fСтатистика %player%&f:"
+        lore:
+          - "&f"
+          - " %ecoskills_defense_name%&f %ecoskills_defense_base% &e%ecoskills_defense_bonus%"
+          - " %ecoskills_strength_name%&f %ecoskills_strength_base% &e%ecoskills_strength_bonus%"
+          - " %ecoskills_crit_chance_name%&f %ecoskills_crit_chance_base%% &e%ecoskills_crit_chance_bonus%"
+          - " %ecoskills_crit_damage_name%&f %ecoskills_crit_damage_base% &e%ecoskills_crit_damage_bonus%"
+          - " %ecoskills_speed_name%&f %ecoskills_speed_base% &e%ecoskills_speed_bonus%"
+          - " %ecoskills_wisdom_name%&f %ecoskills_wisdom_base% &e%ecoskills_wisdom_bonus%"
+          - " %ecoskills_ferocity_name%&f %ecoskills_ferocity_base% &e%ecoskills_ferocity_bonus%"
+          - "&f"
+          - "&7Общий уровень навыков: &f%ecoskills_total_skill_level%"
+          - "&7Средний уровень навыков: &f%ecoskills_average_skill_level%"
+        view-more:
+          - ""
+          - "&eНажми, чтобы узнать больше!"
+      skill-icon:
+        lore:
+          - "&8&o%description%"
+          - "&f"
+          - "%gui_lore%"
+          - "&f"
+          - "&fПрогресс до следующего уровня:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          - "&f"
+          - "&eНажми, чтобы увидеть прогресс уровней!"
+      unknown-skill-icon:
+        name: "&#964b00Неизвестный навык"
+        lore:
+          - "&7Продолжай играть, чтобы узнать"
+          - "&7и прокачать этот навык!"
+      close:
+        name: "&cЗакрыть"
+    stats-gui:
+      stat-icon:
+        lore:
+          - "&fУровень: &a%level%"
+          - "&8&o%description%"
+      back:
+        name: "&eНазад"
+      close:
+        name: "&cЗакрыть"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&fПредыдущая страница"
+        next-page:
+          name:
+            active: "&fСледующая страница"
+            inactive: "&7Следующая страница"
+        close:
+          name: "&cЗакрыть"
+        unlocked:
+          lore:
+            - "&f"
+            - "&fНаграды:"
+            - "%rewards%"
+            - "&f"
+            - "&aОТКРЫТО"
+        in-progress:
+          lore:
+            - "&f"
+            - "&fНаграды:"
+            - "%rewards%"
+            - "&f"
+            - "&fПрогресс:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          lore:
+            - "&f"
+            - "&fНаграды:"
+            - "%rewards%"
+    skills:
+      level-up:
+        message:
+          message:
+            - "&f"
+            - " &#ff00aeТы повысил &d%skill%&#ff00ae до &eуровня %level_numeral%&#ff00ae!"
+            - "&f"
+            - " &#ff00ae&lНАГРАДЫ:"
+            - "%rewards%"
+            - "&f"
+        title:
+          title: "&a%skill%&6: новый уровень!"

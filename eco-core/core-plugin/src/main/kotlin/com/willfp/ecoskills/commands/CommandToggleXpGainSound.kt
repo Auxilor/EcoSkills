@@ -1,27 +1,16 @@
 package com.willfp.ecoskills.commands
 
-import com.willfp.eco.core.command.impl.Subcommand
-import com.willfp.ecoskills.plugin
-import com.willfp.ecoskills.skills.display.isXPGainSoundEnabled
-import com.willfp.ecoskills.skills.display.toggleXPGainSound
-import org.bukkit.entity.Player
+import com.willfp.ecoskills.skills.display.xpGainSoundToggle
+import org.bukkit.command.CommandSender
+import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.core.command.toggleSubcommand
 
-object CommandToggleXpGainSound : Subcommand(
-    plugin,
-    "togglexpgainsound",
-    "ecoskills.command.togglexpgainsound",
-    true
-) {
-
-    override fun onExecute(player: Player, args: List<String>) {
-        when (player.isXPGainSoundEnabled) {
-            true -> {
-                player.sendMessage(plugin.langYml.getMessage("disabled-xp-gain-sound"))
-            }
-
-            false -> player.sendMessage(plugin.langYml.getMessage("enabled-xp-gain-sound"))
-        }
-
-        player.toggleXPGainSound()
-    }
+internal fun CommandBuilder<CommandSender>.toggleXpGainSoundCommand() {
+    toggleSubcommand(
+        name = "togglexpgainsound",
+        permission = "ecoskills.command.togglexpgainsound",
+        toggle = xpGainSoundToggle,
+        enabledKey = "enabled-xp-gain-sound",
+        disabledKey = "disabled-xp-gain-sound"
+    )
 }

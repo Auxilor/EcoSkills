@@ -1,14 +1,5 @@
 package com.willfp.ecoskills.skills.display
 
-import com.willfp.eco.core.cache.EcoCache
-import com.willfp.eco.core.data.keys.PersistentDataKey
-import com.willfp.eco.core.data.keys.PersistentDataKeyType
-import com.willfp.eco.core.data.profile
-import com.willfp.eco.core.placeholder.context.placeholderContext
-import com.willfp.eco.core.sound.PlayableSound
-import com.willfp.eco.util.formatEco
-import com.willfp.eco.util.namespacedKeyOf
-import com.willfp.eco.util.toNiceString
 import com.willfp.ecoskills.actionbar.ActionBarHandler
 import com.willfp.ecoskills.actionbar.sendCompatibleActionBarMessage
 import com.willfp.ecoskills.api.event.PlayerSkillXPGainEvent
@@ -17,15 +8,28 @@ import com.willfp.ecoskills.api.getSkillLevel
 import com.willfp.ecoskills.api.getSkillProgress
 import com.willfp.ecoskills.api.getSkillXP
 import com.willfp.ecoskills.plugin
-import com.willfp.ecoskills.runOwned
 import com.willfp.ecoskills.skills.Skill
+import net.kyori.adventure.bossbar.BossBar
+import net.kyori.adventure.text.Component
 import org.bukkit.Bukkit
-import org.bukkit.boss.BarColor
-import org.bukkit.boss.BarStyle
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
+import wiki.ecohub.core.platform.namespacedKeyOf
+import wiki.ecohub.core.stdlib.toNiceString
+import wiki.ecohub.data.PersistentDataKey
+import wiki.ecohub.data.PersistentDataKeyType
+import wiki.ecohub.data.cache.EcoCache
+import wiki.ecohub.game.entity.player.PlayerToggle
+import wiki.ecohub.game.entity.runOwned
+import wiki.ecohub.game.sound.PlayableSound
+import wiki.ecohub.ui.display.bossbar.PlayerBossBars
+import wiki.ecohub.ui.display.bossbar.getBossBarColor
+import wiki.ecohub.ui.display.bossbar.getBossBarOverlay
+import wiki.ecohub.ui.placeholder.placeholderContext
+import wiki.ecohub.ui.text.formatEco
+import wiki.ecohub.ui.text.toComponent
 import java.time.Duration
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -36,9 +40,8 @@ private val xpGainSoundEnabledKey = PersistentDataKey(
     true
 )
 
-fun Player.toggleXPGainSound() {
-    this.profile.write(xpGainSoundEnabledKey, !this.profile.read(xpGainSoundEnabledKey))
-}
+/** If a player hears the XP gain sound. */
+internal val xpGainSoundToggle = PlayerToggle(xpGainSoundEnabledKey)
 
 data class PlayerSkill(
     val player: UUID,
@@ -50,7 +53,7 @@ private fun playerSkill(player: Player, skill: Skill): PlayerSkill {
 }
 
 val Player.isXPGainSoundEnabled: Boolean
-    get() = this.profile.read(xpGainSoundEnabledKey)
+    get() = xpGainSoundToggle.isEnabled(this)
 
 object GainXPDisplay : Listener {
     private val gainCache: EcoCache<PlayerSkill, Double> = EcoCache.builder<PlayerSkill, Double>().expireAfterWrite(Duration.ofSeconds(3))
@@ -67,7 +70,7 @@ object GainXPDisplay : Listener {
             while (iterator.hasNext()) {
                 val player = Bukkit.getPlayer(iterator.next())
                 iterator.remove()
-                player?.runOwned { sound?.playTo(player) }
+                player?.runOwned(plugin) { sound?.playTo(player) }
             }
         }
     }
@@ -100,14 +103,20 @@ object GainXPDisplay : Listener {
         val message = plugin.configYml.getString("skills.gain-xp.boss-bar.format")
             .formatMessage(event)
 
-        player.sendTemporaryBossBar(
-            message,
-            event.skill.id,
-            plugin.configYml.getInt("skills.gain-xp.boss-bar.duration"),
-            BarColor.valueOf(plugin.configYml.getString("skills.gain-xp.boss-bar.color").uppercase()),
-            BarStyle.valueOf(plugin.configYml.getString("skills.gain-xp.boss-bar.style").uppercase()),
-            player.getSkillProgress(skill).coerceIn(0.0..1.0)
-        )
+        val color = plugin.configYml.getBossBarColor("skills.gain-xp.boss-bar.color")
+        val overlay = plugin.configYml.getBossBarOverlay("skills.gain-xp.boss-bar.style")
+
+        PlayerBossBars.showTemporarily(
+            player,
+            "ecoskills:xp_${skill.id}",
+            plugin.configYml.getInt("skills.gain-xp.boss-bar.duration").toLong(),
+            create = { BossBar.bossBar(Component.empty(), 0f, color, overlay) }
+        ) { bar ->
+            bar.name(message.toComponent())
+                .progress(player.getSkillProgress(skill).coerceIn(0.0..1.0).toFloat())
+                .color(color)
+                .overlay(overlay)
+        }
     }
 
     private fun handleActionBar(event: PlayerSkillXPGainEvent) {

@@ -1,0 +1,152 @@
+# Spanish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#ff00ae&lEcoSkills&r &8» &r"
+  no-permission: "&c¡No tienes permiso para hacer esto!"
+  not-player: "&cEste comando solo puede usarlo un jugador"
+  invalid-command: "&c¡Subcomando desconocido!"
+  reloaded: "¡Recargado en %time%ms! %skills% habilidades y %stats% estadísticas cargadas."
+
+  invalid-player: "&c¡Jugador no válido!"
+  invalid-skill: "&c¡Habilidad no válida!"
+  reset-player: "&f¡Jugador reiniciado!"
+  recounted-player: "&f¡Jugador recalculado!"
+  invalid-skill-stat-magic: "&c¡ID de habilidad, estadística o magia no válido!"
+  invalid-amount: "&c¡Cantidad no válida!"
+  gave-skill-xp: "¡Se dio a %player% %amount% de experiencia de %obj%!"
+  gained-skill-xp: "¡Se dio a %player% %amount% de experiencia de %obj% (con notificación)!"
+  set-skill-level: "¡Nivel de %obj% de %player% establecido en %amount%!"
+  gave-stat: "¡Se dio a %player% %amount% de %obj%&r!"
+  set-stat: "¡%obj% de %player% establecido en %amount%!"
+  gave-magic: "¡Se dio a %player% %amount% de %obj%&r!"
+  enabled-actionbar: "&f¡Has &aactivado &fla barra de acción!"
+  disabled-actionbar: "&f¡Has &cdesactivado &fla barra de acción!"
+  enabled-xp-gain-sound: "&f¡Has &aactivado &flos sonidos de XP!"
+  disabled-xp-gain-sound: "&f¡Has &cdesactivado &flos sonidos de XP!"
+  actionbar-disabled: "&cLa barra de acción está desactivada en este servidor."
+  resetting-all-players: "&fReiniciando a todos los jugadores... (puede tardar un rato)"
+  reset-all-players: "&f¡Todos los jugadores reiniciados!"
+  recounting-all-players: "&fRecalculando a todos los jugadores... (puede tardar un rato)"
+  recounted-all-players: "&f¡Todos los jugadores recalculados!"
+
+learning-skill: "Aprendiendo nueva habilidad..."
+
+line-wrap-color: "&8"
+
+top-line-format: "%rank%. %player% - %level%"
+top:
+  empty-position: "&cN/D"
+  format:
+    - "---- Clasificación de habilidades ----"
+    - "%lines%"
+
+menu:
+  title: "Tus habilidades"
+
+stats-gui:
+  title: "Tus estadísticas"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      player-info:
+        name: "&fEstadísticas de %player%&f:"
+        lore:
+          - "&f"
+          - " %ecoskills_defense_name%&f %ecoskills_defense_base% &e%ecoskills_defense_bonus%"
+          - " %ecoskills_strength_name%&f %ecoskills_strength_base% &e%ecoskills_strength_bonus%"
+          - " %ecoskills_crit_chance_name%&f %ecoskills_crit_chance_base%% &e%ecoskills_crit_chance_bonus%"
+          - " %ecoskills_crit_damage_name%&f %ecoskills_crit_damage_base% &e%ecoskills_crit_damage_bonus%"
+          - " %ecoskills_speed_name%&f %ecoskills_speed_base% &e%ecoskills_speed_bonus%"
+          - " %ecoskills_wisdom_name%&f %ecoskills_wisdom_base% &e%ecoskills_wisdom_bonus%"
+          - " %ecoskills_ferocity_name%&f %ecoskills_ferocity_base% &e%ecoskills_ferocity_bonus%"
+          - "&f"
+          - "&7Nivel total de habilidades: &f%ecoskills_total_skill_level%"
+          - "&7Nivel medio de habilidades: &f%ecoskills_average_skill_level%"
+        view-more:
+          - ""
+          - "&e¡Haz clic para ver más!"
+      skill-icon:
+        lore:
+          - "&8&o%description%"
+          - "&f"
+          - "%gui_lore%"
+          - "&f"
+          - "&fProgreso al siguiente nivel:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          - "&f"
+          - "&e¡Haz clic para ver la progresión de niveles!"
+      unknown-skill-icon:
+        name: "&#964b00Habilidad desconocida"
+        lore:
+          - "&7¡Sigue jugando para descubrir"
+          - "&7y mejorar esta habilidad!"
+      close:
+        name: "&cCerrar"
+    stats-gui:
+      stat-icon:
+        lore:
+          - "&fNivel: &a%level%"
+          - "&8&o%description%"
+      back:
+        name: "&eVolver"
+      close:
+        name: "&cCerrar"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&fPágina anterior"
+        next-page:
+          name:
+            active: "&fPágina siguiente"
+            inactive: "&7Página siguiente"
+        close:
+          name: "&cCerrar"
+        unlocked:
+          lore:
+            - "&f"
+            - "&fRecompensas:"
+            - "%rewards%"
+            - "&f"
+            - "&aDESBLOQUEADO"
+        in-progress:
+          lore:
+            - "&f"
+            - "&fRecompensas:"
+            - "%rewards%"
+            - "&f"
+            - "&fProgreso:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          lore:
+            - "&f"
+            - "&fRecompensas:"
+            - "%rewards%"
+    skills:
+      level-up:
+        message:
+          message:
+            - "&f"
+            - " &#ff00ae¡Has subido &d%skill%&#ff00ae al &eNivel %level_numeral%&#ff00ae!"
+            - "&f"
+            - " &#ff00ae&lRECOMPENSAS:"
+            - "%rewards%"
+            - "&f"
+        title:
+          title: "&a¡%skill% &6ha subido de nivel!"
