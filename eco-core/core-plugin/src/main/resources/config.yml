@@ -222,12 +222,9 @@ level-gui:
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
     next-page:
-      item:
-        active: arrow
-        inactive: gray_dye
-      name:
-        active: "&fNext Page"
-        inactive: "&7Next Page"
+      item: arrow
+      name: "&fNext Page"
+      item-inactive: gray_dye name:"&7Next Page"
       location:
         row: 6
         column: 6

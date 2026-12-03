@@ -112,9 +112,8 @@ configs:
         prev-page:
           name: "&fÖnceki Sayfa"
         next-page:
-          name:
-            active: "&fSonraki Sayfa"
-            inactive: "&7Sonraki Sayfa"
+          name: "&fSonraki Sayfa"
+          item-inactive: "gray_dye name:\"&7Sonraki Sayfa\""
         close:
           name: "&cKapat"
         unlocked:

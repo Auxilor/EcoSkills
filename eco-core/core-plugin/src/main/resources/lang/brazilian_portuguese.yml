@@ -112,9 +112,8 @@ configs:
         prev-page:
           name: "&fPágina anterior"
         next-page:
-          name:
-            active: "&fPróxima página"
-            inactive: "&7Próxima página"
+          name: "&fPróxima página"
+          item-inactive: "gray_dye name:\"&7Próxima página\""
         close:
           name: "&cFechar"
         unlocked:
