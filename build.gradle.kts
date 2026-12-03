@@ -2,11 +2,11 @@
 import wiki.ecohub.gradle.modules.EcoModulesExtension
 
 plugins {
-    kotlin("jvm") version "2.3.0"
+    kotlin("jvm") version "2.4.21"
     id("java")
     id("java-library")
     id("maven-publish")
-    id("com.gradleup.shadow") version "9.3.1"
+    id("com.gradleup.shadow") version "9.6.1"
     id("wiki.ecohub.eco-modules") version "1.0.0"
 }
 
@@ -110,8 +110,8 @@ allprojects {
     }
 
     dependencies {
-        compileOnly("org.jetbrains:annotations:26.0.2")
-        compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.3.0")
+        compileOnly("org.jetbrains:annotations:26.1.0")
+        compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.4.21")
     }
 
     tasks {
