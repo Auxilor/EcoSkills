@@ -62,7 +62,7 @@ class SkillIcon(
     }
 
     private val unknownSlot = slot(
-        Items.lookup(plugin.configYml.getString("gui.unknown-skill-icon.icon")).getItem().clone().modify {
+        Items.lookup(plugin.configYml.getString("gui.unknown-skill-icon.item")).getItem().clone().modify {
             setDisplayName(
                 plugin.configYml.getFormattedString("gui.unknown-skill-icon.name")
             )
