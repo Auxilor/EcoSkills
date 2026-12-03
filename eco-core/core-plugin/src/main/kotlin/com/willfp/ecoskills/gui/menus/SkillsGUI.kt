@@ -7,6 +7,7 @@ import org.bukkit.entity.Player
 import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.setMask
@@ -20,7 +21,7 @@ object SkillsGUI {
     }
 
     private fun buildMenu(): Menu {
-        return menu(plugin.configYml.getInt("gui.rows")) {
+        return menu(plugin.configYml.getGUIRows("gui")) {
             setTitle(plugin.langYml.getFormattedString("menu.title"))
 
             setMask(plugin.configYml, "gui")

@@ -8,6 +8,7 @@ import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.setMask
@@ -21,7 +22,7 @@ object StatsGUI {
     }
 
     private fun buildMenu(): Menu {
-        return menu(plugin.configYml.getInt("stats-gui.rows")) {
+        return menu(plugin.configYml.getGUIRows("stats-gui")) {
             setTitle(plugin.langYml.getString("stats-gui.title"))
 
             setMask(plugin.configYml, "stats-gui")
