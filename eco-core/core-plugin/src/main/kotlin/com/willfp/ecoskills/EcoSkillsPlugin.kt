@@ -50,6 +50,7 @@ import wiki.ecohub.rules.holder.SimpleProvidedHolder
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider
 import wiki.ecohub.rules.trigger.Triggers
 import wiki.ecohub.ui.text.formatEco
+import wiki.ecohub.rules.effect.Effects as RuleEffects
 
 internal lateinit var plugin: EcoSkillsPlugin
     private set
@@ -76,16 +77,16 @@ class EcoSkillsPlugin : EcoPlugin() {
                     .map { SimpleProvidedHolder(it) }
         }
 
-        wiki.ecohub.rules.effect.Effects.register(EffectAddStat)
-        wiki.ecohub.rules.effect.Effects.register(EffectMultiplyStat)
-        wiki.ecohub.rules.effect.Effects.register(EffectMultiplyAllStats)
-        wiki.ecohub.rules.effect.Effects.register(EffectMakeSkillCrit)
-        wiki.ecohub.rules.effect.Effects.register(EffectGiveMagic)
-        wiki.ecohub.rules.effect.Effects.register(EffectMultiplyMagic)
-        wiki.ecohub.rules.effect.Effects.register(EffectGiveSkillXpNaturally)
-        wiki.ecohub.rules.effect.Effects.register(EffectAddStatTemporarily)
-        wiki.ecohub.rules.effect.Effects.register(EffectMultiplyStatTemporarily)
-        wiki.ecohub.rules.effect.Effects.register(EffectMagicRegenMultiplier)
+        RuleEffects.register(EffectAddStat)
+        RuleEffects.register(EffectMultiplyStat)
+        RuleEffects.register(EffectMultiplyAllStats)
+        RuleEffects.register(EffectMakeSkillCrit)
+        RuleEffects.register(EffectGiveMagic)
+        RuleEffects.register(EffectMultiplyMagic)
+        RuleEffects.register(EffectGiveSkillXpNaturally)
+        RuleEffects.register(EffectAddStatTemporarily)
+        RuleEffects.register(EffectMultiplyStatTemporarily)
+        RuleEffects.register(EffectMagicRegenMultiplier)
         Conditions.register(ConditionStatAbove)
         Conditions.register(ConditionStatBelow)
         Conditions.register(ConditionStatEquals)

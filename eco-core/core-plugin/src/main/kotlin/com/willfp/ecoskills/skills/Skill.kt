@@ -39,6 +39,7 @@ import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.placeholder.type.PlayerPlaceholder
 import wiki.ecohub.ui.text.formatEco
 import java.util.concurrent.ConcurrentHashMap
+import wiki.ecohub.rules.effect.Effects as RuleEffects
 
 class Skill(
     id: String,
@@ -109,7 +110,7 @@ class Skill(
         )
     }
 
-    private val levelUpEffects = wiki.ecohub.rules.effect.Effects.compileChain(
+    private val levelUpEffects = RuleEffects.compileChain(
         config.getSubsections("level-up-effects"),
         NormalExecutorFactory.create(),
         ViolationContext(plugin, "Skill $id level-up-effects")
