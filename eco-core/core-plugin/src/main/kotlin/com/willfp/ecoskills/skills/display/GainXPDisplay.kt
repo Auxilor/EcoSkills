@@ -21,7 +21,7 @@ import wiki.ecohub.core.stdlib.toNiceString
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
 import wiki.ecohub.data.cache.EcoCache
-import wiki.ecohub.game.entity.player.profile
+import wiki.ecohub.game.entity.player.PlayerToggle
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.ui.display.bossbar.PlayerBossBars
@@ -40,9 +40,8 @@ private val xpGainSoundEnabledKey = PersistentDataKey(
     true
 )
 
-fun Player.toggleXPGainSound() {
-    this.profile.write(xpGainSoundEnabledKey, !this.profile.read(xpGainSoundEnabledKey))
-}
+/** If a player hears the XP gain sound. */
+internal val xpGainSoundToggle = PlayerToggle(xpGainSoundEnabledKey)
 
 data class PlayerSkill(
     val player: UUID,
@@ -54,7 +53,7 @@ private fun playerSkill(player: Player, skill: Skill): PlayerSkill {
 }
 
 val Player.isXPGainSoundEnabled: Boolean
-    get() = this.profile.read(xpGainSoundEnabledKey)
+    get() = xpGainSoundToggle.isEnabled(this)
 
 object GainXPDisplay : Listener {
     private val gainCache: EcoCache<PlayerSkill, Double> = EcoCache.builder<PlayerSkill, Double>().expireAfterWrite(Duration.ofSeconds(3))

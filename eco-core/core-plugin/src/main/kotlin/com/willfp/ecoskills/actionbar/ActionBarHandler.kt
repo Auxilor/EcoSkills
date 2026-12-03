@@ -11,8 +11,8 @@ import wiki.ecohub.core.platform.namespacedKeyOf
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
 import wiki.ecohub.game.entity.getAttributeValue
+import wiki.ecohub.game.entity.player.PlayerToggle
 import wiki.ecohub.game.entity.player.asAudience
-import wiki.ecohub.game.entity.player.profile
 import wiki.ecohub.ui.display.actionbar.PersistentActionBar
 import wiki.ecohub.ui.display.actionbar.PersistentActionBars
 import wiki.ecohub.ui.placeholder.InjectablePlaceholder
@@ -28,12 +28,11 @@ private val actionBarEnabledKey = PersistentDataKey(
     true
 )
 
-fun Player.togglePersistentActionBar() {
-    this.profile.write(actionBarEnabledKey, !this.profile.read(actionBarEnabledKey))
-}
+/** If a player sees the persistent skills action bar. */
+internal val persistentActionBarToggle = PlayerToggle(actionBarEnabledKey)
 
 val Player.isPersistentActionBarEnabled: Boolean
-    get() = this.profile.read(actionBarEnabledKey)
+    get() = persistentActionBarToggle.isEnabled(this)
 
 fun Player.sendCompatibleActionBarMessage(message: String) {
     this.asAudience().sendActionBar(message.toComponent())
@@ -104,7 +103,7 @@ object ActionBarHandler {
             ) { it.health.toInt().toString() },
             PlayerStaticPlaceholder(
                 "max_health"
-            ) { it.getAttributeValue("minecraft:max_health")?.toInt()?.toString() ?: "20" },
+            ) { player -> player.getAttributeValue("minecraft:max_health")?.let { "${it.toInt()}" } ?: "20" },
         )
 
         override fun getPlaceholderInjections(): List<InjectablePlaceholder> {
