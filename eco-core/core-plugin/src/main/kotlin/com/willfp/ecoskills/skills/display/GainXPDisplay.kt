@@ -29,10 +29,10 @@ import wiki.ecohub.ui.display.bossbar.getBossBarColor
 import wiki.ecohub.ui.display.bossbar.getBossBarOverlay
 import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.text.formatEco
+import wiki.ecohub.ui.text.toComponent
 import java.time.Duration
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
-import wiki.ecohub.ui.text.toComponent
 
 private val xpGainSoundEnabledKey = PersistentDataKey(
     namespacedKeyOf("ecoskills", "gain_sound_enabled"),
