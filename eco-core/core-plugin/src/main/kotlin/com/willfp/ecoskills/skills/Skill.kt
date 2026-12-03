@@ -1,6 +1,7 @@
 package com.willfp.ecoskills.skills
 
 import com.willfp.ecoskills.Levellable
+import com.willfp.ecoskills.api.gainSkillXP
 import com.willfp.ecoskills.api.getFormattedRequiredXP
 import com.willfp.ecoskills.api.getSkillLevel
 import com.willfp.ecoskills.api.getSkillProgress
@@ -8,7 +9,6 @@ import com.willfp.ecoskills.api.getSkillXP
 import com.willfp.ecoskills.effects.Effects
 import com.willfp.ecoskills.gui.components.SkillIcon
 import com.willfp.ecoskills.gui.menus.SkillLevelGUI
-import com.willfp.ecoskills.libreforge.TriggerLevelUpSkill
 import com.willfp.ecoskills.plugin
 import com.willfp.ecoskills.stats.Stats
 import com.willfp.ecoskills.util.InvalidConfigurationException
@@ -33,6 +33,7 @@ import wiki.ecohub.modules.progression.LevelUpDispatcher
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.counter.Counters
+import wiki.ecohub.rules.holder.EmptyProvidedHolder
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.placeholder.type.PlayerPlaceholder
@@ -182,7 +183,12 @@ class Skill(
     }
 
     override fun onRegister() {
-        val accumulator = SkillXPAccumulator(this)
+        val accumulator = SkillLevelling.xpAccumulator(
+            plugin,
+            afkConfigKey = "skills.prevent-levelling-while-afk",
+            ignoreCreative = true,
+            canGain = { player -> conditions.areMet(player.toDispatcher(), EmptyProvidedHolder) }
+        ) { player, xp -> player.gainSkillXP(this, xp) }
 
         for (counter in xpGainMethods) {
             counter.bind(accumulator)
@@ -325,7 +331,7 @@ class Skill(
             // level-up-effects config.
             LevelUpDispatcher.dispatch(
                 player.toDispatcher(),
-                TriggerLevelUpSkill,
+                SkillLevelling.levelUpTrigger,
                 levelUpEffects,
                 level,
                 TriggerData(

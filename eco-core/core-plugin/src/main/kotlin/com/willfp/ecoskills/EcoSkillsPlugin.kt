@@ -8,14 +8,12 @@ import com.willfp.ecoskills.commands.statsCommand
 import com.willfp.ecoskills.effects.Effects
 import com.willfp.ecoskills.libreforge.ConditionAboveMagic
 import com.willfp.ecoskills.libreforge.ConditionBelowMagic
-import com.willfp.ecoskills.libreforge.ConditionHasSkillLevel
 import com.willfp.ecoskills.libreforge.ConditionStatAbove
 import com.willfp.ecoskills.libreforge.ConditionStatBelow
 import com.willfp.ecoskills.libreforge.ConditionStatEquals
 import com.willfp.ecoskills.libreforge.EffectAddStat
 import com.willfp.ecoskills.libreforge.EffectAddStatTemporarily
 import com.willfp.ecoskills.libreforge.EffectGiveMagic
-import com.willfp.ecoskills.libreforge.EffectGiveSkillXp
 import com.willfp.ecoskills.libreforge.EffectGiveSkillXpNaturally
 import com.willfp.ecoskills.libreforge.EffectMagicRegenMultiplier
 import com.willfp.ecoskills.libreforge.EffectMakeSkillCrit
@@ -23,16 +21,14 @@ import com.willfp.ecoskills.libreforge.EffectMultiplyAllStats
 import com.willfp.ecoskills.libreforge.EffectMultiplyMagic
 import com.willfp.ecoskills.libreforge.EffectMultiplyStat
 import com.willfp.ecoskills.libreforge.EffectMultiplyStatTemporarily
-import com.willfp.ecoskills.libreforge.EffectSkillXpMultiplier
 import com.willfp.ecoskills.libreforge.FilterMagicType
 import com.willfp.ecoskills.libreforge.FilterSkill
 import com.willfp.ecoskills.libreforge.FilterSkillCrit
-import com.willfp.ecoskills.libreforge.TriggerGainSkillXp
-import com.willfp.ecoskills.libreforge.TriggerLevelUpSkill
 import com.willfp.ecoskills.libreforge.TriggerRegenMagic
 import com.willfp.ecoskills.magic.MagicHandler
 import com.willfp.ecoskills.magic.MagicListener
 import com.willfp.ecoskills.magic.MagicTypes
+import com.willfp.ecoskills.skills.SkillLevelling
 import com.willfp.ecoskills.skills.Skills
 import com.willfp.ecoskills.skills.display.DamageIndicatorListener
 import com.willfp.ecoskills.skills.display.GainXPDisplay
@@ -83,8 +79,6 @@ class EcoSkillsPlugin : EcoPlugin() {
 
         wiki.ecohub.rules.effect.Effects.register(EffectAddStat)
         wiki.ecohub.rules.effect.Effects.register(EffectMultiplyStat)
-        wiki.ecohub.rules.effect.Effects.register(EffectSkillXpMultiplier)
-        wiki.ecohub.rules.effect.Effects.register(EffectGiveSkillXp)
         wiki.ecohub.rules.effect.Effects.register(EffectMultiplyAllStats)
         wiki.ecohub.rules.effect.Effects.register(EffectMakeSkillCrit)
         wiki.ecohub.rules.effect.Effects.register(EffectGiveMagic)
@@ -96,11 +90,9 @@ class EcoSkillsPlugin : EcoPlugin() {
         Conditions.register(ConditionStatAbove)
         Conditions.register(ConditionStatBelow)
         Conditions.register(ConditionStatEquals)
-        Conditions.register(ConditionHasSkillLevel)
         Conditions.register(ConditionBelowMagic)
         Conditions.register(ConditionAboveMagic)
-        Triggers.register(TriggerGainSkillXp)
-        Triggers.register(TriggerLevelUpSkill)
+        SkillLevelling.register(this)
         Triggers.register(TriggerRegenMagic)
         Filters.register(FilterSkill)
         Filters.register(FilterSkillCrit)
