@@ -35,7 +35,7 @@ class SkillLevelMap(
         val change = LevelProgression.progress(skill.curve, current.level, current.xp, xp)
 
         if (change.stopReason == StopReason.INVALID_REQUIREMENT) {
-            skill.warnBrokenCurveOnce(current.level + 1)
+            skill.brokenLevelWarnings.warnOnce(current.level + 1)
         }
 
         this[skill] = SkillLevel(change.newLevel, change.newXp)

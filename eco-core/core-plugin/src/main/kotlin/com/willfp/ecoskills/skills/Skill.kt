@@ -26,20 +26,22 @@ import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.modules.leaderboards.Leaderboard
 import wiki.ecohub.modules.leaderboards.Leaderboards
 import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
+import wiki.ecohub.modules.progression.BrokenLevelWarnings
 import wiki.ecohub.modules.progression.LevelCurve
 import wiki.ecohub.modules.progression.LevelCurves
 import wiki.ecohub.modules.progression.LevelInjectable
 import wiki.ecohub.modules.progression.LevelUpDispatcher
+import wiki.ecohub.modules.progression.formatXpToReach
+import wiki.ecohub.modules.progression.getStringsForLevel
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.counter.Counters
+import wiki.ecohub.rules.effect.Effects as RuleEffects
 import wiki.ecohub.rules.holder.EmptyProvidedHolder
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.placeholder.type.PlayerPlaceholder
 import wiki.ecohub.ui.text.formatEco
-import java.util.concurrent.ConcurrentHashMap
-import wiki.ecohub.rules.effect.Effects as RuleEffects
 
 class Skill(
     id: String,
@@ -88,12 +90,8 @@ class Skill(
     val maxLevel: Int
         get() = curve.maxLevel
 
-    private val warnedBrokenLevels = ConcurrentHashMap.newKeySet<Int>()
-
-    internal fun warnBrokenCurveOnce(level: Int) {
-        if (warnedBrokenLevels.add(level)) {
-            plugin.logger.warning("Skill $id has an invalid xp requirement for level $level")
-        }
+    internal val brokenLevelWarnings = BrokenLevelWarnings(plugin.logger) { level ->
+        "Skill $id has an invalid xp requirement for level $level"
     }
 
     private val rewards = config.getSubsections("rewards").mapNotNull {
@@ -207,14 +205,7 @@ class Skill(
      */
     fun getXPRequired(level: Int): Double = curve.xpToReach(level + 1)
 
-    fun getFormattedXPRequired(level: Int): String {
-        val required = getXPRequired(level)
-        return if (required.isInfinite()) {
-            plugin.langYml.getFormattedString("infinity")
-        } else {
-            required.toNiceString()
-        }
-    }
+    fun getFormattedXPRequired(level: Int): String = curve.formatXpToReach(level + 1, plugin)
 
     /**
      * Add skill placeholders into [strings], to be shown to a [player].
@@ -297,14 +288,7 @@ class Skill(
             player = player
         )
 
-        // Determine the highest level of messages from the config that is not greater than the provided level.
-        val highestConfiguredLevel = config.getSubsection("reward-messages")
-            .getKeys(false)
-            .mapNotNull { it.toIntOrNull() } // Convert strings to Int, ignoring any that cannot be converted
-            .filter { it <= level } // Only consider levels not greater than the provided level
-            .maxOrNull() ?: 1 // Get the maximum level, default to 1 if no suitable level was found
-
-        val messages = config.getStrings("reward-messages.$highestConfiguredLevel").toMutableList()
+        val messages = config.getStringsForLevel("reward-messages", level).toMutableList()
 
         for (placeholder in loadDescriptionPlaceholders(config)) {
             val id = placeholder.id
