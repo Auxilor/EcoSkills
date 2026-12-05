@@ -30,7 +30,7 @@ class MagicAmountService(
     /** The most of [type] [player] can hold. */
     fun limit(player: Player, type: MagicType): Int = evaluate(type.limit, player).toInt()
 
-    /** One second of [type] regenerating for [player], through [PlayerRegenMagicEvent]. */
+    /** One second of [type] regenerating for [player], through [PlayerRegenMagicEvent], which can cancel it. */
     fun regen(player: Player, type: MagicType) {
         val regen = ceil(evaluate(type.regenRate, player)).toInt()
 
@@ -39,9 +39,10 @@ class MagicAmountService(
         }
 
         val event = PlayerRegenMagicEvent(player, type, regen)
-        events.dispatch(event)
 
-        give(player, type, event.amount)
+        if (events.dispatch(event)) {
+            give(player, type, event.amount)
+        }
     }
 
     /** Fills every join-on-full type in [types] for [player]. */

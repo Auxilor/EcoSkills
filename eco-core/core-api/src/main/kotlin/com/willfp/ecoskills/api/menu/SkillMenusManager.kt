@@ -1,10 +1,9 @@
-package com.willfp.ecoskills.core.menu
+package com.willfp.ecoskills.api.menu
 
 import com.willfp.ecoskills.api.skill.Skill
 import org.bukkit.entity.Player
 
-/** Opens the plugin's menus, so menus can link to each other without depending on each other. */
-interface Navigation {
+interface SkillMenusManager {
     /** The skills menu, as `/skills` opens. */
     fun openSkills(player: Player)
 

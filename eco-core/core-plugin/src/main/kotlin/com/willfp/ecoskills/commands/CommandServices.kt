@@ -1,7 +1,7 @@
 package com.willfp.ecoskills.commands
 
 import com.willfp.ecoskills.core.levelling.DisplaySettings
-import com.willfp.ecoskills.core.menu.Navigation
+import com.willfp.ecoskills.api.menu.SkillMenusManager
 import com.willfp.ecoskills.core.persistence.PlayerToggles
 import com.willfp.ecoskills.magic.service.MagicAmountService
 import com.willfp.ecoskills.magic.service.MagicService
@@ -24,6 +24,6 @@ class CommandServices(
     val resets: PlayerResetService,
     val leaderboards: LeaderboardService,
     val toggles: PlayerToggles,
-    val navigation: Navigation,
+    val navigation: SkillMenusManager,
     val settings: DisplaySettings
 )

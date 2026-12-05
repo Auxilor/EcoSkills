@@ -2,7 +2,7 @@ package com.willfp.ecoskills.skills.ui
 
 import com.willfp.ecoskills.core.levelling.DisplaySettings
 import com.willfp.ecoskills.core.menu.ItemCache
-import com.willfp.ecoskills.core.menu.Navigation
+import com.willfp.ecoskills.api.menu.SkillMenusManager
 import com.willfp.ecoskills.display.PlayerInfoIcon
 import com.willfp.ecoskills.skills.service.ProgressService
 import com.willfp.ecoskills.skills.service.Skill
@@ -24,7 +24,7 @@ class SkillsMenu(
     private val settings: SkillMenuSettings,
     private val display: DisplaySettings,
     private val text: SkillText,
-    private val navigation: Navigation
+    private val navigation: SkillMenusManager
 ) {
     @Volatile
     private var menu: Menu? = null

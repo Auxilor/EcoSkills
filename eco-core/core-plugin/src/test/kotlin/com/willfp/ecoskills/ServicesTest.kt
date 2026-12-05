@@ -3,7 +3,9 @@ package com.willfp.ecoskills
 import com.willfp.ecoskills.core.api.EcoSkillsServices
 import com.willfp.ecoskills.effects.service.Effect
 import com.willfp.ecoskills.effects.service.EffectLevelService
+import com.willfp.ecoskills.effects.service.EffectLevelsService
 import com.willfp.ecoskills.effects.service.EffectService
+import com.willfp.ecoskills.magic.service.MagicAmountsService
 import com.willfp.ecoskills.magic.service.MagicService
 import com.willfp.ecoskills.magic.service.MagicType
 import com.willfp.ecoskills.skills.model.RewardWindow
@@ -18,21 +20,39 @@ import com.willfp.ecoskills.skills.service.SkillService
 import com.willfp.ecoskills.skills.service.XpBindingService
 import com.willfp.ecoskills.stats.service.Stat
 import com.willfp.ecoskills.stats.service.StatLevelService
+import com.willfp.ecoskills.stats.service.StatLevelsService
 import com.willfp.ecoskills.stats.service.StatModifierService
 import com.willfp.ecoskills.stats.service.StatService
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import io.mockk.verify
+import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import wiki.ecohub.modules.leaderboards.Leaderboard
 import wiki.ecohub.rules.counter.Counter
 import java.util.UUID
 
+@Suppress("F010")
 class ServicesTest {
+    @BeforeEach
+    fun mainThread() {
+        mockkStatic(Bukkit::class)
+        every { Bukkit.isPrimaryThread() } returns true
+    }
+
+    @AfterEach
+    fun release() {
+        unmockkStatic(Bukkit::class)
+    }
+
     @Test
     fun `api lists loaded content`() {
         val mining = skill()
@@ -42,12 +62,20 @@ class ServicesTest {
 
         val api = EcoSkillsServices(
             skills = SkillService(registryOf(mining)),
-            stats = StatService(registryOf(strength)),
-            effects = EffectService(registryOf(tools)),
-            magicTypes = MagicService(registryOf(mana) { it.id })
+            progress = mockk(),
+            resets = mockk(),
+            stats = StatLevelsService(StatService(registryOf(strength)), mockk()),
+            statModifiers = mockk(),
+            effects = EffectLevelsService(EffectService(registryOf(tools)), mockk()),
+            magicTypes = MagicAmountsService(MagicService(registryOf(mana) { it.id }), mockk()),
+            leaderboards = mockk(),
+            menus = mockk()
         )
 
         assertEquals(listOf(mining), api.skills.getSkills())
+        assertEquals(listOf(strength), api.stats.getStats())
+        assertEquals(listOf(tools), api.effects.getEffects())
+        assertEquals(listOf(mana), api.magicTypes.getMagicTypes())
         assertSame(strength, api.stats.getStat("strength"))
         assertSame(tools, api.effects.getEffect("versatile_tools"))
         assertSame(mana, api.magicTypes.getMagicType("mana"))
@@ -117,7 +145,7 @@ class ServicesTest {
         val mining = skill()
         val uuid = UUID.randomUUID()
         val board = mockk<Leaderboard> { every { getPosition(uuid) } returns 3 }
-        val leaderboards = LeaderboardService()
+        val leaderboards = LeaderboardService { true }
         val player = mockk<OfflinePlayer> { every { uniqueId } returns uuid }
 
         assertNull(leaderboards.positionOf(player, mining))

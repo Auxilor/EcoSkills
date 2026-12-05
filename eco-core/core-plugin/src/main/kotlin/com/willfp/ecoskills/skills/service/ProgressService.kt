@@ -1,5 +1,6 @@
 package com.willfp.ecoskills.skills.service
 
+import com.willfp.ecoskills.api.event.PlayerSkillResetEvent
 import com.willfp.ecoskills.core.event.EventDispatcher
 import com.willfp.ecoskills.core.persistence.LevelStore
 import org.bukkit.OfflinePlayer
@@ -93,9 +94,10 @@ class ProgressService(
         }
     }
 
-    /** Level and XP back to the start. */
+    /** Level and XP back to the start, then fires [PlayerSkillResetEvent]. */
     fun reset(player: OfflinePlayer, skill: Skill) {
         set(player, skill, SkillLevel(START_LEVEL, 0.0))
+        events.dispatch(PlayerSkillResetEvent(player, skill))
     }
 
     private companion object {

@@ -1,7 +1,12 @@
 package com.willfp.ecoskills.api
 
 import com.willfp.ecoskills.api.effect.EffectsManager
+import com.willfp.ecoskills.api.leaderboard.SkillLeaderboardsManager
 import com.willfp.ecoskills.api.magic.MagicTypesManager
+import com.willfp.ecoskills.api.menu.SkillMenusManager
+import com.willfp.ecoskills.api.modifiers.StatModifiersManager
+import com.willfp.ecoskills.api.progress.SkillProgressManager
+import com.willfp.ecoskills.api.progress.SkillResetsManager
 import com.willfp.ecoskills.api.skill.SkillsManager
 import com.willfp.ecoskills.api.stat.StatsManager
 import org.bukkit.Bukkit
@@ -10,14 +15,29 @@ interface EcoSkillsApi {
     /** Every skill. */
     val skills: SkillsManager
 
-    /** Every stat. */
+    /** Players' levels and XP in skills: `/ecoskills give` and `set` for a skill. */
+    val progress: SkillProgressManager
+
+    /** Resetting skills, stats and effects together: `/ecoskills reset` and `recount`. */
+    val resets: SkillResetsManager
+
+    /** Every stat, and players' stat levels: `/ecoskills give` and `set` for a stat. */
     val stats: StatsManager
 
-    /** Every effect. */
+    /** Online players' stat modifiers, as the `add_stat` and `multiply_stat` effects add. */
+    val statModifiers: StatModifiersManager
+
+    /** Every effect, and players' effect levels. */
     val effects: EffectsManager
 
-    /** Every magic type. */
+    /** Every magic type, and online players' magic: `/ecoskills give` and `set` for a magic type. */
     val magicTypes: MagicTypesManager
+
+    /** The skill level leaderboards: `/skills top`. */
+    val leaderboards: SkillLeaderboardsManager
+
+    /** Opening the menus: `/skills` and `/stats`. */
+    val menus: SkillMenusManager
 
     companion object {
         @JvmStatic

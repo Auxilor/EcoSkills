@@ -14,7 +14,7 @@ import com.willfp.ecoskills.core.levelling.DisplaySettings
 import com.willfp.ecoskills.core.levelling.PlayerHolders
 import com.willfp.ecoskills.core.lifecycle.LifecycleManager
 import com.willfp.ecoskills.core.lifecycle.SoundQueue
-import com.willfp.ecoskills.core.menu.Navigation
+import com.willfp.ecoskills.api.menu.SkillMenusManager
 import com.willfp.ecoskills.core.persistence.PlayerToggles
 import com.willfp.ecoskills.core.persistence.ProfileLevelStore
 import com.willfp.ecoskills.core.persistence.SkillDataKeys
@@ -62,6 +62,11 @@ import com.willfp.ecoskills.stats.service.StatLevelService
 import com.willfp.ecoskills.stats.service.StatModifierService
 import com.willfp.ecoskills.stats.service.StatService
 import com.willfp.ecoskills.stats.ui.StatsMenu
+import com.willfp.ecoskills.skills.service.SkillProgressService
+import com.willfp.ecoskills.stats.service.StatLevelsService
+import com.willfp.ecoskills.stats.service.StatModifiersService
+import com.willfp.ecoskills.effects.service.EffectLevelsService
+import com.willfp.ecoskills.magic.service.MagicAmountsService
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
 import org.bukkit.plugin.ServicePriority
@@ -137,7 +142,7 @@ class EcoSkillsPlugin : EcoPlugin() {
     private val skills = SkillService(skillRegistry)
     private val levelling: SkillLevelling = SkillLevelling(skills, progress)
     private val xpBindings = XpBindingService { levelling.accumulatorFor(this, it) }
-    private val leaderboards = LeaderboardService()
+    private val leaderboards = LeaderboardService { settings.leaderboardsEnabled }
     private val resets = PlayerResetService(skills, stats, effects, progress, statLevels, effectLevels, levelUps)
     private val crits = SkillCrits()
 
@@ -214,7 +219,17 @@ class EcoSkillsPlugin : EcoPlugin() {
 
         server.servicesManager.register(
             EcoSkillsApi::class.java,
-            EcoSkillsServices(skills = skills, stats = stats, effects = effects, magicTypes = magicTypes),
+            EcoSkillsServices(
+                skills = skills,
+                progress = SkillProgressService(skills, progress),
+                resets = resets,
+                stats = StatLevelsService(stats, statLevels),
+                statModifiers = StatModifiersService(statModifiers),
+                effects = EffectLevelsService(effects, effectLevels),
+                magicTypes = MagicAmountsService(magicTypes, magic),
+                leaderboards = leaderboards,
+                menus = navigation
+            ),
             this,
             ServicePriority.Normal
         )
@@ -298,7 +313,7 @@ class EcoSkillsPlugin : EcoPlugin() {
         xpBindings.unbindAll()
     }
 
-    private inner class MenuNavigation : Navigation {
+    private inner class MenuNavigation : SkillMenusManager {
         override fun openSkills(player: Player) {
             skillsMenu.open(player)
         }

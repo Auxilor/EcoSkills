@@ -1,5 +1,6 @@
 package com.willfp.ecoskills.skills.service
 
+import com.willfp.ecoskills.api.progress.SkillResetsManager
 import com.willfp.ecoskills.effects.service.EffectLevelService
 import com.willfp.ecoskills.effects.service.EffectService
 import com.willfp.ecoskills.stats.service.StatLevelService
@@ -16,16 +17,16 @@ class PlayerResetService(
     private val statLevels: StatLevelService,
     private val effectLevels: EffectLevelService,
     private val levelUps: LevelUpService
-) {
+) : SkillResetsManager {
     /** Every skill, base stat and effect back to the start. */
-    fun resetAll(player: OfflinePlayer) {
+    override fun resetAll(player: OfflinePlayer) {
         skills.getSkills().forEach { progress.reset(player, it) }
         stats.getStats().forEach { statLevels.resetBase(player, it) }
         effects.getEffects().forEach { effectLevels.reset(player, it) }
     }
 
     /** Base stats and effects back to the start, then every reward [player]'s skill levels give. */
-    fun recount(player: OfflinePlayer) {
+    override fun recount(player: OfflinePlayer) {
         stats.getStats().forEach { statLevels.resetBase(player, it) }
         effects.getEffects().forEach { effectLevels.reset(player, it) }
 
