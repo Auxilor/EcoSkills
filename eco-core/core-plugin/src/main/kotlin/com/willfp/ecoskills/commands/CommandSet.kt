@@ -1,11 +1,9 @@
 package com.willfp.ecoskills.commands
 
-import com.willfp.ecoskills.api.setBaseStatLevel
-import com.willfp.ecoskills.api.setMagic
-import com.willfp.ecoskills.api.setSkillLevel
-import com.willfp.ecoskills.magic.MagicType
-import com.willfp.ecoskills.skills.Skill
-import com.willfp.ecoskills.stats.Stat
+import com.willfp.ecoskills.magic.service.MagicType
+import com.willfp.ecoskills.skills.service.Skill
+import com.willfp.ecoskills.skills.service.SkillLevel
+import com.willfp.ecoskills.stats.service.Stat
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandBuilder
@@ -13,13 +11,13 @@ import wiki.ecohub.game.entity.runOwned
 
 private const val AMOUNT_ARGS = 3
 
-internal fun CommandBuilder<CommandSender>.setCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.setCommand(services: CommandServices) = subcommand(
     name = "set",
     permission = "ecoskills.command.set"
 ) {
     executes {
         val player = player(0, missingKey = "invalid-player")
-        val obj = argument(1, "invalid-skill-stat", "invalid-skill-stat") { skillStatOrMagic(it) }
+        val obj = argument(1, "invalid-skill-stat", "invalid-skill-stat") { services.skillStatOrMagic(it) }
         val amount = argument(2, "invalid-amount", "invalid-amount") { it.toIntOrNull() }
 
         if (amount < 0) {
@@ -27,33 +25,33 @@ internal fun CommandBuilder<CommandSender>.setCommand() = subcommand(
         }
 
         player.runOwned(plugin) {
-            replyChange(setAndGetReplyKey(player, obj, amount), player, amount, obj)
+            replyChange(services.setAndGetReplyKey(player, obj, amount), player, amount, obj)
         }
     }
 
     completes {
         when (args.size) {
             1 -> playerNames()
-            2 -> skillStatAndMagicIds()
+            2 -> services.skillStatAndMagicIds()
             AMOUNT_ARGS -> amountCompletions
             else -> emptyList()
         }
     }
 }
 
-private fun setAndGetReplyKey(player: Player, obj: Any, amount: Int): String = when (obj) {
+private fun CommandServices.setAndGetReplyKey(player: Player, obj: Any, amount: Int): String = when (obj) {
     is Skill -> {
-        player.setSkillLevel(obj, amount)
+        progress.set(player, obj, SkillLevel(amount, 0.0))
         "set-skill-level"
     }
 
     is Stat -> {
-        player.setBaseStatLevel(obj, amount)
+        statLevels.setBase(player, obj, amount)
         "set-stat"
     }
 
     is MagicType -> {
-        player.setMagic(obj, amount)
+        magic.set(player, obj, amount)
         "set-magic"
     }
 

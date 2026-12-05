@@ -29,6 +29,10 @@ dependencies {
     implementation(project(":eco-core:core-nms:v26_3", configuration = "shadow"))
 }
 
+configure<EcoModulesExtension> {
+    use("menus", "effects-system", "progression", "leaderboards")
+}
+
 publishing {
     publications {
         // maven-private: only the shaded jar
@@ -70,9 +74,10 @@ afterEvaluate {
     // plain jar, not shadowJar: shadowJar drops META-INF (taking the .kotlin_module
     // with it, which hides every top-level declaration from the Kotlin compiler) and
     // relocates kotlin.* into wiki.ecohub.libs.kotlin, which rewrites @kotlin.Metadata
-    // and makes the whole API read as Java. eco publishes its API the same way.
+    // and makes the whole API read as Java. Only core-api is published: it has no
+    // eco-priv or implementation types on its classpath.
     publishing.publications.named<MavenPublication>("release") {
-        artifact(project(":eco-core:core-plugin").tasks.named<Jar>("jar")) {
+        artifact(project(":eco-core:core-api").tasks.named<Jar>("jar")) {
             classifier = ""
         }
     }
@@ -93,11 +98,6 @@ allprojects {
     apply(plugin = "kotlin")
     apply(plugin = "maven-publish")
     apply(plugin = "com.gradleup.shadow")
-    apply(plugin = "wiki.ecohub.eco-modules")
-
-    configure<EcoModulesExtension> {
-        use("menus", "effects-system", "progression", "leaderboards")
-    }
 
     repositories {
         mavenLocal()
@@ -123,6 +123,12 @@ allprojects {
         }
 
         compileKotlin {
+            compilerOptions {
+                jvmTarget = JvmTarget.JVM_21
+            }
+        }
+
+        compileTestKotlin {
             compilerOptions {
                 jvmTarget = JvmTarget.JVM_21
             }

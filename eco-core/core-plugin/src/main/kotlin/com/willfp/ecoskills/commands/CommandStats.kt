@@ -1,13 +1,13 @@
 package com.willfp.ecoskills.commands
 
-import com.willfp.ecoskills.EcoSkillsPlugin
-import com.willfp.ecoskills.gui.menus.StatsGUI
 import wiki.ecohub.core.command.playerCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-internal fun EcoSkillsPlugin.statsCommand() = playerCommand(name = "stats", permission = "ecoskills.command.stats") {
-    aliases("attributes", "stat")
+internal fun EcoPlugin.statsCommand(services: CommandServices) =
+    playerCommand(name = "stats", permission = "ecoskills.command.stats") {
+        aliases("attributes", "stat")
 
-    executes {
-        StatsGUI.open(sender)
+        executes {
+            services.navigation.openStats(sender)
+        }
     }
-}

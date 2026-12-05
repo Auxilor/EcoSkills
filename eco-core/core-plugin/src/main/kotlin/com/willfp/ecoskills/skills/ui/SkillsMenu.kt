@@ -1,0 +1,59 @@
+package com.willfp.ecoskills.skills.ui
+
+import com.willfp.ecoskills.core.levelling.DisplaySettings
+import com.willfp.ecoskills.core.menu.ItemCache
+import com.willfp.ecoskills.core.menu.Navigation
+import com.willfp.ecoskills.display.PlayerInfoIcon
+import com.willfp.ecoskills.skills.service.ProgressService
+import com.willfp.ecoskills.skills.service.Skill
+import org.bukkit.entity.Player
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.modules.menus.addCustomSlots
+import wiki.ecohub.modules.menus.component.addComponent
+import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getGUIRows
+import wiki.ecohub.modules.menus.menu
+import wiki.ecohub.modules.menus.menu.Menu
+import wiki.ecohub.modules.menus.setMask
+import java.util.UUID
+
+/** The menu `/skills` opens: an icon for each skill, rebuilt on reload. */
+class SkillsMenu(
+    private val plugin: EcoPlugin,
+    private val progress: ProgressService,
+    private val settings: SkillMenuSettings,
+    private val display: DisplaySettings,
+    private val text: SkillText,
+    private val navigation: Navigation
+) {
+    @Volatile
+    private var menu: Menu? = null
+
+    fun rebuild(skills: List<Skill>) {
+        val config = plugin.configYml
+        val icons = ItemCache<Pair<UUID, String>>(display.cacheTtl)
+
+        menu = menu(config.getGUIRows("gui")) {
+            setTitle(plugin.langYml.getFormattedString("menu.title"))
+            setMask(config, "gui")
+            addComponent(
+                PlayerInfoIcon(
+                    config.getSubsection("gui.player-info"),
+                    ItemCache(display.cacheTtl),
+                    navigation::openStats
+                )
+            )
+
+            for (skill in skills) {
+                addComponent(SkillIcon(skill, progress, settings, text, icons) { navigation.openLevels(it, skill) })
+            }
+
+            addComponent(closeButton(config.getSubsection("gui.close")))
+            addCustomSlots(config, "gui")
+        }
+    }
+
+    fun open(player: Player) {
+        menu?.open(player)
+    }
+}

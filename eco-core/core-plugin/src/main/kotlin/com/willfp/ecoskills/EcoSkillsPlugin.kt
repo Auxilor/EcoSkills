@@ -1,157 +1,279 @@
 package com.willfp.ecoskills
 
-import com.willfp.ecoskills.actionbar.ActionBarHandler
-import com.willfp.ecoskills.actionbar.HealthScaleDisabler
+import com.willfp.ecoskills.api.EcoSkillsApi
+import com.willfp.ecoskills.api.skill.Skill as SkillApi
+import com.willfp.ecoskills.commands.CommandServices
 import com.willfp.ecoskills.commands.ecoSkillsCommand
 import com.willfp.ecoskills.commands.skillsCommand
 import com.willfp.ecoskills.commands.statsCommand
-import com.willfp.ecoskills.effects.Effects
-import com.willfp.ecoskills.libreforge.ConditionAboveMagic
-import com.willfp.ecoskills.libreforge.ConditionBelowMagic
-import com.willfp.ecoskills.libreforge.ConditionStatAbove
-import com.willfp.ecoskills.libreforge.ConditionStatBelow
-import com.willfp.ecoskills.libreforge.ConditionStatEquals
-import com.willfp.ecoskills.libreforge.EffectAddStat
-import com.willfp.ecoskills.libreforge.EffectAddStatTemporarily
-import com.willfp.ecoskills.libreforge.EffectGiveMagic
-import com.willfp.ecoskills.libreforge.EffectGiveSkillXpNaturally
-import com.willfp.ecoskills.libreforge.EffectMagicRegenMultiplier
-import com.willfp.ecoskills.libreforge.EffectMakeSkillCrit
-import com.willfp.ecoskills.libreforge.EffectMultiplyAllStats
-import com.willfp.ecoskills.libreforge.EffectMultiplyMagic
-import com.willfp.ecoskills.libreforge.EffectMultiplyStat
-import com.willfp.ecoskills.libreforge.EffectMultiplyStatTemporarily
-import com.willfp.ecoskills.libreforge.FilterMagicType
-import com.willfp.ecoskills.libreforge.FilterSkill
-import com.willfp.ecoskills.libreforge.FilterSkillCrit
-import com.willfp.ecoskills.libreforge.TriggerRegenMagic
-import com.willfp.ecoskills.magic.MagicHandler
-import com.willfp.ecoskills.magic.MagicListener
-import com.willfp.ecoskills.magic.MagicTypes
-import com.willfp.ecoskills.skills.SkillLevelling
-import com.willfp.ecoskills.skills.Skills
-import com.willfp.ecoskills.skills.display.DamageIndicatorListener
-import com.willfp.ecoskills.skills.display.GainXPDisplay
-import com.willfp.ecoskills.skills.display.LevelUpDisplay
-import com.willfp.ecoskills.skills.isInDisabledWorld
-import com.willfp.ecoskills.stats.StatModifierListener
-import com.willfp.ecoskills.stats.Stats
+import com.willfp.ecoskills.core.api.EcoSkillsServices
+import com.willfp.ecoskills.core.combat.SkillCrits
+import com.willfp.ecoskills.core.error.LoadReport
+import com.willfp.ecoskills.core.event.BukkitEventDispatcher
+import com.willfp.ecoskills.core.levelling.DisplaySettings
+import com.willfp.ecoskills.core.levelling.PlayerHolders
+import com.willfp.ecoskills.core.lifecycle.LifecycleManager
+import com.willfp.ecoskills.core.lifecycle.SoundQueue
+import com.willfp.ecoskills.core.menu.Navigation
+import com.willfp.ecoskills.core.persistence.PlayerToggles
+import com.willfp.ecoskills.core.persistence.ProfileLevelStore
+import com.willfp.ecoskills.core.persistence.SkillDataKeys
+import com.willfp.ecoskills.core.placeholders.PlaceholderRegistrar
+import com.willfp.ecoskills.core.registry.CategoryOptions
+import com.willfp.ecoskills.core.registry.ConfigDrivenRegistry
+import com.willfp.ecoskills.display.ActionBarDisplay
+import com.willfp.ecoskills.display.DamageIndicators
+import com.willfp.ecoskills.display.HealthScaleListener
+import com.willfp.ecoskills.effects.integration.EffectLoader
+import com.willfp.ecoskills.effects.integration.EffectPlaceholders
+import com.willfp.ecoskills.effects.service.Effect
+import com.willfp.ecoskills.effects.service.EffectLevelService
+import com.willfp.ecoskills.effects.service.EffectService
+import com.willfp.ecoskills.libreforge.LibreforgeRegistrations
+import com.willfp.ecoskills.magic.integration.MagicJoinListener
+import com.willfp.ecoskills.magic.integration.MagicPlaceholders
+import com.willfp.ecoskills.magic.integration.MagicRegenTicker
+import com.willfp.ecoskills.magic.integration.MagicTypeLoader
+import com.willfp.ecoskills.magic.service.MagicAmountService
+import com.willfp.ecoskills.magic.service.MagicService
+import com.willfp.ecoskills.magic.service.MagicType
+import com.willfp.ecoskills.skills.integration.LeaderboardRegistrar
+import com.willfp.ecoskills.skills.integration.SkillLevelling
+import com.willfp.ecoskills.skills.integration.SkillLoader
+import com.willfp.ecoskills.skills.integration.SkillPlaceholders
+import com.willfp.ecoskills.skills.service.LeaderboardService
+import com.willfp.ecoskills.skills.service.LevelUpService
+import com.willfp.ecoskills.skills.service.PlayerResetService
+import com.willfp.ecoskills.skills.service.ProgressService
+import com.willfp.ecoskills.skills.service.Skill
+import com.willfp.ecoskills.skills.service.SkillService
+import com.willfp.ecoskills.skills.service.XpBindingService
+import com.willfp.ecoskills.skills.ui.GainXpDisplay
+import com.willfp.ecoskills.skills.ui.LevelUpDisplay
+import com.willfp.ecoskills.skills.ui.SkillLevelMenus
+import com.willfp.ecoskills.skills.ui.SkillMenuSettings
+import com.willfp.ecoskills.skills.ui.SkillText
+import com.willfp.ecoskills.skills.ui.SkillsMenu
+import com.willfp.ecoskills.stats.integration.StatLoader
+import com.willfp.ecoskills.stats.integration.StatModifierCleanup
+import com.willfp.ecoskills.stats.integration.StatPlaceholders
+import com.willfp.ecoskills.stats.service.Stat
+import com.willfp.ecoskills.stats.service.StatLevelService
+import com.willfp.ecoskills.stats.service.StatModifierService
+import com.willfp.ecoskills.stats.service.StatService
+import com.willfp.ecoskills.stats.ui.StatsMenu
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
 import wiki.ecohub.config.category.NativeConfigCategory
 import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.modules.leaderboards.Leaderboards
-import wiki.ecohub.modules.leaderboards.registerCategoryTopPlaceholders
+import wiki.ecohub.math.evaluateExpression
+import wiki.ecohub.modules.progression.XpMultipliers
 import wiki.ecohub.provider.metrics.EcoMetricsChart
-import wiki.ecohub.rules.condition.Conditions
-import wiki.ecohub.rules.filter.Filters
-import wiki.ecohub.rules.holder.SimpleProvidedHolder
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider
-import wiki.ecohub.rules.trigger.Triggers
-import wiki.ecohub.ui.text.formatEco
-import wiki.ecohub.rules.effect.Effects as RuleEffects
+import wiki.ecohub.ui.placeholder.placeholderContext
 
-internal lateinit var plugin: EcoSkillsPlugin
-    private set
-
+/** Composition root: wiring only. */
 class EcoSkillsPlugin : EcoPlugin() {
-    init {
-        plugin = this
-    }
+    private val report = LoadReport().apply { quiet = true }
+    private val keys = SkillDataKeys(this)
+    private val settings = DisplaySettings(this)
+    private val store = ProfileLevelStore()
+    private val toggles = PlayerToggles(keys)
 
-    override fun loadConfigCategories(): List<NativeConfigCategory> {
-        return listOf(
-            MagicTypes,
-            Stats,
-            Effects,
-            Skills
-        )
+    private val magic = MagicAmountService(BukkitEventDispatcher) { expression, player ->
+        evaluateExpression(expression, placeholderContext(player = player))
     }
+    private val magicTypeLoader = MagicTypeLoader(magic)
+    private val magicTypeRegistry = ConfigDrivenRegistry<MagicType>(
+        id = "magic_type",
+        directory = "magic_types",
+        displayName = "magic types",
+        loader = magicTypeLoader,
+        report = report,
+        options = CategoryOptions(supportsSharing = false, onBeforeReload = ::unregisterMagicPrices)
+    )
+    private val magicTypes = MagicService(magicTypeRegistry)
+
+    private val statModifiers = StatModifierService()
+    private val statLevels = StatLevelService(store, statModifiers)
+    private val statRegistry = ConfigDrivenRegistry<Stat>(
+        id = "stat",
+        directory = "stats",
+        displayName = "stats",
+        loader = StatLoader(this, keys, settings, statLevels::level),
+        report = report,
+        options = CategoryOptions(supportsSharing = false)
+    )
+    private val stats = StatService(statRegistry)
+
+    private val effectLevels = EffectLevelService(store)
+    private val effectRegistry = ConfigDrivenRegistry<Effect>(
+        id = "effect",
+        directory = "effects",
+        displayName = "effects",
+        loader = EffectLoader(this, keys, settings, effectLevels::level),
+        report = report,
+        options = CategoryOptions(supportsSharing = false)
+    )
+    private val effects = EffectService(effectRegistry)
+
+    private val levelUps: LevelUpService = LevelUpService(store, ::levelUpTrigger)
+    private val progress: ProgressService = ProgressService(
+        store = store,
+        events = BukkitEventDispatcher,
+        multiplierOf = { XpMultipliers.multiplierOf(it, this) },
+        onLevelUp = levelUps::handle
+    )
+    private val skillRegistry = ConfigDrivenRegistry<Skill>(
+        id = "skill",
+        directory = "skills",
+        displayName = "skills",
+        loader = SkillLoader(this, keys, settings, stats, effects, progress::level),
+        report = report,
+        options = CategoryOptions(onBeforeReload = ::unbindXp)
+    )
+    private val skills = SkillService(skillRegistry)
+    private val levelling: SkillLevelling = SkillLevelling(skills, progress)
+    private val xpBindings = XpBindingService { levelling.accumulatorFor(this, it) }
+    private val leaderboards = LeaderboardService()
+    private val resets = PlayerResetService(skills, stats, effects, progress, statLevels, effectLevels, levelUps)
+    private val crits = SkillCrits()
+
+    private val text = SkillText(this, progress, leaderboards, settings)
+    private val menuSettings = SkillMenuSettings(this)
+    private val navigation = MenuNavigation()
+    private val skillsMenu = SkillsMenu(this, progress, menuSettings, settings, text, navigation)
+    private val levelMenus = SkillLevelMenus(this, progress, menuSettings, settings, text, navigation::openSkills)
+    private val statsMenu = StatsMenu(this, statLevels, settings, navigation::openSkills)
+
+    private val actionBar = ActionBarDisplay(this, toggles)
+    private val damageIndicators = DamageIndicators(this, crits)
+    private val gainXpDisplay = GainXpDisplay(
+        plugin = this,
+        skills = skills,
+        progress = progress,
+        text = text,
+        toggles = toggles,
+        sounds = SoundQueue(this, "skills.gain-xp.sound")
+    )
+    private val levelUpDisplay = LevelUpDisplay(this, skills, text, SoundQueue(this, "skills.level-up.sound"))
+    private val lifecycle = LifecycleManager(
+        this,
+        listOf(MagicRegenTicker(this, magicTypes, magic), gainXpDisplay.sounds, levelUpDisplay.sounds)
+    )
+
+    private val placeholderRegistrar = PlaceholderRegistrar(this)
+    private val leaderboardRegistrar = LeaderboardRegistrar(this, skills, store, leaderboards, settings)
+    private val commandServices = CommandServices(
+        skills = skills,
+        stats = stats,
+        magicTypes = magicTypes,
+        progress = progress,
+        statLevels = statLevels,
+        magic = magic,
+        resets = resets,
+        leaderboards = leaderboards,
+        toggles = toggles,
+        navigation = navigation,
+        settings = settings
+    )
+
+    override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(
+        magicTypeRegistry,
+        statRegistry,
+        effectRegistry,
+        skillRegistry
+    )
 
     override fun handleEnable() {
-        registerSpecificHolderProvider<Player> { player ->
-            if (player.isInDisabledWorld) emptyList() else
-                (Effects.values() union Stats.values())
-                    .mapNotNull { it.getLevelHolder(it.getActualLevel(player)) }
-                    .map { SimpleProvidedHolder(it) }
-        }
+        LibreforgeRegistrations(
+            plugin = this,
+            skills = skills,
+            progress = progress,
+            levelling = levelling,
+            stats = stats,
+            statLevels = statLevels,
+            modifiers = statModifiers,
+            magicTypes = magicTypes,
+            magic = magic,
+            crits = crits
+        ).register()
 
-        RuleEffects.register(EffectAddStat)
-        RuleEffects.register(EffectMultiplyStat)
-        RuleEffects.register(EffectMultiplyAllStats)
-        RuleEffects.register(EffectMakeSkillCrit)
-        RuleEffects.register(EffectGiveMagic)
-        RuleEffects.register(EffectMultiplyMagic)
-        RuleEffects.register(EffectGiveSkillXpNaturally)
-        RuleEffects.register(EffectAddStatTemporarily)
-        RuleEffects.register(EffectMultiplyStatTemporarily)
-        RuleEffects.register(EffectMagicRegenMultiplier)
-        Conditions.register(ConditionStatAbove)
-        Conditions.register(ConditionStatBelow)
-        Conditions.register(ConditionStatEquals)
-        Conditions.register(ConditionBelowMagic)
-        Conditions.register(ConditionAboveMagic)
-        SkillLevelling.register(this)
-        Triggers.register(TriggerRegenMagic)
-        Filters.register(FilterSkill)
-        Filters.register(FilterSkillCrit)
-        Filters.register(FilterMagicType)
+        val holders = PlayerHolders(
+            ::isDisabledIn,
+            listOf(
+                { player -> effects.getEffects().mapNotNull { it.holders.atLevel(effectLevels.level(player, it)) } },
+                { player -> stats.getStats().mapNotNull { it.holders.atLevel(statLevels.level(player, it)) } }
+            )
+        )
+        registerSpecificHolderProvider<Player>(holders::holders)
 
-        // Registered once for every skill at once: the lookup resolves the ID when the
-        // placeholder is read, so a skill added or renamed in a config needs nothing here.
-        // A disabled leaderboard is null, so its placeholders stay unresolved until enabled.
-        registerCategoryTopPlaceholders(
+        leaderboardRegistrar.registerTopPlaceholders()
+
+        server.servicesManager.register(
+            EcoSkillsApi::class.java,
+            EcoSkillsServices(skills = skills, stats = stats, effects = effects, magicTypes = magicTypes),
             this,
-            this.langYml.getString("top.empty-position").formatEco(),
-            listOf("level", "amount")
-        ) { Skills.getByID(it)?.leaderboard }
-        Skills.registerPlaceholders()
+            ServicePriority.Normal
+        )
     }
 
     override fun handleReload() {
-        // Config categories are loaded by libreforge's onReload(START) tasks, which run before
-        // this handler, so every skill exists by now and re-registering here is what keeps
-        // leaderboards for removed skills from lingering.
-        Leaderboards.unregisterAll(this)
+        leaderboardRegistrar.register()
+        xpBindings.bind(skills.getSkills())
+        actionBar.reload()
+        damageIndicators.reload()
+        gainXpDisplay.sounds.reload()
+        levelUpDisplay.sounds.reload()
+        skillsMenu.rebuild(skills.getSkills())
+        levelMenus.rebuild(skills.getSkills())
+        statsMenu.rebuild(stats.getStats())
+        placeholderRegistrar.registerAll(
+            listOf(
+                SkillPlaceholders(skills, progress, leaderboards, settings),
+                StatPlaceholders(stats, statLevels, settings),
+                EffectPlaceholders(effects, effectLevels, settings),
+                MagicPlaceholders(magicTypes, magic)
+            )
+        )
+        lifecycle.restart()
 
-        for (skill in Skills.values()) {
-            skill.registerLeaderboard()
+        if (!report.quiet) {
+            logger.info(report.summary())
         }
-
-        Skills.registerLeaderboard()
-
-        ActionBarHandler.reload()
-
-        MagicHandler.startTicking()
-        GainXPDisplay.startTickingSounds()
-        LevelUpDisplay.startTickingSounds()
+        report.reset()
     }
 
-    override fun loadPluginCommands(): List<EcoCommand> {
-        return listOf(
-            ecoSkillsCommand(),
-            skillsCommand(),
-            statsCommand()
-        )
+    override fun handleAfterLoad() {
+        report.quiet = false
     }
 
-    override fun loadListeners(): List<Listener> {
-        return listOf(
-            LevelUpDisplay,
-            GainXPDisplay,
-            DamageIndicatorListener,
-            MagicListener,
-            HealthScaleDisabler,
-            StatModifierListener
-        )
+    override fun handleDisable() {
+        lifecycle.stop()
     }
+
+    override fun loadPluginCommands(): List<EcoCommand> = listOf(
+        ecoSkillsCommand(commandServices),
+        skillsCommand(commandServices),
+        statsCommand(commandServices)
+    )
+
+    override fun loadListeners(): List<Listener> = listOf(
+        levelUpDisplay,
+        gainXpDisplay,
+        damageIndicators,
+        MagicJoinListener(this, magicTypes, magic),
+        HealthScaleListener(this),
+        StatModifierCleanup(statModifiers)
+    )
 
     override fun getCustomCharts() = listOf(
-        EcoMetricsChart.SingleLine("total_skills") { Skills.values().size },
-        EcoMetricsChart.SingleLine("total_stats") { Stats.values().size },
-        EcoMetricsChart.SingleLine("total_skill_effects") { Effects.values().size },
-        EcoMetricsChart.SingleLine("total_magic_types") { MagicTypes.values().size },
+        EcoMetricsChart.SingleLine("total_skills") { skills.getSkills().size },
+        EcoMetricsChart.SingleLine("total_stats") { stats.getStats().size },
+        EcoMetricsChart.SingleLine("total_skill_effects") { effects.getEffects().size },
+        EcoMetricsChart.SingleLine("total_magic_types") { magicTypes.getMagicTypes().size },
         EcoMetricsChart.SimplePie("leaderboard_enabled") {
             if (configYml.getBool("leaderboard.enabled")) "enabled" else "disabled"
         },
@@ -165,4 +287,28 @@ class EcoSkillsPlugin : EcoPlugin() {
             if (configYml.getBool("persistent-action-bar.enabled")) "enabled" else "disabled"
         }
     )
+
+    private fun unregisterMagicPrices() {
+        magicTypeLoader.unregisterAll()
+    }
+
+    private fun levelUpTrigger() = levelling.levelUpTrigger
+
+    private fun unbindXp() {
+        xpBindings.unbindAll()
+    }
+
+    private inner class MenuNavigation : Navigation {
+        override fun openSkills(player: Player) {
+            skillsMenu.open(player)
+        }
+
+        override fun openStats(player: Player) {
+            statsMenu.open(player)
+        }
+
+        override fun openLevels(player: Player, skill: SkillApi) {
+            skills.loaded(skill)?.let { levelMenus.open(player, it) }
+        }
+    }
 }

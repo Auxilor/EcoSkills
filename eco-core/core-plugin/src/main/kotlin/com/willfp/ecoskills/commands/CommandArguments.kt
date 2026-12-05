@@ -1,11 +1,8 @@
 package com.willfp.ecoskills.commands
 
-import com.willfp.ecoskills.magic.MagicType
-import com.willfp.ecoskills.magic.MagicTypes
-import com.willfp.ecoskills.skills.Skill
-import com.willfp.ecoskills.skills.Skills
-import com.willfp.ecoskills.stats.Stat
-import com.willfp.ecoskills.stats.Stats
+import com.willfp.ecoskills.magic.service.MagicType
+import com.willfp.ecoskills.skills.service.Skill
+import com.willfp.ecoskills.stats.service.Stat
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandContext
 import wiki.ecohub.ui.text.StringUtils
@@ -13,25 +10,22 @@ import wiki.ecohub.ui.text.formatEco
 
 internal val amountCompletions = listOf("1", "2", "5", "10", "100")
 
-/**
- * The skill, stat or magic type with [id].
- */
-internal fun skillStatOrMagic(id: String): Any? =
-    Skills.getByID(id) ?: Stats.getByID(id) ?: MagicTypes.getByID(id)
+/** The skill, stat or magic type with [id], in that order. */
+internal fun CommandServices.skillStatOrMagic(id: String): Any? =
+    skills.getSkill(id) ?: stats.getStat(id) ?: magicTypes.getMagicType(id)
 
-internal fun skillStatAndMagicIds(): List<String> =
-    (Skills.values() union Stats.values() union MagicTypes.values()).map { it.id }
+internal fun CommandServices.skillStatAndMagicIds(): List<String> =
+    (skills.getSkills().map { it.id } + stats.getStats().map { it.id } + magicTypes.getMagicTypes().map { it.id })
+        .distinct()
 
-internal fun nameOf(obj: Any): String = when (obj) {
+private fun nameOf(obj: Any): String = when (obj) {
     is Skill -> obj.name
     is Stat -> obj.name
     is MagicType -> obj.name
     else -> "unknown"
 }
 
-/**
- * Send the lang message [key] with [player], [amount] and [obj] filled in, then formatted.
- */
+/** Sends the lang message [key] with [player], [amount] and [obj] filled in, then formatted. */
 internal fun CommandContext<*>.replyChange(key: String, player: Player, amount: Any, obj: Any) {
     sender.sendMessage(
         plugin.langYml.getMessage(key, StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)

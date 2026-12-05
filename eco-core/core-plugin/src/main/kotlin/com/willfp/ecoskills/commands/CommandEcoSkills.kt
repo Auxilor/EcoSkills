@@ -1,22 +1,20 @@
 package com.willfp.ecoskills.commands
 
-import com.willfp.ecoskills.EcoSkillsPlugin
-import com.willfp.ecoskills.skills.Skills
-import com.willfp.ecoskills.stats.Stats
 import wiki.ecohub.core.command.command
 import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-internal fun EcoSkillsPlugin.ecoSkillsCommand() = command(
+internal fun EcoPlugin.ecoSkillsCommand(services: CommandServices) = command(
     name = "ecoskills",
     permission = "ecoskills.command.ecoskills"
 ) {
     reloadSubcommand(
         "ecoskills.command.reload",
-        "stats" to { Stats.values().size },
-        "skills" to { Skills.values().size }
+        "stats" to { services.stats.getStats().size },
+        "skills" to { services.skills.getSkills().size }
     )
-    giveCommand()
-    resetCommand()
-    recountCommand()
-    setCommand()
+    giveCommand(services)
+    resetCommand(services)
+    recountCommand(services)
+    setCommand(services)
 }

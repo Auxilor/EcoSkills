@@ -1,37 +1,29 @@
 package com.willfp.ecoskills.commands
 
-import com.willfp.ecoskills.EcoSkillsPlugin
-import com.willfp.ecoskills.gui.menus.SkillsGUI
-import com.willfp.ecoskills.skills.Skills
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.command
+import wiki.ecohub.core.plugin.EcoPlugin
 
-/**
- * Any sender can run `top`; the GUI and the toggles need a player.
- */
-internal fun EcoSkillsPlugin.skillsCommand() = command(name = "skills", permission = "ecoskills.command.skills") {
-    aliases("skill")
+/** Any sender can run `top`; the menus and the toggles need a player. */
+internal fun EcoPlugin.skillsCommand(services: CommandServices) =
+    command(name = "skills", permission = "ecoskills.command.skills") {
+        aliases("skill")
+        toggleActionBarCommand(services)
+        toggleXpGainSoundCommand(services)
+        topCommand(services)
 
-    toggleActionBarCommand()
-    toggleXpGainSoundCommand()
-    topCommand()
+        executes {
+            val player = sender as? Player ?: fail("not-player")
+            val skill = args.firstOrNull()?.let { services.skills.getSkill(it) ?: fail("invalid-skill") }
 
-    executes {
-        val player = sender as? Player ?: fail("not-player")
-        val skill = args.firstOrNull()?.let { Skills.getByID(it) ?: fail("invalid-skill") }
+            if (skill == null) {
+                services.navigation.openSkills(player)
+            } else {
+                services.navigation.openLevels(player, skill)
+            }
+        }
 
-        if (skill == null) {
-            SkillsGUI.open(player)
-        } else {
-            skill.levelGUI.open(player)
+        completes {
+            if (args.size == 1) services.skills.getSkills().map { it.id } else emptyList()
         }
     }
-
-    completes {
-        if (args.size == 1) {
-            Skills.values().map { it.id }
-        } else {
-            emptyList()
-        }
-    }
-}

@@ -1,0 +1,18 @@
+package com.willfp.ecoskills.skills.service
+
+import com.willfp.ecoskills.api.event.PlayerSkillXPGainEvent
+import org.bukkit.entity.Player
+import wiki.ecohub.modules.progression.XpGainEvent
+
+/** [PlayerSkillXPGainEvent] as the progression module's XP gain event, for the skill levelled kind. */
+class SkillXpGainEvent(
+    player: Player,
+    override val levelled: Skill,
+    gainedXp: Double
+) : PlayerSkillXPGainEvent(player, levelled, gainedXp), XpGainEvent<Skill> {
+    override var xp: Double
+        get() = gainedXP
+        set(value) {
+            gainedXP = value
+        }
+}

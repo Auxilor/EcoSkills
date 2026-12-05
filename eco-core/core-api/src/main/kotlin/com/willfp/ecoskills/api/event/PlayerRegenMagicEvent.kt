@@ -1,0 +1,29 @@
+package com.willfp.ecoskills.api.event
+
+import com.willfp.ecoskills.api.magic.MagicType
+import org.bukkit.entity.Player
+import org.bukkit.event.Cancellable
+import org.bukkit.event.HandlerList
+import org.bukkit.event.player.PlayerEvent
+
+/** A player is about to regenerate [amount] of a magic type. Listeners may change [amount]. */
+class PlayerRegenMagicEvent(
+    who: Player,
+    override val magicType: MagicType,
+    var amount: Int
+) : PlayerEvent(who), MagicEvent, Cancellable {
+    private var cancelled = false
+
+    override fun isCancelled(): Boolean = cancelled
+
+    override fun setCancelled(cancel: Boolean) {
+        cancelled = cancel
+    }
+
+    override fun getHandlers(): HandlerList = handlerList
+
+    companion object {
+        @JvmStatic
+        val handlerList = HandlerList()
+    }
+}
