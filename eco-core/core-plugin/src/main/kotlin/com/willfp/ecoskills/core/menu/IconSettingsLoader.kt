@@ -2,7 +2,7 @@ package com.willfp.ecoskills.core.menu
 
 import wiki.ecohub.config.Config
 import wiki.ecohub.game.item.Items
-import wiki.ecohub.modules.menus.getSlotLocations
+import wiki.ecohub.modules.menus.helper.getSlotLocations
 
 /** A `gui` section's `icon`, `enabled` and `position`. */
 fun Config.iconSettings(): IconSettings = IconSettings(

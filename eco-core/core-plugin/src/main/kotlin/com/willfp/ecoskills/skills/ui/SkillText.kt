@@ -11,8 +11,8 @@ import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.stdlib.toNiceString
 import wiki.ecohub.math.evaluateExpression
-import wiki.ecohub.modules.progression.LevelInjectable
-import wiki.ecohub.modules.progression.formatXpToReach
+import wiki.ecohub.modules.progression.level.LevelInjectable
+import wiki.ecohub.modules.progression.placeholder.formatXpToReach
 import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.text.formatEco
 

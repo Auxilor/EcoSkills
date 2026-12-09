@@ -2,9 +2,9 @@ package com.willfp.ecoskills.commands
 
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.TopListing
-import wiki.ecohub.modules.leaderboards.topSubcommand
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
+import wiki.ecohub.modules.leaderboards.command.TopListing
+import wiki.ecohub.modules.leaderboards.command.topSubcommand
 
 /** `top [page]` shows the total level leaderboard, `top <skill> [page]` one skill's. */
 internal fun CommandBuilder<CommandSender>.topCommand(services: CommandServices) {

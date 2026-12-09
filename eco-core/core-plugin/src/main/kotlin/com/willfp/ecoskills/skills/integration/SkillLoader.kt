@@ -21,10 +21,10 @@ import org.bukkit.OfflinePlayer
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.math.evaluateExpression
-import wiki.ecohub.modules.progression.BrokenLevelWarnings
-import wiki.ecohub.modules.progression.LevelCurves
-import wiki.ecohub.modules.progression.LevelInjectable
-import wiki.ecohub.modules.progression.getStringsForLevel
+import wiki.ecohub.modules.progression.placeholder.BrokenLevelWarnings
+import wiki.ecohub.modules.progression.curve.LevelCurves
+import wiki.ecohub.modules.progression.level.LevelInjectable
+import wiki.ecohub.modules.progression.placeholder.getStringsForLevel
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.counter.Counters

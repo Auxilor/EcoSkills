@@ -7,7 +7,7 @@ import com.willfp.ecoskills.skills.service.Skill
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.progression.levelMenu
+import wiki.ecohub.modules.progression.menu.levelMenu
 import wiki.ecohub.ui.text.formatEco
 import java.util.UUID
 

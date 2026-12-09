@@ -7,9 +7,9 @@ import com.willfp.ecoskills.stats.service.StatLevelService
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
 import wiki.ecohub.game.item.modify
-import wiki.ecohub.modules.menus.SlotLocation
+import wiki.ecohub.modules.menus.helper.SlotLocation
 import wiki.ecohub.modules.menus.component.PositionedComponent
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.Slot
 import wiki.ecohub.ui.text.formatEco
 import wiki.ecohub.ui.text.lineWrap

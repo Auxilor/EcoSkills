@@ -8,7 +8,7 @@ import com.willfp.ecoskills.skills.service.ProgressService
 import com.willfp.ecoskills.skills.service.SkillService
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.stdlib.toNiceString
-import wiki.ecohub.modules.progression.formatXpToReach
+import wiki.ecohub.modules.progression.placeholder.formatXpToReach
 import wiki.ecohub.ui.placeholder.Placeholder
 import wiki.ecohub.ui.placeholder.type.PlayerPlaceholder
 

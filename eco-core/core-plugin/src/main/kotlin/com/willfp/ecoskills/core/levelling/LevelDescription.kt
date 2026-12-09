@@ -3,7 +3,7 @@ package com.willfp.ecoskills.core.levelling
 import wiki.ecohub.core.stdlib.toNiceString
 import wiki.ecohub.data.cache.EcoCache
 import wiki.ecohub.math.evaluateExpression
-import wiki.ecohub.modules.progression.LevelInjectable
+import wiki.ecohub.modules.progression.level.LevelInjectable
 import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.text.formatEco
 import java.time.Duration

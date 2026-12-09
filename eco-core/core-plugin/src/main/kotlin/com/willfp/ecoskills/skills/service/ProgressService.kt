@@ -5,8 +5,8 @@ import com.willfp.ecoskills.core.event.EventDispatcher
 import com.willfp.ecoskills.core.persistence.LevelStore
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
-import wiki.ecohub.modules.progression.LevelProgression
-import wiki.ecohub.modules.progression.StopReason
+import wiki.ecohub.modules.progression.curve.LevelProgression
+import wiki.ecohub.modules.progression.curve.StopReason
 
 /** Players' levels and XP in skills: gaining XP, levelling up, setting and resetting. */
 class ProgressService(

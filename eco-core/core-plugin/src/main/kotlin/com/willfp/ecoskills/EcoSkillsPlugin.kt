@@ -74,7 +74,7 @@ import wiki.ecohub.config.category.NativeConfigCategory
 import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.math.evaluateExpression
-import wiki.ecohub.modules.progression.XpMultipliers
+import wiki.ecohub.modules.progression.xp.XpMultipliers
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider
 import wiki.ecohub.ui.placeholder.placeholderContext

@@ -4,7 +4,7 @@ import com.willfp.ecoskills.core.persistence.LevelStore
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import wiki.ecohub.game.entity.toDispatcher
-import wiki.ecohub.modules.progression.LevelUpDispatcher
+import wiki.ecohub.modules.progression.level.LevelUpDispatcher
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.rules.trigger.TriggerData
 

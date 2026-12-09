@@ -3,7 +3,7 @@ package com.willfp.ecoskills.skills.service
 import com.willfp.ecoskills.api.leaderboard.SkillLeaderboardsManager
 import com.willfp.ecoskills.api.skill.Skill as SkillApi
 import org.bukkit.OfflinePlayer
-import wiki.ecohub.modules.leaderboards.Leaderboard
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
 
 /**
  * Each skill's level leaderboard and the total skill level leaderboard. Swapped whole on reload and

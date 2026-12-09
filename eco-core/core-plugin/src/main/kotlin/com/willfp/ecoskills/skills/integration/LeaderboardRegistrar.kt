@@ -10,11 +10,11 @@ import com.willfp.ecoskills.skills.service.SkillService
 import wiki.ecohub.core.Eco
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.entity.player.PlayerUtils
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.LeaderboardEntry
-import wiki.ecohub.modules.leaderboards.Leaderboards
-import wiki.ecohub.modules.leaderboards.registerCategoryTopPlaceholders
-import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
+import wiki.ecohub.modules.leaderboards.leaderboard.LeaderboardEntry
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboards
+import wiki.ecohub.modules.leaderboards.placeholder.registerCategoryTopPlaceholders
+import wiki.ecohub.modules.leaderboards.placeholder.registerStandardPlaceholders
 import wiki.ecohub.ui.placeholder.type.DynamicPlaceholder
 import java.util.regex.Pattern
 

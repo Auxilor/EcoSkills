@@ -2,7 +2,7 @@ package com.willfp.ecoskills.skills.service
 
 import com.willfp.ecoskills.api.event.PlayerSkillLevelUpEvent
 import org.bukkit.entity.Player
-import wiki.ecohub.modules.progression.LevelUpEvent
+import wiki.ecohub.modules.progression.level.LevelUpEvent
 
 /** [PlayerSkillLevelUpEvent] as the progression module's level-up event, for the skill levelled kind. */
 class SkillLevelUpEvent(

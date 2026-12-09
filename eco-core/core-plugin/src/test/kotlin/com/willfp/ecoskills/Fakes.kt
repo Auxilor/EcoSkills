@@ -16,8 +16,8 @@ import org.bukkit.event.Cancellable
 import org.bukkit.event.Event
 import wiki.ecohub.core.registry.KRegistrable
 import wiki.ecohub.data.PersistentDataKey
-import wiki.ecohub.modules.progression.BrokenLevelWarnings
-import wiki.ecohub.modules.progression.LevelCurve
+import wiki.ecohub.modules.progression.placeholder.BrokenLevelWarnings
+import wiki.ecohub.modules.progression.curve.LevelCurve
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList

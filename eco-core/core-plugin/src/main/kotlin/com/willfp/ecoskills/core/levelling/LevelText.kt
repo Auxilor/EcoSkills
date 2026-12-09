@@ -1,7 +1,7 @@
 package com.willfp.ecoskills.core.levelling
 
 import wiki.ecohub.math.toNumeral
-import wiki.ecohub.modules.progression.ProgressionPlaceholders
+import wiki.ecohub.modules.progression.placeholder.ProgressionPlaceholders
 
 /**
  * This text with [levelled]'s own placeholders shown at [level]: `%ecoskills_<id>%`,

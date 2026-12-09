@@ -5,11 +5,11 @@ import com.willfp.ecoskills.skills.service.ProgressService
 import com.willfp.ecoskills.skills.service.Skill
 import org.bukkit.entity.Player
 import wiki.ecohub.game.item.modify
-import wiki.ecohub.modules.menus.SlotLocation
+import wiki.ecohub.modules.menus.helper.SlotLocation
 import wiki.ecohub.modules.menus.component.PositionedComponent
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.menus.onLeftClick
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.onLeftClick
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.Slot
 import wiki.ecohub.ui.text.lineWrap
 import java.util.UUID

@@ -8,7 +8,7 @@ import com.willfp.ecoskills.skills.service.SkillXpGainEvent
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.entity.toDispatcher
-import wiki.ecohub.modules.progression.LevelledKind
+import wiki.ecohub.modules.progression.level.LevelledKind
 import wiki.ecohub.rules.counter.Accumulator
 import wiki.ecohub.rules.holder.EmptyProvidedHolder
 

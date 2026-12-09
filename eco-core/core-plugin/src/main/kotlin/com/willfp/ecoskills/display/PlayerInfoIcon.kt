@@ -6,11 +6,11 @@ import org.bukkit.inventory.meta.SkullMeta
 import wiki.ecohub.config.Config
 import wiki.ecohub.game.entity.player.PlayerUtils
 import wiki.ecohub.game.item.builder.SkullBuilder
-import wiki.ecohub.modules.menus.SlotLocation
+import wiki.ecohub.modules.menus.helper.SlotLocation
 import wiki.ecohub.modules.menus.component.PositionedComponent
-import wiki.ecohub.modules.menus.getSlotLocations
-import wiki.ecohub.modules.menus.onLeftClick
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.getSlotLocations
+import wiki.ecohub.modules.menus.helper.onLeftClick
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.Slot
 import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.text.formatEco
