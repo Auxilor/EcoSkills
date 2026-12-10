@@ -10,6 +10,7 @@ import org.bukkit.event.player.PlayerEvent
 class PlayerRegenMagicEvent(
     who: Player,
     override val magicType: MagicType,
+    /** The amount to regenerate. */
     var amount: Int
 ) : PlayerEvent(who), MagicEvent, Cancellable {
     private var cancelled = false
@@ -22,7 +23,9 @@ class PlayerRegenMagicEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

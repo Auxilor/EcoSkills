@@ -1,6 +1,8 @@
 package com.willfp.ecoskills.api.skill
 
+/** A skill, loaded from a file in the `skills` folder. */
 interface Skill {
+    /** The ID, taken from the file name. */
     val id: String
 
     /** The display name, formatted. */

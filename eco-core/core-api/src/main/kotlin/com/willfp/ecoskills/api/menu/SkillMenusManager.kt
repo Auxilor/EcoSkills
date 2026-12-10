@@ -3,6 +3,7 @@ package com.willfp.ecoskills.api.menu
 import com.willfp.ecoskills.api.skill.Skill
 import org.bukkit.entity.Player
 
+/** Opens the skill and stat menus for players. */
 interface SkillMenusManager {
     /** The skills menu, as `/skills` opens. */
     fun openSkills(player: Player)

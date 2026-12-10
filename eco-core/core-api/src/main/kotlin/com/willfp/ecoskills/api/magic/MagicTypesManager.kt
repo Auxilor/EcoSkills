@@ -10,10 +10,13 @@ interface MagicTypesManager {
     /** Every magic type, sorted by ID. */
     fun getMagicTypes(): List<MagicType>
 
+    /** The magic type with [id], or null when there is none. */
     fun getMagicType(id: String): MagicType?
 
+    /** How much of [type] [player] holds. */
     fun getAmount(player: Player, type: MagicType): Int
 
+    /** Sets how much of [type] [player] holds. */
     fun setAmount(player: Player, type: MagicType, amount: Int)
 
     /** Adds [amount], which may be negative. */

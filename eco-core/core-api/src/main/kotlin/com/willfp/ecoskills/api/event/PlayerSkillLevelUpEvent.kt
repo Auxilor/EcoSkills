@@ -8,11 +8,14 @@ import org.bukkit.event.HandlerList
 open class PlayerSkillLevelUpEvent(
     who: Player,
     skill: Skill,
+    /** The level reached. */
     val level: Int
 ) : PlayerSkillEvent(who, skill) {
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

@@ -11,6 +11,7 @@ import com.willfp.ecoskills.api.skill.SkillsManager
 import com.willfp.ecoskills.api.stat.StatsManager
 import org.bukkit.Bukkit
 
+/** The EcoSkills API, registered with Bukkit's services manager while EcoSkills is enabled. */
 interface EcoSkillsApi {
     /** Every skill. */
     val skills: SkillsManager
@@ -39,7 +40,14 @@ interface EcoSkillsApi {
     /** Opening the menus: `/skills` and `/stats`. */
     val menus: SkillMenusManager
 
+    /** Looks up the registered API. */
     companion object {
+        /**
+         * Gets the API from Bukkit's services manager.
+         *
+         * @return The API.
+         * @throws IllegalStateException When EcoSkills is not enabled.
+         */
         @JvmStatic
         fun get(): EcoSkillsApi =
             Bukkit.getServicesManager().load(EcoSkillsApi::class.java) ?: error("EcoSkills is not enabled")

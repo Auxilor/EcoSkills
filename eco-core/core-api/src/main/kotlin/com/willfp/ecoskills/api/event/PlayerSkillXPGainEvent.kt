@@ -12,6 +12,7 @@ import org.bukkit.event.HandlerList
 open class PlayerSkillXPGainEvent(
     who: Player,
     skill: Skill,
+    /** The XP to give. */
     var gainedXP: Double
 ) : PlayerSkillEvent(who, skill), Cancellable {
     private var cancelled = false
@@ -24,7 +25,9 @@ open class PlayerSkillXPGainEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

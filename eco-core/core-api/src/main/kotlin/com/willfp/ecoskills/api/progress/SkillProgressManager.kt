@@ -5,6 +5,7 @@ import org.bukkit.OfflinePlayer
 
 /** Players' levels and XP in skills. A skill that is no longer loaded reads as level 0. */
 interface SkillProgressManager {
+    /** [player]'s level in [skill]. */
     fun getLevel(player: OfflinePlayer, skill: Skill): Int
 
     /** Sets the level with no XP towards the next, as `/ecoskills set` does. Gives no rewards. */
