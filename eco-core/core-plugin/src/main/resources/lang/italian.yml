@@ -35,15 +35,12 @@ messages:
   disabled-actionbar: "&fHai &cdisattivato &fla barra azioni!"
   enabled-xp-gain-sound: "&fHai &aattivato &fi suoni di guadagno XP!"
   disabled-xp-gain-sound: "&fHai &cdisattivato &fi suoni di guadagno XP!"
-  actionbar-disabled: "&cLa barra azioni è disattivata su questo server."
   resetting-all-players: "&fReimpostazione di tutti i giocatori... (potrebbe volerci un po')"
   reset-all-players: "&fTutti i giocatori reimpostati!"
   recounting-all-players: "&fRicalcolo di tutti i giocatori... (potrebbe volerci un po')"
   recounted-all-players: "&fTutti i giocatori ricalcolati!"
 
 learning-skill: "Apprendimento nuova abilità..."
-
-line-wrap-color: "&8"
 
 top-line-format: "%rank%. %player% - %level%"
 top:

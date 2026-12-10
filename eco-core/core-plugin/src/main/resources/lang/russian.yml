@@ -35,15 +35,12 @@ messages:
   disabled-actionbar: "&fТы &cвыключил &fпанель действий!"
   enabled-xp-gain-sound: "&fТы &aвключил &fзвуки получения опыта!"
   disabled-xp-gain-sound: "&fТы &cвыключил &fзвуки получения опыта!"
-  actionbar-disabled: "&cПанель действий отключена на этом сервере."
   resetting-all-players: "&fСброс всех игроков... (это может занять время)"
   reset-all-players: "&fВсе игроки сброшены!"
   recounting-all-players: "&fПересчёт всех игроков... (это может занять время)"
   recounted-all-players: "&fВсе игроки пересчитаны!"
 
 learning-skill: "Изучение нового навыка..."
-
-line-wrap-color: "&8"
 
 top-line-format: "%rank%. %player% - %level%"
 top:

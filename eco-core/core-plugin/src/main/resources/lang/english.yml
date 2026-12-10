@@ -35,15 +35,12 @@ messages:
   disabled-actionbar: "&fYou have &cdisabled &fthe action bar!"
   enabled-xp-gain-sound: "&fYou have &aenabled &fXP gain sounds!"
   disabled-xp-gain-sound: "&fYou have &cdisabled &fXP gain sounds!"
-  actionbar-disabled: "&cThe action bar is disabled on this server."
   resetting-all-players: "&fResetting all players... (this may take a while)"
   reset-all-players: "&fReset all players!"
   recounting-all-players: "&fRecounting all players... (this may take a while)"
   recounted-all-players: "&fRecounted all players!"
 
 learning-skill: "Learning New Skill..."
-
-line-wrap-color: "&8"
 
 top-line-format: "%rank%. %player% - %level%"
 top:

@@ -35,15 +35,12 @@ messages:
   disabled-actionbar: "&fAksiyon çubuğunu &cdevre dışı bıraktın&f!"
   enabled-xp-gain-sound: "&fXP kazanma seslerini &aetkinleştirdin&f!"
   disabled-xp-gain-sound: "&fXP kazanma seslerini &cdevre dışı bıraktın&f!"
-  actionbar-disabled: "&cAksiyon çubuğu bu sunucuda devre dışı."
   resetting-all-players: "&fTüm oyuncular sıfırlanıyor... (bu biraz sürebilir)"
   reset-all-players: "&fTüm oyuncular sıfırlandı!"
   recounting-all-players: "&fTüm oyuncular yeniden hesaplanıyor... (bu biraz sürebilir)"
   recounted-all-players: "&fTüm oyuncular yeniden hesaplandı!"
 
 learning-skill: "Yeni Yetenek Öğreniliyor..."
-
-line-wrap-color: "&8"
 
 top-line-format: "%rank%. %player% - %level%"
 top:

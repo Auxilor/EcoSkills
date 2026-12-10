@@ -35,15 +35,12 @@ messages:
   disabled-actionbar: "&f你已&c禁用&f动作栏！"
   enabled-xp-gain-sound: "&f你已&a启用&f经验获取音效！"
   disabled-xp-gain-sound: "&f你已&c禁用&f经验获取音效！"
-  actionbar-disabled: "&c此服务器已禁用动作栏。"
   resetting-all-players: "&f正在重置所有玩家……（可能需要一些时间）"
   reset-all-players: "&f已重置所有玩家！"
   recounting-all-players: "&f正在重新计算所有玩家……（可能需要一些时间）"
   recounted-all-players: "&f已重新计算所有玩家！"
 
 learning-skill: "正在学习新技能……"
-
-line-wrap-color: "&8"
 
 top-line-format: "%rank%. %player% - %level%"
 top:

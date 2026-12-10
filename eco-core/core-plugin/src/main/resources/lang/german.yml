@@ -35,15 +35,12 @@ messages:
   disabled-actionbar: "&fDu hast die Aktionsleiste &cdeaktiviert&f!"
   enabled-xp-gain-sound: "&fDu hast XP-Sounds &aaktiviert&f!"
   disabled-xp-gain-sound: "&fDu hast XP-Sounds &cdeaktiviert&f!"
-  actionbar-disabled: "&cDie Aktionsleiste ist auf diesem Server deaktiviert."
   resetting-all-players: "&fAlle Spieler werden zurückgesetzt... (das kann eine Weile dauern)"
   reset-all-players: "&fAlle Spieler zurückgesetzt!"
   recounting-all-players: "&fAlle Spieler werden neu berechnet... (das kann eine Weile dauern)"
   recounted-all-players: "&fAlle Spieler neu berechnet!"
 
 learning-skill: "Neuer Skill wird erlernt..."
-
-line-wrap-color: "&8"
 
 top-line-format: "%rank%. %player% - %level%"
 top:

@@ -35,15 +35,12 @@ messages:
   disabled-actionbar: "&fTu as &cdésactivé &fla barre d'action !"
   enabled-xp-gain-sound: "&fTu as &aactivé &fles sons de gain d'XP !"
   disabled-xp-gain-sound: "&fTu as &cdésactivé &fles sons de gain d'XP !"
-  actionbar-disabled: "&cLa barre d'action est désactivée sur ce serveur."
   resetting-all-players: "&fRéinitialisation de tous les joueurs... (cela peut prendre un moment)"
   reset-all-players: "&fTous les joueurs ont été réinitialisés !"
   recounting-all-players: "&fRecalcul de tous les joueurs... (cela peut prendre un moment)"
   recounted-all-players: "&fTous les joueurs ont été recalculés !"
 
 learning-skill: "Apprentissage d'une nouvelle compétence..."
-
-line-wrap-color: "&8"
 
 top-line-format: "%rank%. %player% - %level%"
 top:
