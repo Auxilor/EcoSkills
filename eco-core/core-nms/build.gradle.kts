@@ -2,7 +2,7 @@ plugins {
     id("io.papermc.paperweight.userdev") version "2.0.0-beta.21" apply false
 }
 
-group = "com.willfp"
+group = "wiki.ecohub"
 version = rootProject.version
 
 subprojects {
