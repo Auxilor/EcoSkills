@@ -5,16 +5,22 @@ sidebar_position: 6
 
 This page lists every EcoSkills command and the permission that gates it, plus the extra permissions you can grant for XP multipliers. Use these to set up who can open the GUIs, manage player data, and earn boosted XP.
 
-| Command                                             | Description                                            | Permission                  |
-| --------------------------------------------------- | ------------------------------------------------------ | --------------------------- |
-| `/skills`                                           | Opens the skills GUI                                   | `ecoskills.command.skills`  |
-| `/stats`                                            | Opens the stats GUI                                    | `ecoskills.command.skills`  |
-| `/skills top`                                       | View the leaderboard                                   | `ecoskills.command.top`     |
-| `/ecoskills give <player> <skill/stat> <xp/levels>` | Give a player XP or stat levels                        | `ecoskills.command.give`    |
-| `/ecoskills reset <player>`                         | Reset a player                                         | `ecoskills.command.reset`   |
-| `/ecoskills recount <player>`                       | Recount a player's stat/effect levels                 | `ecoskills.command.recount` |
-| `/ecoskills import <id>`                            | Import a skill from [lrcdb](https://lrcdb.auxilor.io/) | `ecoskills.command.import`  |
-| `/ecoskills export <id>`                            | Export a skill to [lrcdb](https://lrcdb.auxilor.io/)   | `ecoskills.command.export`  |
+| Command | Description | Permission |
+| --- | --- | --- |
+| `/skills` (alias `/skill`) | Opens the skills GUI | `ecoskills.command.skills` (everyone) |
+| `/skills <skill>` | Opens that skill's level GUI | `ecoskills.command.skills` (everyone) |
+| `/skills top [skill] [page]` | View the overall leaderboard, or one skill's | `ecoskills.command.top` (everyone) |
+| `/skills toggleactionbar` | Turns the XP action bar on or off for yourself | `ecoskills.command.toggleactionbar` |
+| `/skills togglexpgainsound` | Turns the XP gain sound on or off for yourself | `ecoskills.command.togglexpgainsound` |
+| `/stats` (alias `/stat`) | Opens the stats GUI | `ecoskills.command.stats` (everyone) |
+| `/ecoskills` | The base command | `ecoskills.command.ecoskills` (everyone) |
+| `/ecoskills reload` | Reloads the plugin | `ecoskills.command.reload` |
+| `/ecoskills give <player> <skill/stat/magic> <amount> [true]` | Give a player skill XP, stat levels or magic. Add `true` to show the XP action bar, with XP multipliers applied | `ecoskills.command.give` |
+| `/ecoskills set <player> <skill/stat/magic> <level>` | Set a player's skill level, stat level or magic | `ecoskills.command.set` |
+| `/ecoskills reset <player\|all>` | Reset a player, or every saved player with `all` | `ecoskills.command.reset` |
+| `/ecoskills recount <player>` | Recount a player's stat/effect levels | `ecoskills.command.recount` |
+
+Commands without "(everyone)" are for operators by default. `ecoskills.command.*` grants every command, and `ecoskills.*` every permission.
 
 ### Additional permissions
 

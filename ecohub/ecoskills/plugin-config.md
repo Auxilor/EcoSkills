@@ -8,24 +8,16 @@ This is the main config for EcoSkills, found at `/plugins/EcoSkills/config.yml`.
 ## Default config.yml
 
 ```yaml
-#
-# EcoSkills
-# by Auxilor
-#
-
-# Even if eco is set up to use a database, you can
-# force EcoSkills to save to local storage to disable
-# cross-server sync.
 use-local-storage: false
 
 leaderboard:
-  # You can disable the top leaderboard if you don't want it
+  # You can disable the top leaderboard if you don't want it.
   enabled: true
 
   # Leaderboard refresh timing, entry caps, and rank display are now configured
   # server-wide in eco's own config.yml, under the leaderboards: section.
 
-# Worlds that EcoSkills should be disabled in
+# Worlds that EcoSkills should be disabled in.
 disabled-in-worlds:
   - world_1
   - world_2
@@ -61,7 +53,7 @@ gui:
   player-info:
     row: 1
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     enabled: true
     name: "&f%player%&f's &fStats:"
@@ -111,9 +103,9 @@ gui:
     location:
       row: 6
       column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 
@@ -144,7 +136,7 @@ stats-gui:
   player-info:
     row: 1
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   stat-icon:
     name: "%stat%"
@@ -159,7 +151,7 @@ stats-gui:
     location:
       row: 6
       column: 4
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   close:
     enabled: true
@@ -168,9 +160,9 @@ stats-gui:
     location:
       row: 6
       column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 
@@ -215,7 +207,7 @@ level-gui:
       - "00000000p"
       - "00000000q"
 
-    # The amount of the item as a function of the level
+    # The amount of the item as a function of the level.
     item-amount: "%level%"
     # For example, increasing every 10 levels would be "ceil((%level% + 1) / 10)"
     # The value is always rounded down.
@@ -226,7 +218,7 @@ level-gui:
       location:
         row: 6
         column: 4
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     next-page:
       item:
@@ -238,7 +230,7 @@ level-gui:
       location:
         row: 6
         column: 6
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     close:
       enabled: true
@@ -247,7 +239,7 @@ level-gui:
       location:
         row: 6
         column: 5
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     unlocked:
       item: lime_stained_glass_pane
@@ -277,19 +269,19 @@ level-gui:
         - "&fRewards:"
         - "%rewards%"
 
-  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 
-# A constant action bar showing health and any other information to all players online
+# A constant action bar showing health and any other information to all players online.
 persistent-action-bar:
-  # If the persistent action bar should be enabled
+  # If the persistent action bar should be enabled.
   enabled: true
-  # If the persistent action bar should require the 'ecoskills.enable-persistent-action-bar' permission
+  # If the persistent action bar should require the 'ecoskills.enable-persistent-action-bar' permission.
   require-permission: false
   # If a player's health should be scaled to always display as 10 hearts.
   scale-health: true
-  # The format
+  # The format.
   format: "&c❤ &f%health%&8/&f%max_health%                 &#e884b0🛡 &f%ecoskills_defense% &8| &#db0000🗡 &f%ecoskills_strength% &8| &#40ffe6✦ &f%ecoskills_speed%"
 
   # Optional format if mana is being used.
@@ -303,7 +295,7 @@ persistent-action-bar:
   priority: 50
 
 damage-indicators:
-  # Requires a compatible Hologram plugin to be installed
+  # Requires a compatible Hologram plugin to be installed.
   enabled: true
   final-damage: false # If final damage (with reductions applied) should be used.
 
@@ -365,36 +357,36 @@ damage-indicators:
   max-z-offset: 0.6
 
 skills:
-  prevent-levelling-while-afk: true # If the player is AFK then don't give xp
+  prevent-levelling-while-afk: true # If the player is AFK then don't give xp.
 
-  # Ways to tell the player about skill xp gain
+  # Ways to tell the player about skill xp gain.
   gain-xp:
     action-bar:
-      # If the action bar should be used
+      # If the action bar should be used.
       enabled: true
-      # The actionbar message that should be sent
+      # The actionbar message that should be sent.
       message: "&f%skill% &8| &9(%current_xp%/%required_xp%) &e+%gained_xp%"
     boss-bar:
-      # If the boss bar should be used
+      # If the boss bar should be used.
       enabled: false
-      # The boss bar message that should be sent
+      # The boss bar message that should be sent.
       format: "&f%skill% &8| &9(%current_xp%/%required_xp%)"
       # The color of the boss bar (from https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarColor.html)
       color: blue
       # The style of the boss bar (from https://hub.spigotmc.org/javadocs/spigot/org/bukkit/boss/BarStyle.html)
       style: solid
-      # How long the boss bar should last (in milliseconds)
+      # How long the boss bar should last (in milliseconds).
       duration: 2500
     sound:
-      # If a sound should be played
+      # If a sound should be played.
       enabled: true
-      # The sound that should be played
+      # The sound that should be played.
       sound: entity_experience_orb_pickup
-      # Pitch between 0.5 and 2
+      # Pitch between 0.5 and 2.
       pitch: 2
-      # The volume
+      # The volume.
       volume: 0.1
-      # The category
+      # The category.
       category: PLAYER
 
   level-up:
@@ -410,7 +402,7 @@ skills:
     title:
       enabled: false
 
-      # Durations are in seconds
+      # Durations are in seconds.
       fade-in: 0.5
       stay: 2
       fade-out: 0.5
@@ -418,13 +410,13 @@ skills:
       title: "&a%skill% &6levelled up!"
       subtitle: "&6%previous_level_numeral% &8» &6%level_numeral%"
     sound:
-      # If a sound should be played
+      # If a sound should be played.
       enabled: true
-      # The sound that should be played
+      # The sound that should be played.
       sound: entity_player_levelup
-      # Pitch between 0.5 and 2
+      # Pitch between 0.5 and 2.
       pitch: 0.8
-      # The volume
+      # The volume.
       volume: 1.0
 ```
 
@@ -433,5 +425,5 @@ skills:
 ## Where to go next
 
 - **Make a skill:** [How to make a Skill](how-to-make-a-skill) for the per-skill config files this GUI displays.
-- **Custom GUI slots:** add your own buttons with [Custom GUI Slots](https://plugins.auxilor.io/all-plugins/custom-gui-slots).
+- **Custom GUI slots:** add your own buttons with [Custom GUI Slots](https://hub.auxilor.io/wiki/eco/pages).
 - **Commands:** the reload and admin commands live in [Commands and Permissions](commands-and-permissions).

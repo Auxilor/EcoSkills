@@ -3,7 +3,7 @@ title: "How to Make an Effect"
 sidebar_position: 3
 ---
 
-An **effect** is a special ability granted to a player and levelled up through skills. Its **effects** block runs while the ability is active, scaling with its **level**. This page takes you from an empty file to a working effect, then breaks down every part of the config.
+An **effect** is a special ability granted to a player and levelled up through skills. Its **effects** block runs while the ability is active, scaling with its **level**. This page covers making one from scratch.
 
 ## Quick start
 
@@ -20,7 +20,7 @@ An **effect** is a special ability granted to a player and levelled up through s
 
 ## Naming and IDs
 
-The file name without `.yml` is the effect's ID. That ID is what you use in commands, skill rewards, and placeholders. For item textures and icons, see the [Item Lookup System](https://plugins.auxilor.io/the-item-lookup-system).
+The file name without `.yml` is the effect's ID. That ID is what you use in commands, skill rewards, and placeholders.
 
 :::warning ID rules
 IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). No spaces, capitals, or hyphens, or the effect will not load.
@@ -36,21 +36,21 @@ IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). 
 
 ```yaml
 # === Info: name, value, description ===
-name: "Midas Touch" # Display name shown to players
-placeholder: "%level% / 50" # Value shown in the description; supports expressions
-description: "&a%placeholder%%&8 chance to get $50 every time you mine a block" # Description shown in lore and messages
+name: "Midas Touch" # Display name shown to players.
+placeholder: "%level% / 50" # Value shown in the description. Supports expressions.
+description: "&a%placeholder%%&8 chance to get $50 every time you mine a block" # Description shown in lore and messages.
 
 # === Effects: what the ability does ===
 effects:
   - id: give_money
     args:
-      chance: "%level% / 50" # %level% is the effect level
+      chance: "%level% / 50" # %level% is the effect level.
       amount: 50
     triggers:
-      - mine_block # The trigger that fires the effect
+      - mine_block # The trigger that fires the effect.
 
 # === Conditions: requirements to activate ===
-conditions: [ ] # Conditions that must pass for the effect to activate
+conditions: [ ] # Conditions that must pass for the effect to activate.
 ```
 
 ### Info
@@ -58,9 +58,9 @@ conditions: [ ] # Conditions that must pass for the effect to activate
 The display fields and the value players see for the ability.
 
 ```yaml
-name: "Midas Touch" # Display name shown to players
-placeholder: "%level% / 50" # Value shown in the description; supports expressions
-description: "&a%placeholder%%&8 chance to get $50 every time you mine a block" # Description shown in lore and messages
+name: "Midas Touch" # Display name shown to players.
+placeholder: "%level% / 50" # Value shown in the description. Supports expressions.
+description: "&a%placeholder%%&8 chance to get $50 every time you mine a block" # Description shown in lore and messages.
 ```
 
 ### Effects
@@ -71,17 +71,17 @@ What the ability does while it is active. Use `%level%` to scale with the effect
 effects:
   - id: give_money
     args:
-      chance: "%level% / 50" # %level% is the effect level
+      chance: "%level% / 50" # %level% is the effect level.
       amount: 50
     triggers:
-      - mine_block # The trigger that fires the effect
+      - mine_block # The trigger that fires the effect.
 ```
 
 :::danger Effects are their own system
 The effects, conditions, filters, and mutators here are the shared libreforge system, documented in full elsewhere. Read these before going deep:
 
-- [Configuring an Effect](https://plugins.auxilor.io/effects/configuring-an-effect)
-- [Configuring an Effect Chain](https://plugins.auxilor.io/effects/configuring-a-chain)
+- [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect)
+- [Configuring an Effect Chain](https://hub.auxilor.io/wiki/libreforge/configuring-a-chain)
 :::
 
 ### Conditions
@@ -89,7 +89,7 @@ The effects, conditions, filters, and mutators here are the shared libreforge sy
 Conditions that must pass for the ability to activate.
 
 ```yaml
-conditions: [ ] # Empty means the ability always activates
+conditions: [ ] # Empty means the ability always activates.
 ```
 
 ## Internal placeholders
@@ -111,6 +111,6 @@ conditions: [ ] # Empty means the ability always activates
 
 ## Where to go next
 
-- **Default effects:** the shipped effect configs are [on GitHub](https://github.com/Auxilor/EcoSkills/tree/master/eco-core/core-plugin/src/main/resources/effects); community configs are on [lrcdb](https://lrcdb.auxilor.io/).
+- **Defaults:** the shipped effect configs are [on GitHub](https://github.com/Auxilor/EcoSkills/tree/master/eco-core/core-plugin/src/main/resources/effects).
 - **Grant effects from skills:** hand effects out as level rewards in [How to make a Skill](how-to-make-a-skill).
-- **Configure effects:** the effects system is covered in [Configuring an Effect](https://plugins.auxilor.io/effects/configuring-an-effect).
+- **Configure effects:** the effects system is covered in [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect).
