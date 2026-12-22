@@ -41,7 +41,6 @@ import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
 import wiki.ecohub.modules.leaderboards.leaderboard.LeaderboardEntry
 import java.util.UUID
 
-@Suppress("F010")
 class ApiTest {
     private val uuid = UUID.randomUUID()
     private val player = mockk<Player>(relaxed = true) { every { uniqueId } returns uuid }
@@ -54,7 +53,7 @@ class ApiTest {
     @BeforeEach
     fun mainThread() {
         mockkStatic(Bukkit::class)
-        every { Bukkit.isPrimaryThread() } returns true
+        every { Bukkit.getServer() } returns mockk { every { isPrimaryThread } returns true }
     }
 
     @AfterEach

@@ -1,8 +1,10 @@
 package wiki.ecohub.ecoskills.skills.service
 
+import wiki.ecohub.core.platform.isTickThread
 import wiki.ecohub.ecoskills.api.event.PlayerSkillResetEvent
 import wiki.ecohub.ecoskills.core.event.EventDispatcher
 import wiki.ecohub.ecoskills.core.persistence.LevelStore
+import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import wiki.ecohub.modules.progression.curve.LevelProgression
@@ -97,7 +99,7 @@ class ProgressService(
     /** Level and XP back to the start, then fires [PlayerSkillResetEvent]. */
     fun reset(player: OfflinePlayer, skill: Skill) {
         set(player, skill, SkillLevel(START_LEVEL, 0.0))
-        events.dispatch(PlayerSkillResetEvent(player, skill))
+        events.dispatch(PlayerSkillResetEvent(player, skill, isAsync = !Bukkit.getServer().isTickThread()))
     }
 
     private companion object {

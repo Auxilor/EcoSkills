@@ -16,7 +16,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import java.util.UUID
 
-@Suppress("F010")
 class MagicAmountServiceTest {
     private val uuid = UUID.randomUUID()
     private val player = mockk<Player>(relaxed = true) { every { uniqueId } returns uuid }
@@ -26,7 +25,7 @@ class MagicAmountServiceTest {
     @BeforeEach
     fun mainThread() {
         mockkStatic(Bukkit::class)
-        every { Bukkit.isPrimaryThread() } returns true
+        every { Bukkit.getServer() } returns mockk { every { isPrimaryThread } returns true }
     }
 
     @AfterEach

@@ -40,12 +40,11 @@ import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
 import wiki.ecohub.rules.counter.Counter
 import java.util.UUID
 
-@Suppress("F010")
 class ServicesTest {
     @BeforeEach
     fun mainThread() {
         mockkStatic(Bukkit::class)
-        every { Bukkit.isPrimaryThread() } returns true
+        every { Bukkit.getServer() } returns mockk { every { isPrimaryThread } returns true }
     }
 
     @AfterEach
