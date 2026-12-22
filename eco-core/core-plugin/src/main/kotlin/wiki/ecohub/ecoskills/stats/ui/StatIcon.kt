@@ -26,7 +26,7 @@ class StatIcon(
 
     override val locations: List<SlotLocation> = stat.icon.locations
 
-    private val slot = slot { player, _ ->
+    private val slot = slot(provider = { player, _ ->
         cache.get(player.uniqueId to stat.id) {
             val level = levels.level(player, stat)
 
@@ -42,7 +42,7 @@ class StatIcon(
                 )
             }
         }
-    }
+    })
 
     override fun getSlotAt(row: Int, column: Int): Slot = slot
 

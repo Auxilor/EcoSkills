@@ -16,7 +16,7 @@ class MagicJoinListener(
 ) : Listener {
     @EventHandler
     fun onJoin(event: PlayerJoinEvent) {
-        plugin.scheduler.on(event.player).runLater(JOIN_DELAY) {
+        plugin.scheduler.onEntity(event.player).runLater(JOIN_DELAY) {
             amounts.fillJoinOnFull(event.player, types.getMagicTypes())
         }
     }

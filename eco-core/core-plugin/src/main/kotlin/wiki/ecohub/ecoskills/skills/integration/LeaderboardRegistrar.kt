@@ -13,7 +13,7 @@ import wiki.ecohub.game.entity.player.PlayerUtils
 import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
 import wiki.ecohub.modules.leaderboards.leaderboard.LeaderboardEntry
 import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboards
-import wiki.ecohub.modules.leaderboards.placeholder.registerCategoryTopPlaceholders
+import wiki.ecohub.modules.leaderboards.placeholder.registerCategoryPlaceholders
 import wiki.ecohub.modules.leaderboards.placeholder.registerStandardPlaceholders
 import wiki.ecohub.ui.placeholder.type.DynamicPlaceholder
 import java.util.regex.Pattern
@@ -48,7 +48,7 @@ class LeaderboardRegistrar(
 
     /** `%ecoskills_top_<skill>_<n>_<level|amount>%`, which resolve the skill when read. */
     fun registerTopPlaceholders() {
-        registerCategoryTopPlaceholders(plugin, settings.emptyPosition, listOf("level", "amount")) { id ->
+        registerCategoryPlaceholders(plugin, settings.emptyPosition, listOf("level", "amount")) { id ->
             skills.getSkill(id)?.let(leaderboards::boardOf)
         }
     }

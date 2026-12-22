@@ -55,7 +55,7 @@ class DamageIndicators(
 
         val location = victim.indicatorLocation()
 
-        plugin.scheduler.at(location).runLater(1) {
+        plugin.scheduler.atLocation(location).runLater(1) {
             val format = if (crits.isCrit(event)) "crit" else "normal"
             show(location, damageText(format, event))
         }

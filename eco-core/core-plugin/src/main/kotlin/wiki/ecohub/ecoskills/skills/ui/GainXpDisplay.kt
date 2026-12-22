@@ -52,7 +52,7 @@ class GainXpDisplay(
             sounds.queue(player.uniqueId)
         }
 
-        plugin.scheduler.on(player).run {
+        plugin.scheduler.onEntity(player).run {
             showActionBar(player, skill)
             showBossBar(player, skill)
         }

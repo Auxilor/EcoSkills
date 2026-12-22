@@ -43,7 +43,7 @@ class SkillLevelComponent(
     }
 
     override fun getLevelState(player: Player, level: Int): LevelState =
-        LevelState.of(level, progress.level(player, skill))
+        LevelState.from(level, progress.level(player, skill))
 
     private fun named(text: String): String = text.replace(oldValue = "%skill%", newValue = skill.name)
 
