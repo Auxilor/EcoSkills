@@ -31,12 +31,12 @@ fun skill(
     id = id,
     name = id.replaceFirstChar { it.uppercase() },
     description = mockk(),
-    levelKey = mockk(),
     progression = SkillProgression(
         curve = LevelCurve.Requirements(requirements, startLevel = 0, freeFirstLevel = false),
         brokenLevelWarnings = BrokenLevelWarnings(Logger.getAnonymousLogger()) { "broken $it" },
         xpGainMethods = emptyList(),
         conditions = mockk(),
+        levelKey = mockk(),
         xpKey = mockk()
     ),
     levelUp = SkillLevelUp(rewards, null),

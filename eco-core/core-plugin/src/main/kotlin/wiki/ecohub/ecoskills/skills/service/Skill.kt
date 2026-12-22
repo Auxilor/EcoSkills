@@ -6,16 +6,17 @@ import wiki.ecohub.ecoskills.core.levelling.Levelled
 import wiki.ecohub.data.PersistentDataKey
 
 /** One loaded skill config. */
-@Suppress("LongParameterList")
 class Skill(
     override val id: String,
     override val name: String,
     override val description: LevelDescription,
-    override val levelKey: PersistentDataKey<Int>,
     val progression: SkillProgression,
     val levelUp: SkillLevelUp,
     val display: SkillDisplay
 ) : SkillApi, Levelled {
+    override val levelKey: PersistentDataKey<Int>
+        get() = progression.levelKey
+
     override val maxLevel: Int
         get() = progression.curve.maxLevel
 

@@ -41,17 +41,17 @@ internal fun CommandBuilder<CommandSender>.setCommand(services: CommandServices)
 
 private fun CommandServices.setAndGetReplyKey(player: Player, obj: Any, amount: Int): String = when (obj) {
     is Skill -> {
-        progress.set(player, obj, SkillLevel(amount, 0.0))
+        skills.progress.set(player, obj, SkillLevel(amount, 0.0))
         "set-skill-level"
     }
 
     is Stat -> {
-        statLevels.setBase(player, obj, amount)
+        stats.levels.setBase(player, obj, amount)
         "set-stat"
     }
 
     is MagicType -> {
-        magic.set(player, obj, amount)
+        magic.amounts.set(player, obj, amount)
         "set-magic"
     }
 

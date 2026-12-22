@@ -1,5 +1,8 @@
 package wiki.ecohub.ecoskills
 
+import wiki.ecohub.ecoskills.skills.service.SkillServices
+import wiki.ecohub.ecoskills.stats.service.StatServices
+import wiki.ecohub.ecoskills.effects.service.EffectServices
 import wiki.ecohub.ecoskills.api.event.PlayerRegenMagicEvent
 import wiki.ecohub.ecoskills.api.event.PlayerSkillResetEvent
 import wiki.ecohub.ecoskills.api.modifiers.ModifierOperation
@@ -71,12 +74,13 @@ class ApiTest {
         val progress = progressOf(RecordingEvents())
 
         return PlayerResetService(
-            skills = skills,
-            stats = StatService(registryOf(strength)),
-            effects = EffectService(registryOf(tools)),
-            progress = progress,
-            statLevels = StatLevelService(store, StatModifierService()),
-            effectLevels = EffectLevelService(store),
+            skills = SkillServices(skills, progress, mockk()),
+            stats = StatServices(
+                loaded = StatService(registryOf(strength)),
+                levels = StatLevelService(store, StatModifierService()),
+                modifiers = mockk()
+            ),
+            effects = EffectServices(EffectService(registryOf(tools)), EffectLevelService(store)),
             levelUps = LevelUpService(store) { mockk() }
         )
     }

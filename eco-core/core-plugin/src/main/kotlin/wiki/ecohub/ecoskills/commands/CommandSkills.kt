@@ -14,7 +14,7 @@ internal fun EcoPlugin.skillsCommand(services: CommandServices) =
 
         executes {
             val player = sender as? Player ?: fail("not-player")
-            val skill = args.firstOrNull()?.let { services.skills.getSkill(it) ?: fail("invalid-skill") }
+            val skill = args.firstOrNull()?.let { services.skills.loaded.getSkill(it) ?: fail("invalid-skill") }
 
             if (skill == null) {
                 services.navigation.openSkills(player)
@@ -24,6 +24,6 @@ internal fun EcoPlugin.skillsCommand(services: CommandServices) =
         }
 
         completes {
-            if (args.size == 1) services.skills.getSkills().map { it.id } else emptyList()
+            if (args.size == 1) services.skills.loaded.getSkills().map { it.id } else emptyList()
         }
     }

@@ -65,7 +65,6 @@ class SkillLoader(
             id = id,
             name = config.getFormattedString("name"),
             description = LevelDescription(config.getString("description"), placeholders, settings.cacheTtl),
-            levelKey = keys.level(id),
             progression = progression(id, config, formula, requirements, context),
             levelUp = SkillLevelUp(
                 rewards = config.getSubsections("rewards").mapNotNull { reward(it, context) },
@@ -120,6 +119,7 @@ class SkillLoader(
                 Counters.compile(it, context.violationContext)
             },
             conditions = Conditions.compile(config.getSubsections("conditions"), context.violationContext),
+            levelKey = keys.level(id),
             xpKey = keys.skillXp(id)
         )
     }

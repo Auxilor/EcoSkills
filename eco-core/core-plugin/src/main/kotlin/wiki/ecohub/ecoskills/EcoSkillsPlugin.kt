@@ -1,5 +1,9 @@
 package wiki.ecohub.ecoskills
 
+import wiki.ecohub.ecoskills.skills.service.SkillServices
+import wiki.ecohub.ecoskills.stats.service.StatServices
+import wiki.ecohub.ecoskills.effects.service.EffectServices
+import wiki.ecohub.ecoskills.magic.service.MagicServices
 import wiki.ecohub.ecoskills.api.EcoSkillsApi
 import wiki.ecohub.ecoskills.api.skill.Skill as SkillApi
 import wiki.ecohub.ecoskills.commands.CommandServices
@@ -62,11 +66,6 @@ import wiki.ecohub.ecoskills.stats.service.StatLevelService
 import wiki.ecohub.ecoskills.stats.service.StatModifierService
 import wiki.ecohub.ecoskills.stats.service.StatService
 import wiki.ecohub.ecoskills.stats.ui.StatsMenu
-import wiki.ecohub.ecoskills.skills.service.SkillProgressService
-import wiki.ecohub.ecoskills.stats.service.StatLevelsService
-import wiki.ecohub.ecoskills.stats.service.StatModifiersService
-import wiki.ecohub.ecoskills.effects.service.EffectLevelsService
-import wiki.ecohub.ecoskills.magic.service.MagicAmountsService
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
 import org.bukkit.plugin.ServicePriority
@@ -141,7 +140,11 @@ class EcoSkillsPlugin : EcoPlugin() {
     private val levelling: SkillLevelling = SkillLevelling(skills, progress)
     private val xpBindings = XpBindingService { levelling.accumulatorFor(this, it) }
     private val leaderboards = LeaderboardService { settings.leaderboardsEnabled }
-    private val resets = PlayerResetService(skills, stats, effects, progress, statLevels, effectLevels, levelUps)
+    private val skillServices = SkillServices(skills, progress, leaderboards)
+    private val statServices = StatServices(stats, statLevels, statModifiers)
+    private val effectServices = EffectServices(effects, effectLevels)
+    private val magicServices = MagicServices(magicTypes, magic)
+    private val resets = PlayerResetService(skillServices, statServices, effectServices, levelUps)
     private val crits = SkillCrits()
 
     private val text = SkillText(this, progress, leaderboards, settings)
@@ -170,17 +173,12 @@ class EcoSkillsPlugin : EcoPlugin() {
     private val placeholderRegistrar = PlaceholderRegistrar(this)
     private val leaderboardRegistrar = LeaderboardRegistrar(this, skills, store, leaderboards, settings)
     private val commandServices = CommandServices(
-        skills = skills,
-        stats = stats,
-        magicTypes = magicTypes,
-        progress = progress,
-        statLevels = statLevels,
-        magic = magic,
+        skills = skillServices,
+        stats = statServices,
+        magic = magicServices,
         resets = resets,
-        leaderboards = leaderboards,
         toggles = toggles,
-        navigation = navigation,
-        settings = settings
+        navigation = navigation
     )
 
     override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(
@@ -193,14 +191,10 @@ class EcoSkillsPlugin : EcoPlugin() {
     override fun handleEnable() {
         LibreforgeRegistrations(
             plugin = this,
-            skills = skills,
-            progress = progress,
+            skills = skillServices,
             levelling = levelling,
-            stats = stats,
-            statLevels = statLevels,
-            modifiers = statModifiers,
-            magicTypes = magicTypes,
-            magic = magic,
+            stats = statServices,
+            magic = magicServices,
             crits = crits
         ).register()
 
@@ -218,14 +212,11 @@ class EcoSkillsPlugin : EcoPlugin() {
         server.servicesManager.register(
             EcoSkillsApi::class.java,
             EcoSkillsServices(
-                skills = skills,
-                progress = SkillProgressService(skills, progress),
+                skills = skillServices,
+                stats = statServices,
+                effects = effectServices,
+                magic = magicServices,
                 resets = resets,
-                stats = StatLevelsService(stats, statLevels),
-                statModifiers = StatModifiersService(statModifiers),
-                effects = EffectLevelsService(effects, effectLevels),
-                magicTypes = MagicAmountsService(magicTypes, magic),
-                leaderboards = leaderboards,
                 menus = navigation
             ),
             this,

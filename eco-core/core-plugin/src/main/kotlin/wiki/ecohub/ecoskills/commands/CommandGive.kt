@@ -53,21 +53,21 @@ private fun CommandServices.giveAndGetReplyKey(
 ): String = when (obj) {
     is Skill -> {
         if (showActionBar) {
-            progress.gainXp(player, obj, amount)
+            skills.progress.gainXp(player, obj, amount)
             "gained-skill-xp"
         } else {
-            progress.giveXp(player, obj, amount)
+            skills.progress.giveXp(player, obj, amount)
             "gave-skill-xp"
         }
     }
 
     is Stat -> {
-        statLevels.giveBase(player, obj, amount.toInt())
+        stats.levels.giveBase(player, obj, amount.toInt())
         "gave-stat"
     }
 
     is MagicType -> {
-        magic.give(player, obj, amount.toInt())
+        magic.amounts.give(player, obj, amount.toInt())
         "gave-magic"
     }
 

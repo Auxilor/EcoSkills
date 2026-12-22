@@ -12,11 +12,14 @@ internal val amountCompletions = listOf("1", "2", "5", "10", "100")
 
 /** The skill, stat or magic type with [id], in that order. */
 internal fun CommandServices.skillStatOrMagic(id: String): Any? =
-    skills.getSkill(id) ?: stats.getStat(id) ?: magicTypes.getMagicType(id)
+    skills.loaded.getSkill(id) ?: stats.loaded.getStat(id) ?: magic.types.getMagicType(id)
 
 internal fun CommandServices.skillStatAndMagicIds(): List<String> =
-    (skills.getSkills().map { it.id } + stats.getStats().map { it.id } + magicTypes.getMagicTypes().map { it.id })
-        .distinct()
+    listOf(
+        skills.loaded.getSkills().map { it.id },
+        stats.loaded.getStats().map { it.id },
+        magic.types.getMagicTypes().map { it.id }
+    ).flatten().distinct()
 
 private fun nameOf(obj: Any): String = when (obj) {
     is Skill -> obj.name

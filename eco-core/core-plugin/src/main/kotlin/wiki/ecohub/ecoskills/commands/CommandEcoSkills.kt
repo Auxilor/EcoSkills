@@ -10,8 +10,8 @@ internal fun EcoPlugin.ecoSkillsCommand(services: CommandServices) = command(
 ) {
     reloadSubcommand(
         "ecoskills.command.reload",
-        "stats" to { services.stats.getStats().size },
-        "skills" to { services.skills.getSkills().size }
+        "stats" to { services.stats.loaded.getStats().size },
+        "skills" to { services.skills.loaded.getSkills().size }
     )
     giveCommand(services)
     resetCommand(services)

@@ -1,11 +1,15 @@
 package wiki.ecohub.ecoskills
 
+import org.bukkit.entity.Player
+import wiki.ecohub.ecoskills.api.modifiers.StatModifier
+import wiki.ecohub.ecoskills.skills.service.SkillServices
+import wiki.ecohub.ecoskills.stats.service.StatServices
+import wiki.ecohub.ecoskills.effects.service.EffectServices
+import wiki.ecohub.ecoskills.magic.service.MagicServices
 import wiki.ecohub.ecoskills.core.api.EcoSkillsServices
 import wiki.ecohub.ecoskills.effects.service.Effect
 import wiki.ecohub.ecoskills.effects.service.EffectLevelService
-import wiki.ecohub.ecoskills.effects.service.EffectLevelsService
 import wiki.ecohub.ecoskills.effects.service.EffectService
-import wiki.ecohub.ecoskills.magic.service.MagicAmountsService
 import wiki.ecohub.ecoskills.magic.service.MagicService
 import wiki.ecohub.ecoskills.magic.service.MagicType
 import wiki.ecohub.ecoskills.skills.model.RewardWindow
@@ -20,7 +24,6 @@ import wiki.ecohub.ecoskills.skills.service.SkillService
 import wiki.ecohub.ecoskills.skills.service.XpBindingService
 import wiki.ecohub.ecoskills.stats.service.Stat
 import wiki.ecohub.ecoskills.stats.service.StatLevelService
-import wiki.ecohub.ecoskills.stats.service.StatLevelsService
 import wiki.ecohub.ecoskills.stats.service.StatModifierService
 import wiki.ecohub.ecoskills.stats.service.StatService
 import io.mockk.every
@@ -59,15 +62,16 @@ class ServicesTest {
         val tools = effect()
         val mana = MagicType(id = "mana", name = "Mana", regenRate = "1", limit = "10", joinOnFull = false)
 
+        val player = mockk<Player> { every { uniqueId } returns UUID.randomUUID() }
+        val modifier = mockk<StatModifier> { every { uuid } returns UUID.randomUUID() }
+        val modifiers = StatModifierService().apply { add(player.uniqueId, modifier) }
+
         val api = EcoSkillsServices(
-            skills = SkillService(registryOf(mining)),
-            progress = mockk(),
+            skills = SkillServices(SkillService(registryOf(mining)), mockk(), mockk()),
+            stats = StatServices(StatService(registryOf(strength)), mockk(), modifiers),
+            effects = EffectServices(EffectService(registryOf(tools)), mockk()),
+            magic = MagicServices(MagicService(registryOf(mana) { it.id }), mockk()),
             resets = mockk(),
-            stats = StatLevelsService(StatService(registryOf(strength)), mockk()),
-            statModifiers = mockk(),
-            effects = EffectLevelsService(EffectService(registryOf(tools)), mockk()),
-            magicTypes = MagicAmountsService(MagicService(registryOf(mana) { it.id }), mockk()),
-            leaderboards = mockk(),
             menus = mockk()
         )
 
@@ -78,6 +82,7 @@ class ServicesTest {
         assertSame(strength, api.stats.getStat("strength"))
         assertSame(tools, api.effects.getEffect("versatile_tools"))
         assertSame(mana, api.magicTypes.getMagicType("mana"))
+        assertEquals(listOf(modifier), api.statModifiers.getModifiers(player))
         assertNull(api.skills.getSkill("farming"))
     }
 
@@ -161,12 +166,13 @@ class ServicesTest {
         strength: Stat,
         tools: Effect
     ) = PlayerResetService(
-        skills = SkillService(registryOf(mining)),
-        stats = StatService(registryOf(strength)),
-        effects = EffectService(registryOf(tools)),
-        progress = progress,
-        statLevels = StatLevelService(store, StatModifierService()),
-        effectLevels = EffectLevelService(store),
+        skills = SkillServices(SkillService(registryOf(mining)), progress, mockk()),
+        stats = StatServices(
+            loaded = StatService(registryOf(strength)),
+            levels = StatLevelService(store, StatModifierService()),
+            modifiers = mockk()
+        ),
+        effects = EffectServices(EffectService(registryOf(tools)), EffectLevelService(store)),
         levelUps = LevelUpService(store) { mockk() }
     )
 }
