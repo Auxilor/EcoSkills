@@ -97,7 +97,7 @@ class EcoSkillsPlugin : EcoPlugin() {
         displayName = "magic types",
         loader = magicTypeLoader,
         report = report,
-        options = CategoryOptions(supportsSharing = false, onBeforeReload = ::unregisterMagicPrices)
+        options = CategoryOptions(onBeforeReload = ::unregisterMagicPrices)
     )
     private val magicTypes = MagicService(magicTypeRegistry)
 
@@ -108,8 +108,7 @@ class EcoSkillsPlugin : EcoPlugin() {
         directory = "stats",
         displayName = "stats",
         loader = StatLoader(this, keys, settings, statLevels::level),
-        report = report,
-        options = CategoryOptions(supportsSharing = false)
+        report = report
     )
     private val stats = StatService(statRegistry)
 
@@ -119,8 +118,7 @@ class EcoSkillsPlugin : EcoPlugin() {
         directory = "effects",
         displayName = "effects",
         loader = EffectLoader(this, keys, settings, effectLevels::level),
-        report = report,
-        options = CategoryOptions(supportsSharing = false)
+        report = report
     )
     private val effects = EffectService(effectRegistry)
 

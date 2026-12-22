@@ -27,9 +27,6 @@ class ConfigDrivenRegistry<T : Any>(
     /** Adapts a model object to eco's registry, which requires an id-bearing type. */
     class Entry<T : Any>(override val id: String, val value: T) : KRegistrable
 
-    override val supportsSharing: Boolean
-        get() = options.supportsSharing
-
     override fun beforeReload(plugin: EcoPlugin) {
         options.onBeforeReload()
     }
