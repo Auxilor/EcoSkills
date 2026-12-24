@@ -439,7 +439,7 @@ Set `exp-bar.enabled: true` to show skill progress and level on the vanilla expe
 
 | Mode | What it does |
 |---|---|
-| `permanent` | Always shows the skill. Players see their real experience until they gain skill XP for the first time. |
+| `permanent` | Always shows the skill. If `skill` is empty, players see their real experience until they gain skill XP for the first time. |
 | `temporary` | Shows the skill for `duration` after each skill XP gain, then goes back to real experience. |
 
 This is display only, so real experience and levels never change. Players see their real level while an enchanting table or anvil is open, because those menus use it for costs.
