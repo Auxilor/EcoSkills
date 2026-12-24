@@ -290,6 +290,21 @@ persistent-action-bar:
   # The highest priority active bar is shown.
   priority: 50
 
+# Show skill progress and level on the vanilla experience bar.
+# This is display only: real experience and levels are not changed.
+exp-bar:
+  # If the experience bar should be overridden
+  enabled: false
+  # permanent: always show the skill
+  # temporary: show the skill for a short time after gaining skill xp
+  mode: temporary
+  # How long the skill is shown for in temporary mode (in milliseconds)
+  duration: 2500
+  # The ID of the only skill to show, leave empty to show the last skill xp was gained in
+  skill: ""
+  # The priority against experience bars from other plugins. The highest priority active bar is shown.
+  priority: 50
+
 damage-indicators:
   # Requires a compatible Hologram plugin to be installed
   enabled: true
