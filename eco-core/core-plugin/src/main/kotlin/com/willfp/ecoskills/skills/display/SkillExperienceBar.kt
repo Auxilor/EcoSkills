@@ -21,6 +21,10 @@ object SkillExperienceBar : Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     fun handle(event: PlayerSkillXPGainEvent) {
+        if (event.gainedXP <= 0.0) {
+            return
+        }
+
         val player = event.player
 
         plugin.scheduler.on(player).run { bar.onGain(player, event.skill.id) }
