@@ -2,6 +2,7 @@ package wiki.ecohub.ecoskills.libreforge.triggers
 
 import wiki.ecohub.ecoskills.api.event.PlayerRegenMagicEvent
 import org.bukkit.event.EventHandler
+import org.bukkit.event.EventPriority
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.rules.trigger.TriggerData
@@ -23,7 +24,8 @@ object TriggerRegenMagic : Trigger("regen_magic") {
         TriggerParameter.VALUE
     )
 
-    @EventHandler(ignoreCancelled = true)
+    /** Late enough that the `magic_regen_multiplier` effect has changed the amount. */
+    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
     fun handle(event: PlayerRegenMagicEvent) {
         val player = event.player
 
