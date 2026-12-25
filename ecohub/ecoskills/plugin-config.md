@@ -3,7 +3,7 @@ title: "Plugin Config"
 sidebar_position: 7
 ---
 
-This is the main config for EcoSkills, found at `/plugins/EcoSkills/config.yml`. It controls storage, the skills and stats GUIs, the level progression GUI, the persistent action bar, damage indicators, and how XP gain and level-ups are announced. Edit it, then run `/ecoskills reload` to apply most changes.
+This is the main config for EcoSkills, found at `/plugins/EcoSkills/config.yml`. It controls storage, the skills and stats GUIs, the level progression GUI, the persistent action bar, the experience bar, damage indicators, and how XP gain and level-ups are announced. Edit it, then run `/ecoskills reload` to apply most changes.
 
 ## Default config.yml
 
@@ -294,6 +294,21 @@ persistent-action-bar:
   # The highest priority active bar is shown.
   priority: 50
 
+# Show skill progress and level on the vanilla experience bar.
+# This is display only: real experience and levels are not changed.
+exp-bar:
+  # If the experience bar should be overridden.
+  enabled: false
+  # permanent: always show the skill.
+  # temporary: show the skill for a short time after gaining skill xp.
+  mode: temporary
+  # How long the skill is shown for in temporary mode (in milliseconds).
+  duration: 2500
+  # The ID of the only skill to show, leave empty to show the last skill xp was gained in.
+  skill: ""
+  # The priority against experience bars from other plugins. The highest priority active bar is shown.
+  priority: 50
+
 damage-indicators:
   # Requires a compatible Hologram plugin to be installed.
   enabled: true
@@ -347,6 +362,12 @@ damage-indicators:
   format:
     normal: "&7%damage%"
     crit: "&f✧ <gradient:#f953c6>%damage%</gradient:#b91d73> &f✧"
+    # Formats for custom damage types, set with the damage_type argument on effects.
+    # Damage with a type that is not listed here uses the normal or crit format. Example:
+    # types:
+    #   - type: bleed
+    #     format: "&4%damage%"
+    types: []
 
   healing:
     enabled: true
@@ -419,6 +440,47 @@ skills:
       # The volume.
       volume: 1.0
 ```
+
+## Damage indicators for damage types
+
+Give a custom damage type its own indicator, such as dark red numbers for bleed. Add an entry to `types` under `damage-indicators.format` for each type:
+
+```yaml
+damage-indicators:
+  format:
+    normal: "&7%damage%"
+    crit: "&f✧ <gradient:#f953c6>%damage%</gradient:#b91d73> &f✧"
+    types:
+      - type: bleed # The bleed effect has this type by default.
+        format: "&4%damage%"
+      - type: ice # Your own type, set with damage_type on an effect.
+        format: "&b❄ %damage%"
+```
+
+If damage has a type that is listed here, that format is used even on a critical hit. All other damage uses `normal` or `crit`.
+
+:::warning Use damage types here, not damage causes
+`type` is the custom ID set with the `damage_type` argument on an effect. Damage causes such as `FALL` or `FIRE_TICK` are set by the server and do not work here. See [Damage causes and damage types](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect#damage-causes-and-damage-types).
+:::
+
+Effects with `true_damage: true` take health directly, so they show no indicator.
+
+## Showing skills on the experience bar
+
+Set `exp-bar.enabled: true` to show skill progress and level on the vanilla experience bar. The bar shows the skill the player last gained XP in. Set `skill` to a skill ID, such as `mining`, to show only that skill.
+
+| Mode | What it does |
+|---|---|
+| `permanent` | Always shows the skill. If `skill` is empty, players see their real experience until they gain skill XP for the first time. |
+| `temporary` | Shows the skill for `duration` after each skill XP gain, then goes back to real experience. |
+
+This is display only, so real experience and levels never change. Players see their real level while an enchanting table or anvil is open, because those menus use it for costs.
+
+If EcoJobs or EcoPets also use the experience bar, the one with the highest `priority` shows. A permanent bar hides every bar with a lower priority, so give a temporary bar the higher number.
+
+:::warning
+While the skill shows, it also hides experience bar values sent by other plugins, such as countdowns.
+:::
 
 <hr/>
 

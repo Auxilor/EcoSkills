@@ -1,5 +1,6 @@
 package wiki.ecohub.ecoskills
 
+import wiki.ecohub.ecoskills.display.SkillExperienceBar
 import wiki.ecohub.ecoskills.skills.service.SkillServices
 import wiki.ecohub.ecoskills.stats.service.StatServices
 import wiki.ecohub.ecoskills.effects.service.EffectServices
@@ -156,6 +157,7 @@ class EcoSkillsPlugin : EcoPlugin() {
 
     private val actionBar = ActionBarDisplay(this, toggles)
     private val damageIndicators = DamageIndicators(this, crits)
+    private val experienceBar = SkillExperienceBar(this, skills, progress)
     private val gainXpDisplay = GainXpDisplay(
         plugin = this,
         skills = skills,
@@ -229,6 +231,7 @@ class EcoSkillsPlugin : EcoPlugin() {
         xpBindings.bind(skills.getSkills())
         actionBar.reload()
         damageIndicators.reload()
+        experienceBar.reload()
         gainXpDisplay.sounds.reload()
         levelUpDisplay.sounds.reload()
         skillsMenu.rebuild(skills.getSkills())
@@ -268,6 +271,7 @@ class EcoSkillsPlugin : EcoPlugin() {
         levelUpDisplay,
         gainXpDisplay,
         damageIndicators,
+        experienceBar,
         MagicJoinListener(this, magicTypes, magic),
         HealthScaleListener(this),
         StatModifierCleanup(statModifiers)

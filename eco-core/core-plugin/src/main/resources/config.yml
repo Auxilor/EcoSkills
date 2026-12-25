@@ -292,6 +292,21 @@ persistent-action-bar:
   # The highest priority active bar is shown.
   priority: 50
 
+# Show skill progress and level on the vanilla experience bar.
+# This is display only: real experience and levels are not changed.
+exp-bar:
+  # If the experience bar should be overridden
+  enabled: false
+  # permanent: always show the skill
+  # temporary: show the skill for a short time after gaining skill xp
+  mode: temporary
+  # How long the skill is shown for in temporary mode (in milliseconds)
+  duration: 2500
+  # The ID of the only skill to show, leave empty to show the last skill xp was gained in
+  skill: ""
+  # The priority against experience bars from other plugins. The highest priority active bar is shown.
+  priority: 50
+
 damage-indicators:
   # Requires a compatible Hologram plugin to be installed
   enabled: true
@@ -345,6 +360,12 @@ damage-indicators:
   format:
     normal: "&7%damage%"
     crit: "&f✧ <gradient:#f953c6>%damage%</gradient:#b91d73> &f✧"
+    # Formats for custom damage types, set with the damage_type argument on effects.
+    # Damage with a type that is not listed here uses the normal or crit format. Example:
+    # types:
+    #   - type: bleed
+    #     format: "&4%damage%"
+    types: []
 
   healing:
     enabled: true

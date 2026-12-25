@@ -16,6 +16,7 @@ import org.bukkit.event.entity.EntityRegainHealthEvent
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.stdlib.toNiceString
 import wiki.ecohub.game.entity.Entities
+import wiki.ecohub.game.entity.damageType
 import wiki.ecohub.game.entity.lookup.EmptyTestableEntity
 import wiki.ecohub.game.entity.lookup.TestableEntity
 import wiki.ecohub.math.randDouble
@@ -56,8 +57,7 @@ class DamageIndicators(
         val location = victim.indicatorLocation()
 
         plugin.scheduler.atLocation(location).runLater(1) {
-            val format = if (crits.isCrit(event)) "crit" else "normal"
-            show(location, damageText(format, event))
+            show(location, damageText(if (crits.isCrit(event)) "crit" else "normal", event))
         }
     }
 
@@ -100,9 +100,17 @@ class DamageIndicators(
     private fun damageText(format: String, event: EntityDamageEvent): String {
         val damage = if (plugin.configYml.getBool("damage-indicators.final-damage")) event.finalDamage else event.damage
 
-        return plugin.configYml.getString("damage-indicators.format.$format")
+        return (typeFormat(event) ?: plugin.configYml.getString("damage-indicators.format.$format"))
             .replace(oldValue = "%damage%", newValue = damage.toNiceString())
             .formatEco()
+    }
+
+    private fun typeFormat(event: EntityDamageEvent): String? {
+        val type = event.damageType ?: return null
+
+        return plugin.configYml.getSubsections("damage-indicators.format.types")
+            .firstOrNull { it.getString("type").equals(type, ignoreCase = true) }
+            ?.getStringOrNull("format")
     }
 
     private fun show(location: Location, text: String) {
