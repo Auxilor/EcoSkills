@@ -40,7 +40,7 @@ class GainXpDisplay(
         .build()
 
     /** The bars are shown a tick later, because levelling up runs before the XP is added. */
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     fun onGain(event: PlayerSkillXPGainEvent) {
         val player = event.player
         val skill = skills.loaded(event.skill) ?: return
