@@ -15,8 +15,15 @@ import wiki.ecohub.modules.progression.level.LevelInjectable
 import wiki.ecohub.ui.placeholder.placeholderContext
 import wiki.ecohub.ui.text.lineWrap
 import java.util.UUID
-import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
+
+/** What a level's menu item is cached by. */
+data class LevelItemKey(
+    val player: UUID,
+    val skillId: String,
+    val level: Int,
+    val state: LevelState
+)
 
 /** The levels of one skill in its level menu, each shown as unlocked, in progress or locked. */
 class SkillLevelComponent(
@@ -24,23 +31,14 @@ class SkillLevelComponent(
     private val progress: ProgressService,
     private val settings: SkillMenuSettings,
     private val text: SkillText,
-    private val cache: ItemCache<Triple<UUID, String, Int>>
+    private val cache: ItemCache<LevelItemKey>
 ) : LevelComponent() {
     override val pattern: List<String> = settings.levelPattern()
 
     override val maxLevel: Int = skill.maxLevel
 
-    private val items = ConcurrentHashMap<LevelState, MutableMap<Int, ItemStack>>()
-
-    override fun getLevelItem(player: Player, menu: Menu, level: Int, levelState: LevelState): ItemStack {
-        fun item() = cache.get(Triple(player.uniqueId, skill.id, level)) { build(player, level, levelState.key) }
-
-        return if (levelState != LevelState.IN_PROGRESS) {
-            items.computeIfAbsent(levelState) { ConcurrentHashMap() }.computeIfAbsent(level) { item() }
-        } else {
-            item()
-        }
-    }
+    override fun getLevelItem(player: Player, menu: Menu, level: Int, levelState: LevelState): ItemStack =
+        cache.get(LevelItemKey(player.uniqueId, skill.id, level, levelState)) { build(player, level, levelState.key) }
 
     override fun getLevelState(player: Player, level: Int): LevelState =
         LevelState.from(level, progress.level(player, skill))

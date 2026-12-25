@@ -9,7 +9,6 @@ import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.progression.menu.levelMenu
 import wiki.ecohub.ui.text.formatEco
-import java.util.UUID
 
 /** Each skill's level menu, rebuilt on reload. */
 class SkillLevelMenus(
@@ -24,7 +23,7 @@ class SkillLevelMenus(
     private var menus = emptyMap<String, Menu>()
 
     fun rebuild(skills: List<Skill>) {
-        val cache = ItemCache<Triple<UUID, String, Int>>(display.cacheTtl)
+        val cache = ItemCache<LevelItemKey>(display.cacheTtl)
 
         menus = skills.associate { it.id to build(it, cache) }
     }
@@ -33,7 +32,7 @@ class SkillLevelMenus(
         menus[skill.id]?.open(player)
     }
 
-    private fun build(skill: Skill, cache: ItemCache<Triple<UUID, String, Int>>): Menu {
+    private fun build(skill: Skill, cache: ItemCache<LevelItemKey>): Menu {
         val component = SkillLevelComponent(skill, progress, settings, text, cache)
 
         return levelMenu(
