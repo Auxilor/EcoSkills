@@ -20,6 +20,7 @@ commands:
   stats:
     aliases:
       - stat
+      - attributes
     description: Open the stats menu
     permission: ecoskills.command.stats
 
