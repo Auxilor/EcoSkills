@@ -17,7 +17,7 @@ internal fun CommandBuilder<CommandSender>.setCommand(services: CommandServices)
 ) {
     executes {
         val player = player(0, missingKey = "invalid-player")
-        val obj = argument(1, "invalid-skill-stat", "invalid-skill-stat") { services.skillStatOrMagic(it) }
+        val obj = argument(1, "invalid-skill-stat-magic", "invalid-skill-stat-magic") { services.skillStatOrMagic(it) }
         val amount = argument(2, "invalid-amount", "invalid-amount") { it.toIntOrNull() }
 
         if (amount < 0) {

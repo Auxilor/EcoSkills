@@ -30,6 +30,7 @@ messages:
   set-skill-level: "¡Nivel de %obj% de %player% establecido en %amount%!"
   gave-stat: "¡Se dio a %player% %amount% de %obj%&r!"
   set-stat: "¡%obj% de %player% establecido en %amount%!"
+  set-magic: "¡%obj%&r de %player% establecido en %amount%!"
   gave-magic: "¡Se dio a %player% %amount% de %obj%&r!"
   enabled-actionbar: "&f¡Has &aactivado &fla barra de acción!"
   disabled-actionbar: "&f¡Has &cdesactivado &fla barra de acción!"

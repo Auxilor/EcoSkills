@@ -30,6 +30,7 @@ messages:
   set-skill-level: "Niveau %obj% de %player% défini à %amount% !"
   gave-stat: "%amount% %obj%&r donné à %player% !"
   set-stat: "%obj% de %player% défini à %amount% !"
+  set-magic: "%obj%&r de %player% défini à %amount% !"
   gave-magic: "%amount% %obj%&r donné à %player% !"
   enabled-actionbar: "&fTu as &aactivé &fla barre d'action !"
   disabled-actionbar: "&fTu as &cdésactivé &fla barre d'action !"

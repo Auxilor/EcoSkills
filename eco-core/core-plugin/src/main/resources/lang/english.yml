@@ -30,6 +30,7 @@ messages:
   set-skill-level: "Set %player% %obj% level to %amount%!"
   gave-stat: "Gave %player% %amount% %obj%&r!"
   set-stat: "Set %player% %obj% to %amount%!"
+  set-magic: "Set %player% %obj%&r to %amount%!"
   gave-magic: "Gave %player% %amount% %obj%&r!"
   enabled-actionbar: "&fYou have &aenabled &fthe action bar!"
   disabled-actionbar: "&fYou have &cdisabled &fthe action bar!"

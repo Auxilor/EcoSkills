@@ -30,6 +30,7 @@ messages:
   set-skill-level: "%player% adlı oyuncunun %obj% seviyesi %amount% olarak ayarlandı!"
   gave-stat: "%player% adlı oyuncuya %amount% %obj%&r verildi!"
   set-stat: "%player% adlı oyuncunun %obj% değeri %amount% olarak ayarlandı!"
+  set-magic: "%player% adlı oyuncunun %obj%&r değeri %amount% olarak ayarlandı!"
   gave-magic: "%player% adlı oyuncuya %amount% %obj%&r verildi!"
   enabled-actionbar: "&fAksiyon çubuğunu &aetkinleştirdin&f!"
   disabled-actionbar: "&fAksiyon çubuğunu &cdevre dışı bıraktın&f!"

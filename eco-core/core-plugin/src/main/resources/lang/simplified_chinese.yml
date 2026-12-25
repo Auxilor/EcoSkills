@@ -30,6 +30,7 @@ messages:
   set-skill-level: "已将 %player% 的 %obj% 等级设为 %amount%！"
   gave-stat: "已给予 %player% %amount% %obj%&r！"
   set-stat: "已将 %player% 的 %obj% 设为 %amount%！"
+  set-magic: "已将 %player% 的 %obj%&r 设为 %amount%！"
   gave-magic: "已给予 %player% %amount% %obj%&r！"
   enabled-actionbar: "&f你已&a启用&f动作栏！"
   disabled-actionbar: "&f你已&c禁用&f动作栏！"

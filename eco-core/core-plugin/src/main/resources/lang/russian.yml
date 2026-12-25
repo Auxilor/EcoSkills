@@ -30,6 +30,7 @@ messages:
   set-skill-level: "Уровень %obj% игрока %player% установлен на %amount%!"
   gave-stat: "Игроку %player% выдано %amount% %obj%&r!"
   set-stat: "%obj% игрока %player% установлено на %amount%!"
+  set-magic: "%obj%&r игрока %player% установлено на %amount%!"
   gave-magic: "Игроку %player% выдано %amount% %obj%&r!"
   enabled-actionbar: "&fТы &aвключил &fпанель действий!"
   disabled-actionbar: "&fТы &cвыключил &fпанель действий!"
