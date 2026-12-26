@@ -343,6 +343,12 @@ damage-indicators:
   format:
     normal: "&7%damage%"
     crit: "&f✧ <gradient:#f953c6>%damage%</gradient:#b91d73> &f✧"
+    # Formats for custom damage types, set with the damage_type argument on effects.
+    # Damage with a type that is not listed here uses the normal or crit format. Example:
+    # types:
+    #   - type: bleed
+    #     format: "&4%damage%"
+    types: []
 
   healing:
     enabled: true

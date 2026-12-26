@@ -345,6 +345,12 @@ damage-indicators:
   format:
     normal: "&7%damage%"
     crit: "&f✧ <gradient:#f953c6>%damage%</gradient:#b91d73> &f✧"
+    # Formats for custom damage types, set with the damage_type argument on effects.
+    # Damage with a type that is not listed here uses the normal or crit format. Example:
+    # types:
+    #   - type: bleed
+    #     format: "&4%damage%"
+    types: []
 
   healing:
     enabled: true
@@ -417,6 +423,30 @@ skills:
       # The volume.
       volume: 1.0
 ```
+
+## Damage indicators for damage types
+
+Give a custom damage type its own indicator, such as dark red numbers for bleed. Add an entry to `types` under `damage-indicators.format` for each type:
+
+```yaml
+damage-indicators:
+  format:
+    normal: "&7%damage%"
+    crit: "&f✧ <gradient:#f953c6>%damage%</gradient:#b91d73> &f✧"
+    types:
+      - type: bleed # The bleed effect has this type by default.
+        format: "&4%damage%"
+      - type: ice # Your own type, set with damage_type on an effect.
+        format: "&b❄ %damage%"
+```
+
+If damage has a type that is listed here, that format is used even on a critical hit. All other damage uses `normal` or `crit`.
+
+:::warning Use damage types here, not damage causes
+`type` is the custom ID set with the `damage_type` argument on an effect. Damage causes such as `FALL` or `FIRE_TICK` are set by the server and do not work here. See [Damage causes and damage types](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect#damage-causes-and-damage-types).
+:::
+
+Effects with `true_damage: true` take health directly, so they show no indicator.
 
 <hr/>
 
