@@ -2,7 +2,7 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
         mavenLocal()
-        maven("https://repo.auxilor.io/repository/maven-public/")
+        maven("https://ecohub.wiki/maven/api/")
         maven("https://repo.papermc.io/repository/maven-public/")
     }
 }
@@ -15,6 +15,7 @@ rootProject.name = "EcoSkills"
 
 // Core
 include(":eco-core")
+include(":eco-core:core-api")
 include(":eco-core:core-plugin")
 include(":eco-core:core-nms")
 include(":eco-core:core-nms:v1_21_8")

@@ -1,7 +1,7 @@
 name: "Dazzle"
 placeholders:
   chance: "%level% * 1.5"
-  seconds: "(18 % %level% * 2) / 20"
+  seconds: "(18 + %level% * 2) / 20"
 description: "&a%chance%%&8 chance to give your opponent nausea for &a%seconds%&8 seconds"
 
 effects:
