@@ -15,7 +15,7 @@ import kotlin.math.ceil
 /** Prices paid in a magic type, named by its ID. */
 @LookupKey(
     "<magic>",
-    description = "[Magic](https://hub.auxilor.io/wiki/ecoskills/how-to-configure-magic), such as `mana`."
+    description = "[Magic](https://ecohub.wiki/wiki/ecoskills/how-to-configure-magic), such as `mana`."
 )
 class PriceFactoryMagic(
     private val type: MagicType,

@@ -97,8 +97,8 @@ effects:
 :::danger Effects are their own system
 The effects, conditions, filters, and mutators here are the shared libreforge system, documented in full elsewhere. Read these before going deep:
 
-- [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect)
-- [Configuring an Effect Chain](https://hub.auxilor.io/wiki/libreforge/configuring-a-chain)
+- [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect)
+- [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain)
 :::
 
 ### Conditions
@@ -130,4 +130,4 @@ conditions: [ ] # Empty means the effects always apply.
 
 - **Defaults:** the shipped stat configs are [on GitHub](https://github.com/Auxilor/EcoSkills/tree/master/eco-core/core-plugin/src/main/resources/stats).
 - **Grant stats from skills:** hand stats out as level rewards in [How to make a Skill](how-to-make-a-skill).
-- **Configure effects:** the effects system is covered in [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect).
+- **Configure effects:** the effects system is covered in [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect).

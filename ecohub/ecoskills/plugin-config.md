@@ -105,7 +105,7 @@ gui:
       column: 5
     locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 
@@ -162,7 +162,7 @@ stats-gui:
       column: 5
     locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 
@@ -269,7 +269,7 @@ level-gui:
         - "&fRewards:"
         - "%rewards%"
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 
@@ -460,7 +460,7 @@ damage-indicators:
 If damage has a type that is listed here, that format is used even on a critical hit. All other damage uses `normal` or `crit`.
 
 :::warning Use damage types here, not damage causes
-`type` is the custom ID set with the `damage_type` argument on an effect. Damage causes such as `FALL` or `FIRE_TICK` are set by the server and do not work here. See [Damage causes and damage types](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect#damage-causes-and-damage-types).
+`type` is the custom ID set with the `damage_type` argument on an effect. Damage causes such as `FALL` or `FIRE_TICK` are set by the server and do not work here. See [Damage causes and damage types](https://ecohub.wiki/wiki/eco/configuring-an-effect#damage-causes-and-damage-types).
 :::
 
 Effects with `true_damage: true` take health directly, so they show no indicator.
@@ -487,5 +487,5 @@ While the skill shows, it also hides experience bar values sent by other plugins
 ## Where to go next
 
 - **Make a skill:** [How to make a Skill](how-to-make-a-skill) for the per-skill config files this GUI displays.
-- **Custom GUI slots:** add your own buttons with [Custom GUI Slots](https://hub.auxilor.io/wiki/eco/pages).
+- **Custom GUI slots:** add your own buttons with [Custom GUI Slots](https://ecohub.wiki/wiki/eco/pages).
 - **Commands:** the reload and admin commands live in [Commands and Permissions](commands-and-permissions).

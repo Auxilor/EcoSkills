@@ -130,7 +130,7 @@ xp-requirements: # Option 1: explicit XP to reach each level.
 ```
 
 ```yaml
-xp-formula: (2 ^ %level%) * 25 # Option 2: XP per level from a formula. See https://hub.auxilor.io/wiki/eco/math
+xp-formula: (2 ^ %level%) * 25 # Option 2: XP per level from a formula. See https://ecohub.wiki/wiki/eco/math
 max-level: 100 # Optional. With a formula there is no max level unless you set one.
 ```
 
@@ -196,8 +196,8 @@ instead.
 :::danger Effects are their own system
 The effects, conditions, filters, and mutators here are the shared libreforge system, documented in full elsewhere. Read these before going deep:
 
-- [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect)
-- [Configuring an Effect Chain](https://hub.auxilor.io/wiki/libreforge/configuring-a-chain)
+- [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect)
+- [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain)
 :::
 
 ### Messages
@@ -246,4 +246,4 @@ conditions: [ ] # Empty means no restriction.
 
 - **Defaults:** the shipped skill configs are [on GitHub](https://github.com/Auxilor/EcoSkills/tree/master/eco-core/core-plugin/src/main/resources/skills).
 - **Grant stats and effects:** define what your rewards point to in [How to make a Stat](how-to-make-a-stat) and [How to make an Effect](how-to-make-an-effect).
-- **Configure effects:** the effects system is covered in [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect).
+- **Configure effects:** the effects system is covered in [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect).
