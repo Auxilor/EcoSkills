@@ -72,7 +72,7 @@ join-on-full: true # True: join full. False: join empty.
 ```
 
 :::info Spending magic in effects
-You don't spend magic in this file; you spend it in effect configs through the shared [Prices](https://hub.auxilor.io/wiki/eco/the-price-lookup-system) system. Add a `<id>_cost` arg for a quick deduction, e.g. `mana_cost: 10`, or a full `price` block typed to your magic ID for custom display and currencies.
+You don't spend magic in this file; you spend it in effect configs through the shared [Prices](https://ecohub.wiki/wiki/eco/the-price-lookup-system) system. Add a `<id>_cost` arg for a quick deduction, e.g. `mana_cost: 10`, or a full `price` block typed to your magic ID for custom display and currencies.
 :::
 
 ## Internal placeholders
@@ -93,5 +93,5 @@ You don't spend magic in this file; you spend it in effect configs through the s
 ## Where to go next
 
 - **Defaults:** the shipped configs are [on GitHub](https://github.com/Auxilor/EcoSkills/tree/master/eco-core/core-plugin/src/main/resources/magic_types).
-- **Spend magic:** wire costs into abilities with the [Prices](https://hub.auxilor.io/wiki/eco/the-price-lookup-system) system.
+- **Spend magic:** wire costs into abilities with the [Prices](https://ecohub.wiki/wiki/eco/the-price-lookup-system) system.
 - **Make an effect:** build the abilities that consume magic in [How to make an Effect](how-to-make-an-effect).
