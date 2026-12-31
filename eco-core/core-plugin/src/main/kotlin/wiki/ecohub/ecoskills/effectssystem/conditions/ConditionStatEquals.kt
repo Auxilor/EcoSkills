@@ -1,22 +1,22 @@
-package wiki.ecohub.ecoskills.libreforge.conditions
+package wiki.ecohub.ecoskills.effectssystem.conditions
 
-import wiki.ecohub.ecoskills.stats.service.StatLevelService
-import wiki.ecohub.ecoskills.stats.service.StatService
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoskills.stats.service.StatLevelService
+import wiki.ecohub.ecoskills.stats.service.StatService
 import wiki.ecohub.rules.condition.Condition
 import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder
 import wiki.ecohub.rules.holder.get
 
-class ConditionStatBelow(
+class ConditionStatEquals(
     private val stats: StatService,
     private val levels: StatLevelService
-) : Condition<NoCompileData>("stat_below") {
-    override val description = "Passes when the player's level in the given stat is below the maximum."
+) : Condition<NoCompileData>("stat_equals") {
+    override val description = "Passes when the player's level in the given stat is exactly equal to the given value."
 
     override val categories = setOf("player")
 
@@ -30,7 +30,7 @@ class ConditionStatBelow(
         require(
             name = "level",
             message = "You must specify the level!",
-            description = "The maximum stat level allowed.",
+            description = "The stat level to compare against.",
             type = ArgType.EXPRESSION,
             example = "5 + %level%"
         )
@@ -49,6 +49,6 @@ class ConditionStatBelow(
             return false
         }
 
-        return levels.level(player, stat) < config.getIntFromExpression("level", player)
+        return levels.level(player, stat) == config.getIntFromExpression("level", player)
     }
 }

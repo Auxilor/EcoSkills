@@ -6,7 +6,7 @@ import wiki.ecohub.ecoskills.core.levelling.LevelHolders
 import wiki.ecohub.ecoskills.core.levelling.Levelled
 import wiki.ecohub.data.PersistentDataKey
 
-/** One loaded effect config: libreforge effects that grow with the level skills reward. */
+/** One loaded effect config: effects that grow with the level skills reward. */
 class Effect(
     override val id: String,
     override val name: String,

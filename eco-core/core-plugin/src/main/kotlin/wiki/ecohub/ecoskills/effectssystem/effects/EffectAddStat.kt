@@ -1,14 +1,14 @@
-package wiki.ecohub.ecoskills.libreforge.effects
+package wiki.ecohub.ecoskills.effectssystem.effects
 
-import wiki.ecohub.ecoskills.api.modifiers.ModifierOperation
-import wiki.ecohub.ecoskills.api.modifiers.StatModifier
-import wiki.ecohub.ecoskills.stats.service.StatModifierService
-import wiki.ecohub.ecoskills.stats.service.StatService
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoskills.api.modifiers.ModifierOperation
+import wiki.ecohub.ecoskills.api.modifiers.StatModifier
+import wiki.ecohub.ecoskills.stats.service.StatModifierService
+import wiki.ecohub.ecoskills.stats.service.StatService
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.effect.Identifiers
 import wiki.ecohub.rules.effect.RunOrder

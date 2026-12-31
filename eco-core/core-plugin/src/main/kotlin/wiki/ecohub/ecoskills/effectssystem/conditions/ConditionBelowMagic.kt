@@ -1,12 +1,12 @@
-package wiki.ecohub.ecoskills.libreforge.conditions
+package wiki.ecohub.ecoskills.effectssystem.conditions
 
-import wiki.ecohub.ecoskills.magic.service.MagicAmountService
-import wiki.ecohub.ecoskills.magic.service.MagicService
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoskills.magic.service.MagicAmountService
+import wiki.ecohub.ecoskills.magic.service.MagicService
 import wiki.ecohub.rules.condition.Condition
 import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder

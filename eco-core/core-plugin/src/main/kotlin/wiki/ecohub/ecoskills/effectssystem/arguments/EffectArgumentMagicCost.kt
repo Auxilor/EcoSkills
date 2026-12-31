@@ -1,10 +1,10 @@
-package wiki.ecohub.ecoskills.libreforge.arguments
+package wiki.ecohub.ecoskills.effectssystem.arguments
 
-import wiki.ecohub.ecoskills.magic.service.MagicAmountService
-import wiki.ecohub.ecoskills.magic.service.MagicType
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ConfigurableElement
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoskills.magic.service.MagicAmountService
+import wiki.ecohub.ecoskills.magic.service.MagicType
 import wiki.ecohub.rules.argument.EffectArgument
 import wiki.ecohub.rules.holder.get
 import wiki.ecohub.rules.trigger.DispatchedTrigger
