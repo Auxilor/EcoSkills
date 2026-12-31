@@ -5,6 +5,7 @@ import wiki.ecohub.ecoskills.magic.service.MagicType
 import org.bukkit.entity.Player
 import wiki.ecohub.core.price.Price
 import wiki.ecohub.core.price.PriceFactory
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderContextSupplier
 import java.util.UUID
@@ -12,6 +13,10 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.ceil
 
 /** Prices paid in a magic type, named by its ID. */
+@LookupKey(
+    "<magic>",
+    description = "[Magic](https://hub.auxilor.io/wiki/ecoskills/how-to-configure-magic), such as `mana`."
+)
 class PriceFactoryMagic(
     private val type: MagicType,
     private val amounts: MagicAmountService
