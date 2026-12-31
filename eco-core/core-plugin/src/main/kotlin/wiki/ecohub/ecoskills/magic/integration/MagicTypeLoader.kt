@@ -1,13 +1,13 @@
 package wiki.ecohub.ecoskills.magic.integration
 
-import wiki.ecohub.ecoskills.core.error.LoadContext
-import wiki.ecohub.ecoskills.core.registry.ConfigLoader
-import wiki.ecohub.ecoskills.libreforge.arguments.EffectArgumentMagicCost
-import wiki.ecohub.ecoskills.magic.service.MagicAmountService
-import wiki.ecohub.ecoskills.magic.service.MagicType
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.price.PriceFactory
 import wiki.ecohub.core.price.Prices
+import wiki.ecohub.ecoskills.core.error.LoadContext
+import wiki.ecohub.ecoskills.core.registry.ConfigLoader
+import wiki.ecohub.ecoskills.effectssystem.arguments.EffectArgumentMagicCost
+import wiki.ecohub.ecoskills.magic.service.MagicAmountService
+import wiki.ecohub.ecoskills.magic.service.MagicType
 import wiki.ecohub.rules.argument.EffectArguments
 import java.util.concurrent.CopyOnWriteArrayList
 

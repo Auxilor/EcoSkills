@@ -1,22 +1,22 @@
-package wiki.ecohub.ecoskills.libreforge.conditions
+package wiki.ecohub.ecoskills.effectssystem.conditions
 
-import wiki.ecohub.ecoskills.stats.service.StatLevelService
-import wiki.ecohub.ecoskills.stats.service.StatService
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoskills.stats.service.StatLevelService
+import wiki.ecohub.ecoskills.stats.service.StatService
 import wiki.ecohub.rules.condition.Condition
 import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder
 import wiki.ecohub.rules.holder.get
 
-class ConditionStatEquals(
+class ConditionStatAbove(
     private val stats: StatService,
     private val levels: StatLevelService
-) : Condition<NoCompileData>("stat_equals") {
-    override val description = "Passes when the player's level in the given stat is exactly equal to the given value."
+) : Condition<NoCompileData>("stat_above") {
+    override val description = "Passes when the player's level in the given stat is at or above the minimum."
 
     override val categories = setOf("player")
 
@@ -30,7 +30,7 @@ class ConditionStatEquals(
         require(
             name = "level",
             message = "You must specify the level!",
-            description = "The stat level to compare against.",
+            description = "The minimum stat level required.",
             type = ArgType.EXPRESSION,
             example = "5 + %level%"
         )
@@ -49,6 +49,6 @@ class ConditionStatEquals(
             return false
         }
 
-        return levels.level(player, stat) == config.getIntFromExpression("level", player)
+        return levels.level(player, stat) >= config.getIntFromExpression("level", player)
     }
 }

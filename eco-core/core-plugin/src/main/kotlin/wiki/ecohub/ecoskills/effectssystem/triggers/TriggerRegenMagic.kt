@@ -1,8 +1,8 @@
-package wiki.ecohub.ecoskills.libreforge.triggers
+package wiki.ecohub.ecoskills.effectssystem.triggers
 
-import wiki.ecohub.ecoskills.api.event.PlayerRegenMagicEvent
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
+import wiki.ecohub.ecoskills.api.event.PlayerRegenMagicEvent
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.rules.trigger.TriggerData

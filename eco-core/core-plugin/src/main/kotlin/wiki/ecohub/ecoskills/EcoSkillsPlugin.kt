@@ -1,12 +1,13 @@
 package wiki.ecohub.ecoskills
 
-import wiki.ecohub.ecoskills.display.SkillExperienceBar
-import wiki.ecohub.ecoskills.skills.service.SkillServices
-import wiki.ecohub.ecoskills.stats.service.StatServices
-import wiki.ecohub.ecoskills.effects.service.EffectServices
-import wiki.ecohub.ecoskills.magic.service.MagicServices
+import org.bukkit.entity.Player
+import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.ecoskills.api.EcoSkillsApi
-import wiki.ecohub.ecoskills.api.skill.Skill as SkillApi
+import wiki.ecohub.ecoskills.api.menu.SkillMenusManager
 import wiki.ecohub.ecoskills.commands.CommandServices
 import wiki.ecohub.ecoskills.commands.ecoSkillsCommand
 import wiki.ecohub.ecoskills.commands.skillsCommand
@@ -19,7 +20,6 @@ import wiki.ecohub.ecoskills.core.levelling.DisplaySettings
 import wiki.ecohub.ecoskills.core.levelling.PlayerHolders
 import wiki.ecohub.ecoskills.core.lifecycle.LifecycleManager
 import wiki.ecohub.ecoskills.core.lifecycle.SoundQueue
-import wiki.ecohub.ecoskills.api.menu.SkillMenusManager
 import wiki.ecohub.ecoskills.core.persistence.PlayerToggles
 import wiki.ecohub.ecoskills.core.persistence.ProfileLevelStore
 import wiki.ecohub.ecoskills.core.persistence.SkillDataKeys
@@ -29,18 +29,21 @@ import wiki.ecohub.ecoskills.core.registry.ConfigDrivenRegistry
 import wiki.ecohub.ecoskills.display.ActionBarDisplay
 import wiki.ecohub.ecoskills.display.DamageIndicators
 import wiki.ecohub.ecoskills.display.HealthScaleListener
+import wiki.ecohub.ecoskills.display.SkillExperienceBar
 import wiki.ecohub.ecoskills.effects.integration.EffectLoader
 import wiki.ecohub.ecoskills.effects.integration.EffectPlaceholders
 import wiki.ecohub.ecoskills.effects.service.Effect
 import wiki.ecohub.ecoskills.effects.service.EffectLevelService
 import wiki.ecohub.ecoskills.effects.service.EffectService
-import wiki.ecohub.ecoskills.libreforge.LibreforgeRegistrations
+import wiki.ecohub.ecoskills.effects.service.EffectServices
+import wiki.ecohub.ecoskills.effectssystem.EffectsSystemRegistrations
 import wiki.ecohub.ecoskills.magic.integration.MagicJoinListener
 import wiki.ecohub.ecoskills.magic.integration.MagicPlaceholders
 import wiki.ecohub.ecoskills.magic.integration.MagicRegenTicker
 import wiki.ecohub.ecoskills.magic.integration.MagicTypeLoader
 import wiki.ecohub.ecoskills.magic.service.MagicAmountService
 import wiki.ecohub.ecoskills.magic.service.MagicService
+import wiki.ecohub.ecoskills.magic.service.MagicServices
 import wiki.ecohub.ecoskills.magic.service.MagicType
 import wiki.ecohub.ecoskills.skills.integration.LeaderboardRegistrar
 import wiki.ecohub.ecoskills.skills.integration.SkillLevelling
@@ -52,6 +55,7 @@ import wiki.ecohub.ecoskills.skills.service.PlayerResetService
 import wiki.ecohub.ecoskills.skills.service.ProgressService
 import wiki.ecohub.ecoskills.skills.service.Skill
 import wiki.ecohub.ecoskills.skills.service.SkillService
+import wiki.ecohub.ecoskills.skills.service.SkillServices
 import wiki.ecohub.ecoskills.skills.service.XpBindingService
 import wiki.ecohub.ecoskills.skills.ui.GainXpDisplay
 import wiki.ecohub.ecoskills.skills.ui.LevelUpDisplay
@@ -66,18 +70,14 @@ import wiki.ecohub.ecoskills.stats.service.Stat
 import wiki.ecohub.ecoskills.stats.service.StatLevelService
 import wiki.ecohub.ecoskills.stats.service.StatModifierService
 import wiki.ecohub.ecoskills.stats.service.StatService
+import wiki.ecohub.ecoskills.stats.service.StatServices
 import wiki.ecohub.ecoskills.stats.ui.StatsMenu
-import org.bukkit.entity.Player
-import org.bukkit.event.Listener
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.modules.progression.xp.XpMultipliers
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider
 import wiki.ecohub.ui.placeholder.placeholderContext
+import wiki.ecohub.ecoskills.api.skill.Skill as SkillApi
 
 /** Composition root: wiring only. */
 class EcoSkillsPlugin : EcoPlugin() {
@@ -191,7 +191,7 @@ class EcoSkillsPlugin : EcoPlugin() {
     )
 
     override fun handleEnable() {
-        LibreforgeRegistrations(
+        EffectsSystemRegistrations(
             plugin = this,
             skills = skillServices,
             levelling = levelling,

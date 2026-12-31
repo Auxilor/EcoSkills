@@ -1,40 +1,40 @@
-package wiki.ecohub.ecoskills.libreforge
+package wiki.ecohub.ecoskills.effectssystem
 
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.ecoskills.core.combat.SkillCrits
+import wiki.ecohub.ecoskills.effectssystem.conditions.ConditionAboveMagic
+import wiki.ecohub.ecoskills.effectssystem.conditions.ConditionBelowMagic
+import wiki.ecohub.ecoskills.effectssystem.conditions.ConditionStatAbove
+import wiki.ecohub.ecoskills.effectssystem.conditions.ConditionStatBelow
+import wiki.ecohub.ecoskills.effectssystem.conditions.ConditionStatEquals
+import wiki.ecohub.ecoskills.effectssystem.effects.EffectAddStat
+import wiki.ecohub.ecoskills.effectssystem.effects.EffectAddStatTemporarily
+import wiki.ecohub.ecoskills.effectssystem.effects.EffectGiveMagic
+import wiki.ecohub.ecoskills.effectssystem.effects.EffectGiveSkillXpNaturally
+import wiki.ecohub.ecoskills.effectssystem.effects.EffectMagicRegenMultiplier
+import wiki.ecohub.ecoskills.effectssystem.effects.EffectMakeSkillCrit
+import wiki.ecohub.ecoskills.effectssystem.effects.EffectMultiplyAllStats
+import wiki.ecohub.ecoskills.effectssystem.effects.EffectMultiplyMagic
+import wiki.ecohub.ecoskills.effectssystem.effects.EffectMultiplyStat
+import wiki.ecohub.ecoskills.effectssystem.effects.EffectMultiplyStatTemporarily
+import wiki.ecohub.ecoskills.effectssystem.filters.FilterMagicType
+import wiki.ecohub.ecoskills.effectssystem.filters.FilterSkill
+import wiki.ecohub.ecoskills.effectssystem.filters.FilterSkillCrit
+import wiki.ecohub.ecoskills.effectssystem.triggers.TriggerRegenMagic
+import wiki.ecohub.ecoskills.magic.service.MagicServices
+import wiki.ecohub.ecoskills.skills.integration.SkillLevelling
 import wiki.ecohub.ecoskills.skills.service.SkillServices
 import wiki.ecohub.ecoskills.stats.service.StatServices
-import wiki.ecohub.ecoskills.magic.service.MagicServices
-import wiki.ecohub.ecoskills.core.combat.SkillCrits
-import wiki.ecohub.ecoskills.libreforge.conditions.ConditionAboveMagic
-import wiki.ecohub.ecoskills.libreforge.conditions.ConditionBelowMagic
-import wiki.ecohub.ecoskills.libreforge.conditions.ConditionStatAbove
-import wiki.ecohub.ecoskills.libreforge.conditions.ConditionStatBelow
-import wiki.ecohub.ecoskills.libreforge.conditions.ConditionStatEquals
-import wiki.ecohub.ecoskills.libreforge.effects.EffectAddStat
-import wiki.ecohub.ecoskills.libreforge.effects.EffectAddStatTemporarily
-import wiki.ecohub.ecoskills.libreforge.effects.EffectGiveMagic
-import wiki.ecohub.ecoskills.libreforge.effects.EffectGiveSkillXpNaturally
-import wiki.ecohub.ecoskills.libreforge.effects.EffectMagicRegenMultiplier
-import wiki.ecohub.ecoskills.libreforge.effects.EffectMakeSkillCrit
-import wiki.ecohub.ecoskills.libreforge.effects.EffectMultiplyAllStats
-import wiki.ecohub.ecoskills.libreforge.effects.EffectMultiplyMagic
-import wiki.ecohub.ecoskills.libreforge.effects.EffectMultiplyStat
-import wiki.ecohub.ecoskills.libreforge.effects.EffectMultiplyStatTemporarily
-import wiki.ecohub.ecoskills.libreforge.filters.FilterMagicType
-import wiki.ecohub.ecoskills.libreforge.filters.FilterSkill
-import wiki.ecohub.ecoskills.libreforge.filters.FilterSkillCrit
-import wiki.ecohub.ecoskills.libreforge.triggers.TriggerRegenMagic
-import wiki.ecohub.ecoskills.skills.integration.SkillLevelling
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.effect.Effects
 import wiki.ecohub.rules.filter.Filters
 import wiki.ecohub.rules.trigger.Triggers
 
 /**
- * Every libreforge node EcoSkills adds, except each magic type's `<type>_cost` argument, which its
+ * Every effects system node EcoSkills adds, except each magic type's `<type>_cost` argument, which its
  * loader registers.
  */
-class LibreforgeRegistrations(
+class EffectsSystemRegistrations(
     private val plugin: EcoPlugin,
     private val skills: SkillServices,
     private val levelling: SkillLevelling,

@@ -1,11 +1,11 @@
-package wiki.ecohub.ecoskills.libreforge.effects
+package wiki.ecohub.ecoskills.effectssystem.effects
 
-import wiki.ecohub.ecoskills.api.event.PlayerRegenMagicEvent
-import wiki.ecohub.ecoskills.magic.service.MagicService
-import wiki.ecohub.ecoskills.magic.service.MagicType
 import org.bukkit.event.EventHandler
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.arguments
+import wiki.ecohub.ecoskills.api.event.PlayerRegenMagicEvent
+import wiki.ecohub.ecoskills.magic.service.MagicService
+import wiki.ecohub.ecoskills.magic.service.MagicType
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.effect.MultiMultiplierEffect
 import kotlin.math.roundToInt

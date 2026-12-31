@@ -1,12 +1,12 @@
-package wiki.ecohub.ecoskills.libreforge.effects
+package wiki.ecohub.ecoskills.effectssystem.effects
 
-import wiki.ecohub.ecoskills.skills.service.ProgressService
-import wiki.ecohub.ecoskills.skills.service.SkillService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.config.section.getDoubleFromExpression
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoskills.skills.service.ProgressService
+import wiki.ecohub.ecoskills.skills.service.SkillService
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter

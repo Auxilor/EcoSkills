@@ -1,10 +1,10 @@
-package wiki.ecohub.ecoskills.libreforge.filters
+package wiki.ecohub.ecoskills.effectssystem.filters
 
-import wiki.ecohub.ecoskills.core.combat.SkillCrits
 import org.bukkit.event.entity.EntityDamageByEntityEvent
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoskills.core.combat.SkillCrits
 import wiki.ecohub.rules.filter.Filter
 import wiki.ecohub.rules.trigger.TriggerData
 

@@ -1,9 +1,5 @@
-package wiki.ecohub.ecoskills.libreforge.effects
+package wiki.ecohub.ecoskills.effectssystem.effects
 
-import wiki.ecohub.ecoskills.api.modifiers.ModifierOperation
-import wiki.ecohub.ecoskills.api.modifiers.StatModifier
-import wiki.ecohub.ecoskills.stats.service.StatModifierService
-import wiki.ecohub.ecoskills.stats.service.StatService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
@@ -11,18 +7,24 @@ import wiki.ecohub.config.section.getDoubleFromExpression
 import wiki.ecohub.config.section.getIntFromExpression
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecoskills.api.modifiers.ModifierOperation
+import wiki.ecohub.ecoskills.api.modifiers.StatModifier
+import wiki.ecohub.ecoskills.stats.service.StatModifierService
+import wiki.ecohub.ecoskills.stats.service.StatService
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.effect.RunOrder
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
 import java.util.UUID
 
-class EffectAddStatTemporarily(
+class EffectMultiplyStatTemporarily(
     private val plugin: EcoPlugin,
     private val stats: StatService,
     private val modifiers: StatModifierService
-) : Effect<NoCompileData>("add_stat_temporarily") {
-    override val description = "Temporarily adds a flat amount to one of the player's stats for a fixed duration."
+) : Effect<NoCompileData>("multiply_stat_temporarily") {
+    override val description =
+        "Temporarily multiplies one of the player's stats " +
+            "by the given multiplier for a fixed duration."
 
     override val categories = setOf("player")
 
@@ -36,15 +38,15 @@ class EffectAddStatTemporarily(
         require(
             name = "stat",
             message = "You must specify the stat!",
-            description = "The stat to modify.",
+            description = "The stat to multiply.",
             type = ArgType.STRING
         )
         require(
-            name = "amount",
-            message = "You must specify the amount to add/remove!",
-            description = "The amount to add to the stat. Use a negative value to remove.",
+            name = "multiplier",
+            message = "You must specify the multiplier!",
+            description = "The multiplier to apply to the stat.",
             type = ArgType.EXPRESSION,
-            example = "5 + %level%"
+            example = "1 + %level% * 0.1"
         )
         require(
             name = "duration",
@@ -66,7 +68,7 @@ class EffectAddStatTemporarily(
 
         modifiers.add(
             player.uniqueId,
-            StatModifier(uuid, stat, config.getDoubleFromExpression("amount", data), ModifierOperation.ADD)
+            StatModifier(uuid, stat, config.getDoubleFromExpression("multiplier", data), ModifierOperation.MULTIPLY)
         )
 
         plugin.scheduler.global().runLater(config.getIntFromExpression("duration", data).toLong()) {
