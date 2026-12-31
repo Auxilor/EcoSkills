@@ -1,7 +1,7 @@
 name: "Dynamic Mining"
 placeholders:
   chance: "%level% * 0.1"
-  seconds: "(18 % %level% * 2) / 20"
+  seconds: "(18 + %level% * 2) / 20"
 description: "&a%chance%%&8 chance to get Haste III for &a%seconds%&8 seconds when breaking blocks"
 
 effects:

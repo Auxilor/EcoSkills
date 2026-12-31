@@ -26,7 +26,7 @@ EcoSkills exposes its skill, stat, and effect data through PlaceholderAPI so you
 
 ## Leaderboard placeholders
 
-These only exist while `leaderboard.enabled` is on in [Plugin Config](plugin-config). An empty position shows `top.empty-position` from `lang.yml`.
+These only exist while `leaderboard.enabled` is on in [Plugin Config](plugin-config). An empty position shows `top.empty-position` from your language file.
 
 | Placeholder | Description |
 | --- | --- |

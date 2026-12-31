@@ -4,7 +4,7 @@ plugins {
     id("io.papermc.paperweight.userdev")
 }
 
-group = "com.willfp"
+group = "wiki.ecohub"
 version = rootProject.version
 
 dependencies {
@@ -15,8 +15,8 @@ dependencies {
 tasks {
     shadowJar {
         relocate(
-            "com.willfp.ecoskills.proxy.v26_1_2",
-            "com.willfp.ecoskills.proxy.v26_2",
+            "wiki.ecohub.ecoskills.proxy.v26_1_2",
+            "wiki.ecohub.ecoskills.proxy.v26_2",
         )
 
         duplicatesStrategy = DuplicatesStrategy.FAIL

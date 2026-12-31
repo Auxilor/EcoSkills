@@ -21,7 +21,6 @@ disabled-in-worlds:
   - world_2
 
 gui:
-  rows: 6
 
   # The amount of time (in milliseconds) that the GUI icons should be cached for
   # Prevents spamming the GUI to cause lag
@@ -32,7 +31,7 @@ gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -90,7 +89,7 @@ gui:
 
   unknown-skill-icon:
     name: "&#964b00Unknown Skill"
-    icon: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFkYzA0OGE3Y2U3OGY3ZGFkNzJhMDdkYTI3ZDg1YzA5MTY4ODFlNTUyMmVlZWQxZTNkYWYyMTdhMzhjMWEifX19
+    item: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFkYzA0OGE3Y2U3OGY3ZGFkNzJhMDdkYTI3ZDg1YzA5MTY4ODFlNTUyMmVlZWQxZTNkYWYyMTdhMzhjMWEifX19
     lore:
       - "&7Keep playing to learn about"
       - "&7and progress this skill!"
@@ -109,14 +108,13 @@ gui:
 
 
 stats-gui:
-  rows: 6
 
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -168,7 +166,6 @@ stats-gui:
 
 level-gui:
   title: "&7%skill% &8(%page%/%max_page%)"
-  rows: 6
 
   page-change-sound:
     enabled: true
@@ -181,7 +178,7 @@ level-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -214,15 +211,20 @@ level-gui:
     # The value is always rounded down.
 
     prev-page:
-      item: arrow name:"&fPrevious Page"
+      item: arrow
+      name: "&fPrevious Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
     next-page:
-      item: arrow name:"&fNext Page"
-      item-inactive: gray_dye name:"&7Next Page"
+      item:
+        active: arrow
+        inactive: gray_dye
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       location:
         row: 6
         column: 6
@@ -230,7 +232,7 @@ level-gui:
 
     close:
       enabled: true
-      material: barrier
+      item: barrier
       name: "&cClose"
       location:
         row: 6

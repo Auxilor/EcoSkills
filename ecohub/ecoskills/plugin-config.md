@@ -23,7 +23,6 @@ disabled-in-worlds:
   - world_2
 
 gui:
-  rows: 6
 
   # The amount of time (in milliseconds) that the GUI icons should be cached for
   # Prevents spamming the GUI to cause lag
@@ -34,7 +33,7 @@ gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -92,7 +91,7 @@ gui:
 
   unknown-skill-icon:
     name: "&#964b00Unknown Skill"
-    icon: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFkYzA0OGE3Y2U3OGY3ZGFkNzJhMDdkYTI3ZDg1YzA5MTY4ODFlNTUyMmVlZWQxZTNkYWYyMTdhMzhjMWEifX19
+    item: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFkYzA0OGE3Y2U3OGY3ZGFkNzJhMDdkYTI3ZDg1YzA5MTY4ODFlNTUyMmVlZWQxZTNkYWYyMTdhMzhjMWEifX19
     lore:
       - "&7Keep playing to learn about"
       - "&7and progress this skill!"
@@ -111,14 +110,13 @@ gui:
 
 
 stats-gui:
-  rows: 6
 
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -170,7 +168,6 @@ stats-gui:
 
 level-gui:
   title: "&7%skill% &8(%page%/%max_page%)"
-  rows: 6
 
   page-change-sound:
     enabled: true
@@ -183,7 +180,7 @@ level-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -216,15 +213,20 @@ level-gui:
     # The value is always rounded down.
 
     prev-page:
-      item: arrow name:"&fPrevious Page"
+      item: arrow
+      name: "&fPrevious Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     next-page:
-      item: arrow name:"&fNext Page"
-      item-inactive: gray_dye name:"&7Next Page"
+      item:
+        active: arrow
+        inactive: gray_dye
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       location:
         row: 6
         column: 6
@@ -232,7 +234,7 @@ level-gui:
 
     close:
       enabled: true
-      material: barrier
+      item: barrier
       name: "&cClose"
       location:
         row: 6
@@ -439,23 +441,6 @@ skills:
       volume: 1.0
 ```
 
-## Showing skills on the experience bar
-
-Set `exp-bar.enabled: true` to show skill progress and level on the vanilla experience bar. The bar shows the skill the player last gained XP in. Set `skill` to a skill ID, such as `mining`, to show only that skill.
-
-| Mode | What it does |
-|---|---|
-| `permanent` | Always shows the skill. If `skill` is empty, players see their real experience until they gain skill XP for the first time. |
-| `temporary` | Shows the skill for `duration` after each skill XP gain, then goes back to real experience. |
-
-This is display only, so real experience and levels never change. Players see their real level while an enchanting table or anvil is open, because those menus use it for costs.
-
-If EcoJobs or EcoPets also use the experience bar, the one with the highest `priority` shows. A permanent bar hides every bar with a lower priority, so give a temporary bar the higher number.
-
-:::warning
-While the skill shows, it also hides experience bar values sent by other plugins, such as countdowns.
-:::
-
 ## Damage indicators for damage types
 
 Give a custom damage type its own indicator, such as dark red numbers for bleed. Add an entry to `types` under `damage-indicators.format` for each type:
@@ -479,6 +464,23 @@ If damage has a type that is listed here, that format is used even on a critical
 :::
 
 Effects with `true_damage: true` take health directly, so they show no indicator.
+
+## Showing skills on the experience bar
+
+Set `exp-bar.enabled: true` to show skill progress and level on the vanilla experience bar. The bar shows the skill the player last gained XP in. Set `skill` to a skill ID, such as `mining`, to show only that skill.
+
+| Mode | What it does |
+|---|---|
+| `permanent` | Always shows the skill. If `skill` is empty, players see their real experience until they gain skill XP for the first time. |
+| `temporary` | Shows the skill for `duration` after each skill XP gain, then goes back to real experience. |
+
+This is display only, so real experience and levels never change. Players see their real level while an enchanting table or anvil is open, because those menus use it for costs.
+
+If EcoJobs or EcoPets also use the experience bar, the one with the highest `priority` shows. A permanent bar hides every bar with a lower priority, so give a temporary bar the higher number.
+
+:::warning
+While the skill shows, it also hides experience bar values sent by other plugins, such as countdowns.
+:::
 
 <hr/>
 

@@ -4,7 +4,7 @@ plugins {
     id("io.papermc.paperweight.userdev")
 }
 
-group = "com.willfp"
+group = "wiki.ecohub"
 version = rootProject.version
 
 dependencies {
@@ -22,8 +22,8 @@ tasks {
 
     shadowJar {
         relocate(
-            "com.willfp.ecoskills.proxy.v1_21_4",
-            "com.willfp.ecoskills.proxy.v1_21_8",
+            "wiki.ecohub.ecoskills.proxy.v1_21_4",
+            "wiki.ecohub.ecoskills.proxy.v1_21_8",
         )
     }
 
