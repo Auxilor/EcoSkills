@@ -78,7 +78,7 @@ effects:
 ```
 
 :::danger Effects are their own system
-The effects, conditions, filters, and mutators here are the shared libreforge system, documented in full elsewhere. Read these before going deep:
+The effects, conditions, filters, and mutators here are part of the shared effects system, documented in full elsewhere. Read these before going deep:
 
 - [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect)
 - [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain)
