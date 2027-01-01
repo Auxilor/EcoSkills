@@ -259,6 +259,7 @@ class EcoSkillsPlugin : EcoPlugin() {
 
     override fun handleDisable() {
         lifecycle.stop()
+        damageIndicators.clear()
     }
 
     override fun loadPluginCommands(): List<EcoCommand> = listOf(
