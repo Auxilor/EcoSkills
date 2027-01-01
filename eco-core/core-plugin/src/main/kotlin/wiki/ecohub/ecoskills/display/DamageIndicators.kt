@@ -20,8 +20,9 @@ import wiki.ecohub.game.entity.damageType
 import wiki.ecohub.game.entity.lookup.EmptyTestableEntity
 import wiki.ecohub.game.entity.lookup.TestableEntity
 import wiki.ecohub.math.randDouble
-import wiki.ecohub.provider.hologram.HologramManager
+import wiki.ecohub.provider.hologram.HologramSet
 import wiki.ecohub.ui.text.formatEco
+import java.util.UUID
 
 /** Holograms showing damage dealt and health regained, from config.yml's `damage-indicators`. */
 class DamageIndicators(
@@ -31,14 +32,26 @@ class DamageIndicators(
     private val EntityDamageByEntityEvent.playerSource: Player?
         get() = damager as? Player ?: (damager as? Projectile)?.shooter as? Player
 
+    private val holograms = HologramSet<UUID>()
+
     @Volatile
     private var disabledEntities = emptyList<TestableEntity>()
 
-    /** Reads `damage-indicators.disabled-for-entities` again. */
+    /**
+     * Reads `damage-indicators.disabled-for-entities` again, and removes the holograms still shown:
+     * a reload cancels the tasks that would have removed them.
+     */
     fun reload() {
+        clear()
+
         disabledEntities = plugin.configYml.getStrings("damage-indicators.disabled-for-entities")
             .map { Entities.lookup(it) }
             .filterNot { it is EmptyTestableEntity }
+    }
+
+    /** Removes every hologram still shown. */
+    fun clear() {
+        holograms.clear()
     }
 
     /**
@@ -114,8 +127,10 @@ class DamageIndicators(
     }
 
     private fun show(location: Location, text: String) {
-        val hologram = HologramManager.createHologram(location, listOf(text))
-        plugin.scheduler.global().runLater(HOLOGRAM_TICKS) { hologram.remove() }
+        val id = UUID.randomUUID()
+
+        holograms.show(id, location, listOf(text))
+        plugin.scheduler.global().runLater(HOLOGRAM_TICKS) { holograms.remove(id) }
     }
 
     private fun Entity.indicatorLocation(): Location {
